@@ -242,6 +242,35 @@ def main():
     print(f"[queue] {left} reels left")
 
 
+def video_problems(yt, items):
+    """Uploaded Shorts that YouTube rejected, removed or blocked in some countries.
+    The Data API shows blocks and rejections (rejectionReason claim/copyright/...), not
+    Content ID claims that only monetize: those are visible in YouTube Studio only.
+    When one appears, re-render that reel with other music and replace the video."""
+    out = []
+    ids = [i["video_id"] for i in items if i.get("video_id")]
+    seen = {}
+    for k in range(0, len(ids), 50):
+        resp = yt.videos().list(part="status,contentDetails", id=",".join(ids[k:k + 50])).execute()
+        seen.update({v["id"]: v for v in resp.get("items", [])})
+    for i in items:
+        v = seen.get(i.get("video_id"))
+        name = i.get("title", i["file"])
+        if v is None:
+            out.append({"video_id": i["video_id"], "problem": "missing",
+                        "note": f"video missing on YouTube (deleted or removed): {name}"})
+            continue
+        up, why = v["status"].get("uploadStatus"), v["status"].get("rejectionReason")
+        blocked = v.get("contentDetails", {}).get("regionRestriction", {}).get("blocked", [])
+        if up in ("rejected", "failed", "deleted"):
+            out.append({"video_id": i["video_id"], "problem": up, "reason": why,
+                        "note": f"video {up} ({why or v['status'].get('failureReason', '?')}): {name} https://youtu.be/{i['video_id']}"})
+        elif blocked:
+            out.append({"video_id": i["video_id"], "problem": "blocked", "countries": len(blocked),
+                        "note": f"video blocked in {len(blocked)} countries (likely a copyright claim): {name} https://youtu.be/{i['video_id']}"})
+    return out
+
+
 def write_status(notes):
     """Public docs/status.json read by the daily report of the owner's other channels
     (christmas-video-factory scripts/sister_channels.mjs). Same shape as trivia-quiz-factory."""
@@ -269,6 +298,8 @@ def write_status(notes):
         yt = youtube_client()
         st = yt.channels().list(part="statistics", mine=True).execute()["items"][0]["statistics"]
         status["stats"] = {k: int(st.get(k, 0)) for k in ("subscriberCount", "viewCount", "videoCount")}
+        status["video_problems"] = video_problems(yt, live)
+        notes.extend(p["note"] for p in status["video_problems"])
     except Exception as err:
         notes.append(f"channel statistics failed: {err}")
     os.makedirs(os.path.dirname(STATUS), exist_ok=True)

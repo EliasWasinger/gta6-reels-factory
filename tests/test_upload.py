@@ -35,3 +35,26 @@ def test_sync_series_and_alternation(tmp_path):
     assert "GTA 6 vs GTA 5 #1" in title and "Unofficial fan channel" in desc
     crash = next(i for i in q["items"] if i["series"] == "crash" and i["status"] == "pending")
     assert "#2" in U.metadata(crash, q)[0]
+
+
+class _FakeYT:
+    def __init__(self, videos):
+        self._videos = videos
+
+    def videos(self):
+        return self
+
+    def list(self, part, id):
+        found = [v for v in self._videos if v["id"] in id.split(",")]
+        return type("R", (), {"execute": lambda s: {"items": found}})()
+
+
+def test_video_problems_flags_blocks_and_rejections():
+    items = [{"file": f, "video_id": v, "title": f} for f, v in (("a", "A"), ("b", "B"), ("c", "C"), ("d", "D"))]
+    yt = _FakeYT([
+        {"id": "A", "status": {"uploadStatus": "processed"}},
+        {"id": "B", "status": {"uploadStatus": "rejected", "rejectionReason": "claim"}},
+        {"id": "C", "status": {"uploadStatus": "processed"}, "contentDetails": {"regionRestriction": {"blocked": ["DE", "FR"]}}},
+    ])
+    probs = {p["video_id"]: p["problem"] for p in U.video_problems(yt, items)}
+    assert probs == {"B": "rejected", "C": "blocked", "D": "missing"}
