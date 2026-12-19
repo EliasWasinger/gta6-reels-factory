@@ -54,9 +54,29 @@ def test_render_vertical(tmp_path):
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", video], check=True)
     write_wav(wav, 12, [5.0])
     enc = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "30"]
-    for layout in ("blur", "crop"):
+    for layout in ("blur", "crop", "stack"):
         P.CFG["layout"] = layout
         P.render(video, wav, {"start": 1.0, "end": 9.0}, out, enc)
         info = P.probe(out)
         assert (info["width"], info["height"]) == (1080, 1920)
         assert 7.5 < info["duration"] < 8.5
+
+
+def test_split_detection_and_segments(tmp_path):
+    """8 s of full-frame video, then 10 s of two different pictures side by side."""
+    full, side, both = str(tmp_path / "f.mp4"), str(tmp_path / "s.mp4"), str(tmp_path / "b.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=1280x720:r=30:d=8",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", full], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "mandelbrot=s=640x720:r=30",
+                    "-f", "lavfi", "-i", "smptehdbars=s=640x720:r=30", "-filter_complex", "[0][1]hstack",
+                    "-t", "10", "-c:v", "libx264", "-pix_fmt", "yuv420p", side], check=True)
+    lst = tmp_path / "l.txt"
+    lst.write_text(f"file '{full}'\nfile '{side}'\n")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", both],
+                   check=True)
+    flags, fps = P.split_flags(both)
+    assert flags[: int(7 * fps)].mean() < 0.2
+    assert flags[int(9 * fps):].mean() > 0.8
+    P.CFG["max_reels"] = 30
+    wins = P.segment_windows([8.0], flags, fps, 18.0)
+    assert len(wins) == 1 and 7.9 <= wins[0]["start"] <= 8.2 and wins[0]["end"] >= 17.5

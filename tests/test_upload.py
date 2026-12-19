@@ -1,0 +1,37 @@
+"""Queue logic of scripts/upload_shorts.py (no YouTube calls)."""
+import importlib.util
+import json
+import os
+
+spec = importlib.util.spec_from_file_location("upload", os.path.join(os.path.dirname(__file__), "..", "scripts", "upload_shorts.py"))
+U = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(U)
+
+
+def manifest(tmp, kernel, mode, files):
+    d = tmp / kernel / "reels"
+    d.mkdir(parents=True)
+    reels = []
+    for i, f in enumerate(files):
+        (d / f).write_bytes(b"x")
+        reels.append({"file": f"reels/{f}", "crash_at": i, "start": i, "end": i + 10, "score": 10 - i})
+    (tmp / kernel / "manifest.json").write_text(json.dumps({"config": {"mode": mode},
+                                                             "videos": [{"source": "s.webm", "reels": reels}]}))
+
+
+def test_sync_series_and_alternation(tmp_path):
+    q = {"settings": {"per_day": 1}, "items": [
+        {"file": "reels/old.mp4", "status": "scheduled", "publish_at": "2026-12-20T23:00:00Z", "video_id": "x"}]}
+    for i in q["items"]:
+        i.setdefault("kernel", U.DEFAULT_KERNEL)
+        i.setdefault("series", "crash")
+    manifest(tmp_path, "gta6-reels", "crash", ["old.mp4", "c1.mp4", "c2.mp4"])
+    manifest(tmp_path, "gta6-vs", "segments", ["v1.mp4", "v2.mp4"])
+    assert U.sync(q, str(tmp_path)) == 4            # old.mp4 is already known
+    order = [i["series"] for i in U.pick(q, 4)]
+    assert order == ["vs", "crash", "vs", "crash"]  # last published was a crash
+    vs = next(i for i in q["items"] if i["series"] == "vs")
+    title, desc = U.metadata(vs, q)
+    assert "GTA 6 vs GTA 5 #1" in title and "Unofficial fan channel" in desc
+    crash = next(i for i in q["items"] if i["series"] == "crash" and i["status"] == "pending")
+    assert "#2" in U.metadata(crash, q)[0]

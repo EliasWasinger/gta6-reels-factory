@@ -120,7 +120,71 @@ def windows(peaks, cuts, duration):
     return out
 
 
+def split_flags(video, fps=2.0):
+    """Per-frame (at `fps`) True when the frame is a left/right side-by-side comparison:
+    a strong vertical seam at the centre compared with the rest of the picture."""
+    w, h = 320, 180
+    p = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", f"fps={fps},scale={w}:{h},format=gray",
+                        "-f", "rawvideo", "-"], check=True, capture_output=True)
+    frames = np.frombuffer(p.stdout, dtype=np.uint8).reshape(-1, h, w).astype(np.int16)
+    d = np.abs(np.diff(frames, axis=2)).mean(axis=1)            # (n, w-1) column-to-column change
+    seam = d[:, w // 2 - 4: w // 2 + 3].max(axis=1)
+    base = np.median(d, axis=1) + 1.0
+    # A real seam is an outlier for the frame, and both halves carry picture (not a black bar).
+    halves_lit = (frames[:, :, : w // 2].mean(axis=(1, 2)) > 12) & (frames[:, :, w // 2:].mean(axis=(1, 2)) > 12)
+    return (seam / base > CFG.get("seam_ratio", 4.0)) & halves_lit, fps
+
+
+def segment_windows(cuts, flags, fps, duration):
+    """Reels from runs of side-by-side shots: shots between scene cuts whose frames are mostly
+    split are merged; runs are chunked into pieces of at most `seg_max` seconds."""
+    seg_min, seg_max = CFG.get("seg_min", 6.0), CFG.get("seg_max", 25.0)
+    bounds = [0.0] + [c for c in cuts if 0 < c < duration] + [duration]
+    runs, cur = [], None
+    for a, b in zip(bounds, bounds[1:]):
+        f = flags[int(a * fps): max(int(a * fps) + 1, int(b * fps))]
+        split = len(f) > 0 and f.mean() >= 0.6
+        if split:
+            cur = [cur[0], b] if cur else [a, b]
+        elif cur:
+            runs.append(cur)
+            cur = None
+    if cur:
+        runs.append(cur)
+    out = []
+    for a, b in runs:
+        length = b - a
+        if length < seg_min:
+            continue
+        n = int(np.ceil(length / seg_max))
+        step = length / n
+        for k in range(n):
+            s, e = a + k * step, a + (k + 1) * step
+            out.append({"crash_at": round((s + e) / 2, 2), "start": round(s + 0.05, 2), "end": round(e - 0.05, 2),
+                        "score": round(length, 1)})
+    out.sort(key=lambda w: -w["score"])
+    return sorted(out[: int(CFG["max_reels"])], key=lambda w: w["start"])
+
+
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def label(text):
+    if not os.path.exists(FONT):
+        return ""
+    return (f",drawtext=fontfile={FONT}:text='{text}':x=28:y=24:fontsize=54:fontcolor=white:"
+            "box=1:boxcolor=black@0.55:boxborderw=14")
+
+
 def video_filter():
+    if CFG["layout"] == "stack":
+        # Side-by-side source: left half (GTA 6) on top, right half (GTA 5) below. Each half is
+        # cut to 9:8 keeping its bottom part, which also drops corner logos at the very top.
+        half = "crop=w=iw/2:h=ih:x={x}:y=0,crop=w=iw:h=trunc(iw*8/9/2)*2:x=0:y=ih-oh,scale=1080:960,setsar=1"
+        return ("split[l][r];"
+                f"[l]{half.format(x=0)}{label(CFG.get('label_top', 'GTA 6'))}[t];"
+                f"[r]{half.format(x='iw/2')}{label(CFG.get('label_bottom', 'GTA 5'))}[b];"
+                "[t][b]vstack,fps=30,format=yuv420p")
     if CFG["layout"] == "crop":   # fill the screen with the centre of the frame
         return "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p"
     # blur: the whole action in a 4:3 window over a blurred copy of itself
@@ -186,11 +250,20 @@ def main():
         os.makedirs(tmp, exist_ok=True)
         info = probe(video)
         print(f"== {name}: {info}", flush=True)
-        novox = separate(video, tmp)
-        peaks = impact_peaks(novox, info["duration"])
         cuts = scene_cuts(video)
-        wins = windows(peaks, cuts, info["duration"])
-        print(f"{len(peaks)} impacts, {len(cuts)} cuts, {len(wins)} reels", flush=True)
+        if CFG.get("mode") == "segments":
+            flags, fps = split_flags(video)
+            wins = segment_windows(cuts, flags, fps, info["duration"])
+            print(f"{flags.mean():.0%} side-by-side frames, {len(cuts)} cuts, {len(wins)} reels", flush=True)
+            if not wins:
+                print(f"no side-by-side sections in {name}", flush=True)
+                continue
+            novox = separate(video, tmp)
+        else:
+            novox = separate(video, tmp)
+            peaks = impact_peaks(novox, info["duration"])
+            wins = windows(peaks, cuts, info["duration"])
+            print(f"{len(peaks)} impacts, {len(cuts)} cuts, {len(wins)} reels", flush=True)
         for i, w in enumerate(wins, 1):
             stem = f"{name}_{i:02d}_t{int(w['crash_at'])//60:02d}m{int(w['crash_at'])%60:02d}s"
             render(video, novox, w, f"{WORK}/reels/{stem}.mp4", enc)

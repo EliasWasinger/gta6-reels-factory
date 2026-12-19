@@ -1,12 +1,13 @@
-"""Publish the next queued GTA 6 crash reels as scheduled YouTube Shorts.
+"""Publish the next queued GTA 6 reels as scheduled YouTube Shorts.
 
-Usage: python scripts/upload_shorts.py <kaggle_output_dir> [--count N] [--dry-run]
+Usage: python scripts/upload_shorts.py <kaggle_root> [--count N] [--keep-ahead N] [--dry-run]
 
-- Syncs data/queue.json with the notebook's manifest.json (new reels are appended,
-  best crash score first).
-- Uploads the next N pending reels as private videos with publishAt set to today's
-  slots (SLOTS_UTC), so YouTube makes each one public at its time.
-- Writes the video IDs back to data/queue.json (the workflow commits it).
+<kaggle_root>/<kernel>/ holds each Kaggle notebook output (manifest.json + reels/).
+One notebook per series: gta6-reels (crashes) and gta6-vs (GTA 6 vs GTA 5 side by side).
+- Syncs data/queue.json with every manifest (new reels appended, best score first).
+- Uploads the next pending reels as private videos with publishAt on the next free slot,
+  alternating series, so YouTube makes each one public at its time.
+- Writes the video IDs back to data/queue.json and docs/status.json (the workflow commits them).
 """
 import argparse
 import datetime as dt
@@ -16,28 +17,54 @@ import sys
 import time
 
 QUEUE = os.path.join(os.path.dirname(__file__), "..", "data", "queue.json")
+STATUS = os.path.join(os.path.dirname(__file__), "..", "docs", "status.json")
 # One Short a day (20:00 in Argentina): YouTube's inauthentic-content rule penalises
 # mass-produced, repetitive uploads, so the pace stays low. Add slots to go faster.
 SLOTS_UTC = ["23:00"]
-PLAYLIST = "GTA 6 Crashes"
 CHANNEL_MATCH = "GTA 6 Unseen"   # guard: never upload with another channel's token
-TAGS = ["GTA 6", "GTA VI", "GTA 6 crash", "GTA 6 car crash", "GTA 6 gameplay", "Grand Theft Auto VI", "car crash", "Shorts"]
-TITLES = [
-    "GTA 6 crash #{n} 💥 {hook}",
-    "{hook} | GTA 6 crash #{n}",
-    "GTA 6 car crash #{n}: {hook}",
-]
-HOOKS = [
-    "didn't see that coming", "full speed, zero brakes", "that physics though", "worst lane change ever",
-    "the hit at the end", "wait for it", "how is the car still moving", "Vice City traffic is brutal",
-    "total wreck", "brakes are optional", "one second too late", "the slow-mo of pain",
-]
+DEFAULT_KERNEL = "gta6-reels"    # items queued before series existed
+MODE_SERIES = {"crash": "crash", "segments": "vs"}
+FOOTER = ("GTA 6 Unseen: Vice City: crashes, easter eggs and the details you missed in Leonida.\n"
+          "Unofficial fan channel, not affiliated with or endorsed by Rockstar Games or Take-Two.\n\n")
+SERIES = {
+    "crash": {
+        "playlist": "GTA 6 Crashes",
+        "playlist_desc": "Every GTA 6 crash, raw game sound, no commentary.",
+        "tags": ["GTA 6", "GTA VI", "GTA 6 crash", "GTA 6 car crash", "GTA 6 gameplay", "Grand Theft Auto VI",
+                 "car crash", "Shorts"],
+        "titles": ["GTA 6 crash #{n} 💥 {hook}", "{hook} | GTA 6 crash #{n}", "GTA 6 car crash #{n}: {hook}"],
+        "hooks": ["didn't see that coming", "full speed, zero brakes", "that physics though", "worst lane change ever",
+                  "the hit at the end", "wait for it", "how is the car still moving", "Vice City traffic is brutal",
+                  "total wreck", "brakes are optional", "one second too late", "the slow-mo of pain"],
+        "desc": ("GTA 6 crash #{n} in Vice City. Raw game sound only, no commentary.\n"
+                 "Recorded and edited by me from my own GTA 6 gameplay.\n\n"),
+        "hashtags": "#GTA6 #ViceCity #Shorts",
+    },
+    "vs": {
+        "playlist": "GTA 6 vs GTA 5",
+        "playlist_desc": "GTA 6 (top) vs GTA 5 (bottom), side by side.",
+        "tags": ["GTA 6", "GTA 5", "GTA 6 vs GTA 5", "GTA VI", "GTA 6 comparison", "GTA 6 graphics",
+                 "Grand Theft Auto VI", "Shorts"],
+        "titles": ["GTA 6 vs GTA 5 #{n}: {hook}", "{hook} | GTA 6 vs GTA 5 #{n}", "GTA 6 vs GTA 5 #{n} 👀 {hook}"],
+        "hooks": ["the upgrade is unreal", "same idea, 13 years later", "look at the lighting", "which one wins?",
+                  "the details Rockstar added", "night and day", "Vice City vs Los Santos", "graphics side by side",
+                  "the reflections though", "spot the difference", "a new generation", "pause and compare"],
+        "desc": ("GTA 6 vs GTA 5 #{n}: GTA 6 on top, GTA 5 below, side by side.\n"
+                 "Game sound only, no commentary. Edited by me from my own comparison video.\n\n"),
+        "hashtags": "#GTA6 #GTA5 #Shorts",
+    },
+}
 
 
 def load_queue():
     if os.path.exists(QUEUE):
-        return json.load(open(QUEUE, encoding="utf-8"))
-    return {"settings": {"per_day": len(SLOTS_UTC), "privacy_after_publish": "public"}, "items": []}
+        q = json.load(open(QUEUE, encoding="utf-8"))
+    else:
+        q = {"settings": {"per_day": len(SLOTS_UTC), "privacy_after_publish": "public"}, "items": []}
+    for i in q["items"]:
+        i.setdefault("kernel", DEFAULT_KERNEL)
+        i.setdefault("series", "crash")
+    return q
 
 
 def save_queue(q):
@@ -47,30 +74,54 @@ def save_queue(q):
         f.write("\n")
 
 
-def sync(q, manifest):
-    known = {i["file"] for i in q["items"]}
-    new = []
-    for v in manifest["videos"]:
-        for r in v["reels"]:
-            if r["file"] not in known:
-                new.append({"file": r["file"], "source": v["source"], "crash_at": r["crash_at"],
-                            "duration": round(r["end"] - r["start"], 1), "score": r["score"],
-                            "status": "pending", "video_id": None, "publish_at": None})
-    new.sort(key=lambda i: -i["score"])
-    q["items"].extend(new)
-    return len(new)
+def manifests(root):
+    """(kernel, manifest) for each notebook output under root."""
+    out = []
+    for k in sorted(os.listdir(root)):
+        m = os.path.join(root, k, "manifest.json")
+        if os.path.isfile(m):
+            out.append((k, json.load(open(m, encoding="utf-8"))))
+    return out
 
 
-def metadata(n):
-    title = TITLES[n % len(TITLES)].format(n=n, hook=HOOKS[n % len(HOOKS)])
-    description = (
-        f"GTA 6 crash #{n} in Vice City. Raw game sound only, no commentary.\n"
-        "Recorded and edited by me from my own GTA 6 gameplay.\n\n"
-        "GTA 6 Unseen: Vice City: crashes, easter eggs and the details you missed in Leonida.\n"
-        "Unofficial fan channel, not affiliated with or endorsed by Rockstar Games or Take-Two.\n\n"
-        "#GTA6 #ViceCity #Shorts"
-    )
-    return title[:100], description
+def sync(q, root):
+    known = {(i["kernel"], i["file"]) for i in q["items"]}
+    added = 0
+    for kernel, manifest in manifests(root):
+        series = MODE_SERIES.get(manifest.get("config", {}).get("mode", "crash"), "crash")
+        new = []
+        for v in manifest["videos"]:
+            for r in v["reels"]:
+                if (kernel, r["file"]) not in known:
+                    new.append({"kernel": kernel, "series": series, "file": r["file"], "source": v["source"],
+                                "crash_at": r["crash_at"], "duration": round(r["end"] - r["start"], 1),
+                                "score": r["score"], "status": "pending", "video_id": None, "publish_at": None})
+        new.sort(key=lambda i: -i["score"])
+        q["items"].extend(new)
+        added += len(new)
+    return added
+
+
+def pick(q, count):
+    """Next pending items, alternating series: the channel should not post the same kind
+    of clip day after day while another series has reels waiting."""
+    pending = [i for i in q["items"] if i["status"] == "pending"]
+    done = sorted((i for i in q["items"] if i["status"] == "scheduled"), key=lambda i: i.get("publish_at") or "")
+    last = done[-1]["series"] if done else None
+    out = []
+    for _ in range(min(count, len(pending))):
+        item = next((i for i in pending if i["series"] != last), pending[0])
+        pending.remove(item)
+        out.append(item)
+        last = item["series"]
+    return out
+
+
+def metadata(item, q):
+    s = SERIES[item["series"]]
+    n = 1 + sum(1 for i in q["items"] if i["status"] == "scheduled" and i["series"] == item["series"])
+    title = s["titles"][n % len(s["titles"])].format(n=n, hook=s["hooks"][n % len(s["hooks"])])
+    return title[:100], s["desc"].format(n=n) + FOOTER + s["hashtags"]
 
 
 def next_slots(count, taken):
@@ -97,20 +148,27 @@ def youtube_client():
     return build("youtube", "v3", credentials=creds)
 
 
-def ensure_playlist(yt):
+_PLAYLISTS = {}
+
+
+def ensure_playlist(yt, series):
+    s = SERIES[series]
+    if s["playlist"] in _PLAYLISTS:
+        return _PLAYLISTS[s["playlist"]]
     resp = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute()
-    for p in resp.get("items", []):
-        if p["snippet"]["title"] == PLAYLIST:
-            return p["id"]
-    return yt.playlists().insert(part="snippet,status", body={
-        "snippet": {"title": PLAYLIST, "description": "Every GTA 6 crash, raw game sound, no commentary."},
-        "status": {"privacyStatus": "public"}}).execute()["id"]
+    pid = next((p["id"] for p in resp.get("items", []) if p["snippet"]["title"] == s["playlist"]), None)
+    if not pid:
+        pid = yt.playlists().insert(part="snippet,status", body={
+            "snippet": {"title": s["playlist"], "description": s["playlist_desc"]},
+            "status": {"privacyStatus": "public"}}).execute()["id"]
+    _PLAYLISTS[s["playlist"]] = pid
+    return pid
 
 
-def upload(yt, path, title, description, publish_at):
+def upload(yt, path, title, description, tags, publish_at):
     from googleapiclient.http import MediaFileUpload
     body = {
-        "snippet": {"title": title, "description": description, "tags": TAGS, "categoryId": "20",  # Gaming
+        "snippet": {"title": title, "description": description, "tags": tags, "categoryId": "20",  # Gaming
                     "defaultLanguage": "en"},  # YouTube rejects "zxx" (no speech) as audio language
         "status": {"privacyStatus": "private", "publishAt": publish_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
@@ -134,7 +192,7 @@ def main():
     a = ap.parse_args()
 
     q = load_queue()
-    added = sync(q, json.load(open(os.path.join(a.kout, "manifest.json"))))
+    added = sync(q, a.kout)
     print(f"[queue] {added} new reels added, {len(q['items'])} total")
     save_queue(q)
     pending = [i for i in q["items"] if i["status"] == "pending"]
@@ -148,10 +206,8 @@ def main():
         count = min(count, max(0, a.keep_ahead - ahead))
         print(f"[queue] {ahead} Shorts already waiting to publish, scheduling {count}")
     if not count:
-        print("[queue] nothing pending")
-        save_queue(q)
+        print("[queue] nothing to schedule now")
         return
-    published = sum(1 for i in q["items"] if i["status"] == "scheduled")
     yt = None if a.dry_run else youtube_client()
     if yt:
         chans = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
@@ -159,36 +215,31 @@ def main():
         print(f"[youtube] channel: {name}")
         if CHANNEL_MATCH.lower() not in name.lower():
             raise SystemExit(f"token belongs to '{name}', not the GTA 6 Unseen channel: nothing uploaded")
-    playlist = None if a.dry_run else ensure_playlist(yt)
-    for item, when in zip(pending[:count], next_slots(count, {i["publish_at"] for i in q["items"] if i.get("publish_at")})):
-        n = published + 1
-        title, desc = metadata(n)
-        path = os.path.join(a.kout, item["file"])
+    taken = {i["publish_at"] for i in q["items"] if i.get("publish_at")}
+    for item, when in zip(pick(q, count), next_slots(count, taken)):
+        title, desc = metadata(item, q)
+        path = os.path.join(a.kout, item["kernel"], item["file"])
         if not os.path.exists(path):
-            print(f"[skip] missing {item['file']}")
+            print(f"[skip] missing {item['kernel']}/{item['file']}")
             item["status"] = "missing"
             continue
         if a.dry_run:
-            print(f"[DRY_RUN] {item['file']} -> '{title}' at {when:%Y-%m-%d %H:%M} UTC")
-            published += 1
+            print(f"[DRY_RUN] {item['kernel']}/{item['file']} -> '{title}' at {when:%Y-%m-%d %H:%M} UTC")
             continue
-        vid = upload(yt, path, title, desc, when)
+        vid = upload(yt, path, title, desc, SERIES[item["series"]]["tags"], when)
         item.update(status="scheduled", video_id=vid, publish_at=when.strftime("%Y-%m-%dT%H:%M:%SZ"), title=title)
-        published += 1
         save_queue(q)        # keep progress even if a later upload fails
         print(f"[youtube] {item['file']} -> https://youtu.be/{vid} ('{title}', public at {when:%H:%M} UTC)")
         try:
-            yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": playlist, "resourceId": {
-                "kind": "youtube#video", "videoId": vid}}}).execute()
+            yt.playlistItems().insert(part="snippet", body={"snippet": {
+                "playlistId": ensure_playlist(yt, item["series"]),
+                "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
         except Exception as err:          # best effort: the video is already up
             print(f"[youtube] WARNING playlist: {err}")
         time.sleep(3)
     save_queue(q)
     left = sum(1 for i in q["items"] if i["status"] == "pending")
     print(f"[queue] {left} reels left")
-
-
-STATUS = os.path.join(os.path.dirname(__file__), "..", "docs", "status.json")
 
 
 def write_status(notes):
@@ -208,6 +259,8 @@ def write_status(notes):
         "scheduled_next": [{"title": i.get("title", i["file"]), "url": f"https://youtu.be/{i['video_id']}",
                             "publish_at": i["publish_at"]} for i in upcoming],
         "pending": {"long": 0, "short": sum(1 for i in q["items"] if i["status"] == "pending")},
+        "pending_by_series": {s: sum(1 for i in q["items"] if i["status"] == "pending" and i["series"] == s)
+                              for s in SERIES},
         "uploaded_total": len(live),
         "missing": sum(1 for i in q["items"] if i["status"] == "missing"),
         "notes": notes,
@@ -222,7 +275,7 @@ def write_status(notes):
     with open(STATUS, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print(f"[status] {json.dumps({k: status[k] for k in ('pending', 'uploaded_total', 'notes')})}")
+    print(f"[status] {json.dumps({k: status[k] for k in ('pending_by_series', 'uploaded_total', 'notes')})}")
 
 
 def entry():

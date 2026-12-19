@@ -53,8 +53,12 @@ jobs:
           PY
           )
           echo "::add-mask::$U"
-          mkdir -p kout && kaggle kernels output "$U/gta6-reels" -p kout >/dev/null 2>&1 || true
-          test -f kout/manifest.json || { echo "::error::no manifest in the Kaggle output"; exit 1; }
+          # One notebook per series; a series whose notebook does not exist yet is skipped.
+          for k in gta6-reels gta6-vs; do
+            mkdir -p "kout/$k" && kaggle kernels output "$U/$k" -p "kout/$k" >/dev/null 2>&1 || true
+            [ -f "kout/$k/manifest.json" ] && echo "$k: $(ls kout/$k/reels 2>/dev/null | wc -l) reels" || echo "$k: no output"
+          done
+          test -f kout/gta6-reels/manifest.json || { echo "::error::no crash manifest in the Kaggle output"; exit 1; }
       - name: Schedule Shorts
         run: |
           if [ "$DRY_RUN" = "true" ]; then
