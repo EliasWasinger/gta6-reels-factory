@@ -73,14 +73,14 @@ def test_three_series_rotation_and_egg_metadata(tmp_path):
     (d / "ufo.mp4").write_bytes(b"x")
     (tmp_path / "gta6-eggs" / "manifest.json").write_text(json.dumps({"config": {"mode": "eggs"}, "videos": [
         {"source": "data/easter_eggs.json", "reels": [{"file": "reels/ufo.mp4", "egg": "ufo", "label": "UFO abduction",
-         "crash_at": 0, "start": 0, "end": 27, "score": 2, "where": "Kelly County", "how": "Go after 2 AM",
+         "crash_at": 0, "start": 0, "end": 27, "score": 2, "region": "Kelly County", "steps": ["Go after 2 AM"],
          "see": "A UFO landing"}]}]}))
     assert U.sync(q, str(tmp_path)) == 4
     order = [i["series"] for i in U.pick(q, 4)]
     assert order == ["eggs", "crash", "vs", "crash"]   # never-published series first, then least recent
     egg = next(i for i in q["items"] if i["series"] == "eggs")
     title, desc = U.metadata(egg, q)
-    assert "UFO abduction" in title and "Kelly County" in desc and "not gameplay" in desc
+    assert "UFO abduction" in title and "Kelly County" in desc and "1. Go after 2 AM" in desc and "not gameplay" in desc
 
 
 def test_spanish_twin_waits_for_english(tmp_path):
