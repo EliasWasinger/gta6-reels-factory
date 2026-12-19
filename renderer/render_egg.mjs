@@ -20,7 +20,8 @@ const ids = args.filter((a, i) => !a.startsWith("--") && !["--out", "--langs"].i
 const LANGS = opt("langs", DEFAULT_LANGS.join(",")).split(",");
 const fps = Number(process.env.RENDER_FPS || 25);
 const catalog = JSON.parse(fs.readFileSync("data/easter_eggs.json", "utf8"));
-const eggs = catalog.eggs.filter((e) => e.art && fs.existsSync(`renderer/art/${e.art}.svg`) && (!ids.length || ids.includes(e.id)));
+const artFile = (e) => `renderer/art/${e.art.includes(".") ? e.art : e.art + ".svg"}`;
+const eggs = catalog.eggs.filter((e) => e.art && fs.existsSync(artFile(e)) && (!ids.length || ids.includes(e.id)));
 if (!eggs.length) throw new Error("no egg with art to render");
 
 function run(cmd, argv) {
@@ -32,7 +33,7 @@ function run(cmd, argv) {
 }
 
 const root = path.resolve(".");
-const types = { ".html": "text/html; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json" };
+const types = { ".html": "text/html; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png" };
 const server = http.createServer((req, res) => {
   const file = path.join(root, decodeURIComponent(new URL(req.url, "http://x").pathname));
   if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }

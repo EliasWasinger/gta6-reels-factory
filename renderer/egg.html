@@ -138,7 +138,7 @@ window.initScene = (c) => {
   $("#hook .title").textContent = c.hook || c.name;
   $("#map .region").textContent = c.region;
   $("#map .steps").innerHTML = (c.steps || []).map((s, i) => `<div class="step"><b>${i + 1}</b>${highlight(s)}</div>`).join("");
-  $("#art img").src = `art/${c.art}.svg`;
+  $("#art img").src = `art/${c.art.includes(".") ? c.art : c.art + ".svg"}`;   // "<id>.jpg" (generated) or "<id>" (SVG)
   $("#art .what").textContent = c.see;
   $("#art .reward").textContent = c.reward ? `${ui.reward}: ${c.reward}` : "";
   buildMap(c);
