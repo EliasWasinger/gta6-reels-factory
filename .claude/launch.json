@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "egg-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve.mjs", ".", "8777"],
+      "port": 8777
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GTA 6 easter egg Short</title>
+<!--
+  One vertical Short per easter egg, drawn entirely by us: a schematic map (not the game's map),
+  our own illustration (renderer/art/<id>.svg) and text. Nothing here is game footage or Rockstar art.
+  Driven frame by frame: initScene(cfg) once, then renderAtTime(t) for each frame (render_egg.mjs).
+  Open with ?id=<egg id> in a browser to preview it playing in real time.
+-->
+<style>
+  :root { --bg: #0b0f2a; --ink: #f4f1ff; --muted: #9aa3d6; --pink: #ff3fa4; --cyan: #34e7ff; --accent: #39ff88; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink);
+    font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
+  #stage { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(ellipse 120% 60% at 50% 105%, #3a1464 0%, transparent 60%),
+                linear-gradient(180deg, #0b0f2a 0%, #141a46 55%, #22104a 100%); }
+  .grid { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 46%; opacity: .35;
+    background-image: linear-gradient(var(--pink) 2px, transparent 2px), linear-gradient(90deg, var(--pink) 2px, transparent 2px);
+    background-size: 90px 90px; transform: perspective(600px) rotateX(62deg); transform-origin: 50% 100%; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .brand { position: absolute; top: 70px; left: 0; right: 0; text-align: center; font-size: 34px; letter-spacing: 8px;
+    color: var(--cyan); font-weight: 700; text-shadow: 0 0 18px rgba(52,231,255,.7); }
+  .tag { position: absolute; left: 60px; bottom: 70px; font-size: 26px; color: var(--muted); letter-spacing: 2px; }
+  /* hook */
+  #hook .kicker { position: absolute; top: 560px; left: 70px; right: 70px; font-size: 54px; font-weight: 800; color: var(--pink);
+    letter-spacing: 6px; text-shadow: 0 0 24px rgba(255,63,164,.8); }
+  #hook .title { position: absolute; top: 660px; left: 70px; right: 70px; font-size: 104px; line-height: 1.05; font-weight: 800; }
+  #hook .sub { position: absolute; top: 1180px; left: 70px; right: 70px; font-size: 48px; color: var(--cyan); font-weight: 700; }
+  /* map */
+  #map svg { position: absolute; left: 60px; top: 300px; width: 960px; height: 960px; }
+  #map .region { position: absolute; top: 180px; left: 0; right: 0; text-align: center; font-size: 64px; font-weight: 800; }
+  #map .steps { position: absolute; top: 1330px; left: 70px; right: 70px; font-size: 46px; line-height: 1.35; }
+  .step { opacity: 0; margin-bottom: 22px; padding-left: 70px; position: relative; }
+  .step b { position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--accent);
+    color: #0b0f2a; font-size: 32px; display: flex; align-items: center; justify-content: center; }
+  .code { color: var(--accent); font-weight: 800; }
+  /* art */
+  #art .frame { position: absolute; left: 60px; top: 300px; width: 960px; height: 960px; border-radius: 36px; overflow: hidden;
+    box-shadow: 0 0 0 4px rgba(52,231,255,.6), 0 0 60px rgba(52,231,255,.35); background: #0d1236; }
+  #art img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+  #art .label { position: absolute; top: 1290px; left: 70px; right: 70px; font-size: 40px; color: var(--muted); letter-spacing: 4px; }
+  #art .what { position: absolute; top: 1360px; left: 70px; right: 70px; font-size: 62px; font-weight: 800; line-height: 1.15; }
+  #art .reward { position: absolute; top: 1640px; left: 70px; right: 70px; font-size: 42px; color: var(--accent); font-weight: 700; }
+  #art .ill { position: absolute; top: 1210px; right: 80px; font-size: 26px; color: var(--muted); }
+  /* outro */
+  #outro .big { position: absolute; top: 760px; left: 70px; right: 70px; text-align: center; font-size: 92px; font-weight: 800; line-height: 1.1; }
+  #outro .small { position: absolute; top: 1080px; left: 70px; right: 70px; text-align: center; font-size: 50px; color: var(--cyan); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid"></div>
+  <div class="brand">GTA 6 UNSEEN</div>
+
+  <div class="scene" id="hook">
+    <div class="kicker">GTA 6 SECRET</div>
+    <div class="title"></div>
+    <div class="sub">Where it is and how to trigger it ↓</div>
+  </div>
+
+  <div class="scene" id="map">
+    <div class="region"></div>
+    <svg viewBox="0 0 960 960"></svg>
+    <div class="steps"></div>
+    <div class="tag">Schematic map · not to scale · not the game's map</div>
+  </div>
+
+  <div class="scene" id="art">
+    <div class="frame"><img alt=""></div>
+    <div class="ill">Illustration · not gameplay</div>
+    <div class="label">WHAT YOU FIND</div>
+    <div class="what"></div>
+    <div class="reward"></div>
+  </div>
+
+  <div class="scene" id="outro">
+    <div class="big">Which secret should we map next?</div>
+    <div class="small">Follow GTA 6 Unseen: Vice City</div>
+  </div>
+</div>
+
+<script>
+// Scene timeline (seconds). SCENE_DURATION is read by the renderer.
+const T = { hook: [0, 3.5], map: [3.5, 15.5], art: [15.5, 24], outro: [24, 27] };
+window.SCENE_DURATION = 27;
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const DIRS = { N: [0, -1], NE: [.7, -.7], E: [1, 0], SE: [.7, .7], S: [0, 1], SW: [-.7, .7], W: [-1, 0], NW: [-.7, -.7] };
+let cfg = null, pathLen = 1;
+
+// Codes (4+ digits) and log-in names in CAPS stand out in the steps.
+const highlight = (s) => s.replace(/\b(\d{4,}|[A-Z]{4,})\b/g, '<span class="code">$1</span>');
+
+// Deterministic pseudo-random from the egg id, so every render of an egg looks the same.
+function rng(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+
+function buildMap(c) {
+  const r = rng(c.id), [dx, dy] = DIRS[c.dir] || DIRS.N;
+  const A = [480 - dx * 300, 480 - dy * 300], B = [480 + dx * 300, 480 + dy * 300];
+  const n = [-dy, dx], bend = (r() - .5) * 360;
+  const C1 = [A[0] + (B[0] - A[0]) * .33 + n[0] * bend, A[1] + (B[1] - A[1]) * .33 + n[1] * bend];
+  const C2 = [A[0] + (B[0] - A[0]) * .66 - n[0] * bend * .6, A[1] + (B[1] - A[1]) * .66 - n[1] * bend * .6];
+  let roads = "";
+  for (let i = 0; i < 9; i++) {   // loose, generic street grid: decoration only, not real geography
+    const x = 60 + i * 105 + (r() - .5) * 40, y = 60 + i * 105 + (r() - .5) * 40;
+    roads += `<line x1="${x}" y1="20" x2="${x + (r() - .5) * 120}" y2="940" /><line x1="20" y1="${y}" x2="940" y2="${y + (r() - .5) * 120}" />`;
+  }
+  const water = r() > .5 ? `<path d="M0 ${700 + r() * 120} C 240 ${640 + r() * 80}, 520 ${780 + r() * 80}, 960 ${690 + r() * 120} L960 960 L0 960Z" fill="#123a6b" opacity=".7"/>` : "";
+  $("#map svg").innerHTML = `
+    <rect x="0" y="0" width="960" height="960" rx="36" fill="#0d1236" stroke="rgba(52,231,255,.6)" stroke-width="4"/>
+    ${water}
+    <g stroke="rgba(154,163,214,.22)" stroke-width="10" stroke-linecap="round">${roads}</g>
+    <path id="route" d="M${A} C${C1} ${C2} ${B}" fill="none" stroke="${c.color}" stroke-width="16" stroke-linecap="round"
+      stroke-dasharray="1 1" style="filter: drop-shadow(0 0 12px ${c.color})"/>
+    <circle cx="${A[0]}" cy="${A[1]}" r="22" fill="#f4f1ff"/>
+    <text x="${A[0]}" y="${A[1] + (A[1] > 700 ? -44 : 64)}" fill="#f4f1ff" font-size="36" font-weight="700" text-anchor="middle">${c.from}</text>
+    <circle id="pulse" cx="${B[0]}" cy="${B[1]}" r="30" fill="none" stroke="${c.color}" stroke-width="6"/>
+    <circle id="dest" cx="${B[0]}" cy="${B[1]}" r="26" fill="${c.color}"/>
+    <text id="destLabel" x="${B[0]}" y="${B[1] + (B[1] > 700 ? -50 : 72)}" fill="${c.color}" font-size="40" font-weight="800" text-anchor="middle">★ ${c.to}</text>
+    <g transform="translate(870 90)"><circle r="46" fill="rgba(11,15,42,.8)" stroke="#9aa3d6" stroke-width="3"/>
+      <path d="M0 -34 L12 4 L0 -4 L-12 4Z" fill="#ff3fa4"/><text y="30" fill="#f4f1ff" font-size="26" font-weight="700" text-anchor="middle">N</text></g>`;
+  const route = $("#route");
+  pathLen = route.getTotalLength();
+  route.style.strokeDasharray = `${pathLen}`;
+}
+
+window.initScene = (c) => {
+  cfg = c;
+  document.documentElement.style.setProperty("--accent", c.color || "#39ff88");
+  $("#hook .title").textContent = c.hook || c.name;
+  $("#map .region").textContent = c.region;
+  $("#map .steps").innerHTML = (c.steps || []).map((s, i) => `<div class="step"><b>${i + 1}</b>${highlight(s)}</div>`).join("");
+  $("#art img").src = `art/${c.art}.svg`;
+  $("#art .what").textContent = c.see;
+  $("#art .reward").textContent = c.reward ? `Reward: ${c.reward}` : "";
+  buildMap(c);
+  return new Promise((res) => { const img = $("#art img"); if (img.complete) res(); else img.onload = img.onerror = () => res(); });
+};
+
+function show(id, t, [a, b]) {
+  const el = $(`#${id}`), fade = 0.35;
+  const o = t < a || t > b ? 0 : Math.min(clamp((t - a) / fade), clamp((b - t) / fade));
+  el.style.opacity = id === "outro" ? clamp((t - a) / fade) : o;
+  return clamp((t - a) / (b - a));
+}
+
+window.renderAtTime = (t) => {
+  if (!cfg) return;
+  const ph = show("hook", t, T.hook);
+  $("#hook .title").style.transform = `scale(${0.92 + 0.08 * ease(ph * 3)})`;
+  const pm = show("map", t, T.map);
+  $("#route").style.strokeDashoffset = `${pathLen * (1 - ease(clamp((pm - 0.08) / 0.5)))}`;
+  const arrived = clamp((pm - 0.55) / 0.1);
+  $("#dest").setAttribute("r", 26 * (0.4 + 0.6 * arrived));
+  const pulse = (t * 1.2) % 1;
+  $("#pulse").setAttribute("r", 30 + 60 * pulse);
+  $("#pulse").style.opacity = arrived * (1 - pulse);
+  $("#destLabel").style.opacity = arrived;
+  document.querySelectorAll("#map .step").forEach((s, i, all) => {
+    s.style.opacity = clamp((pm - 0.12 - i * (0.7 / all.length)) / 0.06);
+  });
+  const pa = show("art", t, T.art);
+  $("#art img").style.transform = `scale(${1.04 + 0.12 * pa}) translateY(${-14 * pa}px)`;
+  show("outro", t, T.outro);
+};
+
+// Browser preview: ?id=<egg> plays the Short in real time.
+if (!location.search.includes("render=1")) {
+  const id = new URLSearchParams(location.search).get("id") || "ufo-abduction";
+  fetch("../data/easter_eggs.json").then((r) => r.json()).then(async (d) => {
+    await window.initScene(d.eggs.find((e) => e.id === id));
+    const t0 = performance.now();
+    const loop = () => { window.renderAtTime(((performance.now() - t0) / 1000) % window.SCENE_DURATION); requestAnimationFrame(loop); };
+    loop();
+  });
+}
+</script>
+</body>
+</html>

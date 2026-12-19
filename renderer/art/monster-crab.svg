@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: a giant crab bursting out of a swamp lab. Not game art. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a2e"/><stop offset="1" stop-color="#3d1240"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3b4f"/><stop offset="1" stop-color="#071a2a"/></linearGradient>
+  </defs>
+  <rect width="960" height="960" fill="url(#sky)"/>
+  <!-- lab hut on stilts -->
+  <rect x="80" y="330" width="290" height="190" fill="#2b2252"/>
+  <path d="M60 340 L225 240 L390 340Z" fill="#41336f"/>
+  <rect x="120" y="380" width="80" height="60" fill="#39ff88" opacity=".5"/>
+  <rect x="250" y="380" width="80" height="60" fill="#39ff88" opacity=".25"/>
+  <g stroke="#5b4a8f" stroke-width="14"><line x1="110" y1="520" x2="110" y2="690"/><line x1="340" y1="520" x2="340" y2="690"/></g>
+  <rect x="150" y="470" width="150" height="24" fill="#ffd23c"/>
+  <text x="225" y="490" fill="#0b0f2a" font-family="DejaVu Sans, Arial" font-size="20" font-weight="800" text-anchor="middle">DANGER · LAB</text>
+  <!-- swamp water -->
+  <rect y="640" width="960" height="320" fill="url(#water)"/>
+  <g stroke="#34e7ff" stroke-width="5" opacity=".45" fill="none"><path d="M60 700 q40 -14 80 0 t80 0"/><path d="M600 860 q40 -14 80 0 t80 0"/><path d="M380 780 q40 -14 80 0 t80 0"/></g>
+  <!-- giant crab -->
+  <g transform="translate(610 560)">
+    <g stroke="#ff5a3c" stroke-width="22" stroke-linecap="round" fill="none">
+      <path d="M-150 60 L-250 140 L-280 230"/><path d="M-130 90 L-200 180 L-210 260"/>
+      <path d="M150 60 L250 140 L280 230"/><path d="M130 90 L200 180 L210 260"/>
+      <path d="M-120 -30 L-210 -140"/><path d="M120 -30 L210 -140"/>
+    </g>
+    <path d="M-270 -150 a70 60 0 1 1 120 -40 l-40 30 l60 10 a70 60 0 0 1 -140 0Z" fill="#ff5a3c"/>
+    <path d="M270 -150 a70 60 0 1 0 -120 -40 l40 30 l-60 10 a70 60 0 0 0 140 0Z" fill="#ff5a3c"/>
+    <ellipse cx="0" cy="40" rx="190" ry="120" fill="#ff6e4a"/>
+    <ellipse cx="0" cy="20" rx="160" ry="80" fill="#ff8a5c"/>
+    <g stroke="#ff5a3c" stroke-width="14"><line x1="-50" y1="-70" x2="-60" y2="-140"/><line x1="50" y1="-70" x2="60" y2="-140"/></g>
+    <circle cx="-60" cy="-150" r="26" fill="#f4f1ff"/><circle cx="60" cy="-150" r="26" fill="#f4f1ff"/>
+    <circle cx="-56" cy="-146" r="12" fill="#0b0f2a"/><circle cx="64" cy="-146" r="12" fill="#0b0f2a"/>
+    <g fill="#39ff88" opacity=".8"><circle cx="-80" cy="40" r="12"/><circle cx="30" cy="70" r="9"/><circle cx="90" cy="20" r="14"/></g>
+  </g>
+  <ellipse cx="610" cy="830" rx="300" ry="30" fill="#34e7ff" opacity=".18"/>
+</svg>

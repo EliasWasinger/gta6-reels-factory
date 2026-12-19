@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: a tiny islet seen from above with SOS spelled in debris. Not game art. -->
+  <defs>
+    <radialGradient id="sea" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#1fb5c9"/><stop offset=".55" stop-color="#127a9e"/><stop offset="1" stop-color="#0a2f5c"/></radialGradient>
+    <radialGradient id="sand" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffe6a6"/><stop offset="1" stop-color="#f3c66a"/></radialGradient>
+  </defs>
+  <rect width="960" height="960" fill="url(#sea)"/>
+  <g stroke="#bff6ff" stroke-width="4" fill="none" opacity=".35">
+    <ellipse cx="480" cy="500" rx="400" ry="300"/><ellipse cx="480" cy="500" rx="440" ry="340"/>
+  </g>
+  <path d="M160 520 C 160 330, 380 250, 560 280 C 760 310, 840 450, 790 590 C 740 720, 520 770, 360 730 C 230 700, 160 640, 160 520Z" fill="url(#sand)"/>
+  <!-- palms from above -->
+  <g transform="translate(640 380)"><g fill="#2fbf71"><path d="M0 0 L90 -30 L40 10Z"/><path d="M0 0 L-80 -50 L-30 10Z"/><path d="M0 0 L30 90 L-10 30Z"/><path d="M0 0 L-70 60 L-20 10Z"/><path d="M0 0 L80 50 L20 20Z"/></g><circle r="12" fill="#7a5a2a"/></g>
+  <g transform="translate(300 400) scale(.8)"><g fill="#27a862"><path d="M0 0 L90 -30 L40 10Z"/><path d="M0 0 L-80 -50 L-30 10Z"/><path d="M0 0 L30 90 L-10 30Z"/><path d="M0 0 L-70 60 L-20 10Z"/></g><circle r="12" fill="#7a5a2a"/></g>
+  <!-- SOS in debris (planks and bottles) -->
+  <g fill="#6b3f1d" stroke="#3d2410" stroke-width="3">
+    <!-- S -->
+    <rect x="250" y="500" width="110" height="22" rx="4"/><rect x="250" y="500" width="22" height="70" rx="4"/>
+    <rect x="250" y="560" width="110" height="22" rx="4"/><rect x="338" y="560" width="22" height="70" rx="4"/><rect x="250" y="620" width="110" height="22" rx="4"/>
+    <!-- O -->
+    <rect x="410" y="500" width="110" height="22" rx="4"/><rect x="410" y="620" width="110" height="22" rx="4"/>
+    <rect x="410" y="500" width="22" height="142" rx="4"/><rect x="498" y="500" width="22" height="142" rx="4"/>
+    <!-- S -->
+    <rect x="570" y="500" width="110" height="22" rx="4"/><rect x="570" y="500" width="22" height="70" rx="4"/>
+    <rect x="570" y="560" width="110" height="22" rx="4"/><rect x="658" y="560" width="22" height="70" rx="4"/><rect x="570" y="620" width="110" height="22" rx="4"/>
+  </g>
+  <g fill="#39ff88" opacity=".85"><rect x="300" y="680" width="12" height="30" rx="4"/><rect x="330" y="690" width="12" height="30" rx="4" transform="rotate(30 336 705)"/>
+    <rect x="600" y="690" width="12" height="30" rx="4" transform="rotate(-20 606 705)"/></g>
+  <!-- life ring -->
+  <circle cx="760" cy="640" r="34" fill="none" stroke="#ff3fa4" stroke-width="16"/>
+  <circle cx="760" cy="640" r="34" fill="none" stroke="#f4f1ff" stroke-width="16" stroke-dasharray="18 35"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: a UFO over a roadside motel at night. Not game art. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070a22"/><stop offset="1" stop-color="#2a1458"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39ff88" stop-opacity=".75"/><stop offset="1" stop-color="#39ff88" stop-opacity=".05"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#39ff88" stop-opacity=".6"/><stop offset="1" stop-color="#39ff88" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="960" height="960" fill="url(#sky)"/>
+  <g fill="#f4f1ff"><circle cx="90" cy="110" r="3"/><circle cx="260" cy="70" r="2"/><circle cx="420" cy="150" r="3"/><circle cx="700" cy="90" r="2"/>
+    <circle cx="860" cy="170" r="3"/><circle cx="560" cy="60" r="2"/><circle cx="150" cy="260" r="2"/><circle cx="800" cy="300" r="2"/></g>
+  <circle cx="160" cy="170" r="54" fill="#f6e7b4"/><circle cx="182" cy="156" r="54" fill="#0f1236"/>
+  <!-- desert ground and road -->
+  <path d="M0 700 C 240 670, 620 690, 960 660 L960 960 L0 960Z" fill="#1b1440"/>
+  <path d="M380 960 L470 700 L510 700 L640 960Z" fill="#2c2457"/>
+  <path d="M478 720 L482 720 L470 790 L462 790Z M458 830 L466 830 L448 920 L436 920Z" fill="#ffd23c"/>
+  <!-- beam -->
+  <path d="M520 300 L700 300 L860 760 L360 760Z" fill="url(#beam)"/>
+  <ellipse cx="610" cy="760" rx="250" ry="40" fill="url(#glow)"/>
+  <!-- motel -->
+  <rect x="70" y="560" width="300" height="150" fill="#3b2a6b"/>
+  <rect x="70" y="545" width="300" height="22" fill="#ff3fa4"/>
+  <g fill="#ffd23c" opacity=".9"><rect x="95" y="600" width="44" height="40"/><rect x="165" y="600" width="44" height="40"/><rect x="235" y="600" width="44" height="40" opacity=".35"/><rect x="305" y="600" width="44" height="40"/></g>
+  <rect x="300" y="430" width="16" height="130" fill="#5b4a8f"/>
+  <rect x="250" y="380" width="160" height="70" rx="10" fill="#0b0f2a" stroke="#ff3fa4" stroke-width="6"/>
+  <text x="330" y="428" fill="#ff3fa4" font-family="DejaVu Sans, Arial" font-size="36" font-weight="800" text-anchor="middle">MOTEL</text>
+  <!-- car parked -->
+  <path d="M650 700 h150 a20 20 0 0 1 20 20 v20 h-190 v-20 a20 20 0 0 1 20 -20Z" fill="#34e7ff"/>
+  <path d="M680 700 l20 -30 h70 l20 30Z" fill="#1d8fa6"/>
+  <circle cx="675" cy="745" r="17" fill="#0b0f2a"/><circle cx="790" cy="745" r="17" fill="#0b0f2a"/>
+  <!-- UFO -->
+  <ellipse cx="610" cy="300" rx="210" ry="52" fill="#9aa3d6"/>
+  <ellipse cx="610" cy="286" rx="210" ry="40" fill="#c9cff0"/>
+  <path d="M520 270 a90 70 0 0 1 180 0Z" fill="#34e7ff" opacity=".85"/>
+  <g fill="#39ff88"><circle cx="460" cy="300" r="10"/><circle cx="535" cy="318" r="10"/><circle cx="610" cy="324" r="10"/><circle cx="685" cy="318" r="10"/><circle cx="760" cy="300" r="10"/></g>
+</svg>

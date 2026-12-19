@@ -1,0 +1,55 @@
+# Renders the easter egg Shorts (renderer/egg.html: our own schematic maps and illustrations,
+# synthesized music) and publishes them as assets of the GitHub release "eggs", where
+# daily-shorts picks them up. Nothing here is game footage, so public assets are fine.
+name: render-eggs
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Egg ids to render, space separated (empty = every egg with art)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-eggs
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      IDS: ${{ inputs.ids }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core fonts-noto-color-emoji
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Render
+        run: |
+          [[ "$IDS" =~ ^[a-z0-9\ -]*$ ]] || { echo "bad ids"; exit 1; }
+          node renderer/render_egg.mjs $IDS --out out/eggs
+          ls -la out/eggs out/eggs/reels
+      - name: Publish to the "eggs" release
+        run: |
+          gh release view eggs >/dev/null 2>&1 || gh release create eggs --title "Easter egg Shorts" \
+            --notes "Rendered by render-eggs.yml: our own schematic maps and illustrations, not gameplay." --latest=false
+          # Merge with the eggs already published, so rendering a few ids keeps the others.
+          mkdir -p prev && gh release download eggs -p manifest.json -D prev 2>/dev/null || true
+          node -e '
+            const fs = require("fs");
+            const now = JSON.parse(fs.readFileSync("out/eggs/manifest.json"));
+            const old = fs.existsSync("prev/manifest.json") ? JSON.parse(fs.readFileSync("prev/manifest.json")) : null;
+            const ids = new Set(now.videos[0].reels.map((r) => r.egg));
+            if (old) now.videos[0].reels.push(...old.videos[0].reels.filter((r) => !ids.has(r.egg)));
+            fs.writeFileSync("out/eggs/manifest.json", JSON.stringify(now, null, 2));
+            console.log(now.videos[0].reels.length + " eggs in the release manifest");'
+          gh release upload eggs out/eggs/reels/*.mp4 out/eggs/manifest.json --clobber
