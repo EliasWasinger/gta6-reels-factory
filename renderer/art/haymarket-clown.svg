@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: a rooftop carnival at night, balloons and a creepy clown face in the dark. Not game art. -->
+  <defs>
+    <radialGradient id="spot" cx=".5" cy=".35" r=".5"><stop offset="0" stop-color="#ffd23c" stop-opacity=".45"/><stop offset="1" stop-color="#ffd23c" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="960" height="960" fill="#0b0a1f"/>
+  <circle cx="480" cy="340" r="420" fill="url(#spot)"/>
+  <!-- tent -->
+  <path d="M180 700 L480 260 L780 700Z" fill="#ff3fa4"/>
+  <path d="M300 700 L480 260 L420 700Z M540 700 L480 260 L660 700Z" fill="#f4f1ff"/>
+  <path d="M180 700 q50 40 100 0 q50 40 100 0 q50 40 100 0 q50 40 100 0 q50 40 100 0 q50 40 100 0" fill="#ffd23c"/>
+  <rect x="470" y="220" width="20" height="50" fill="#ffd23c"/><path d="M490 220 l50 15 l-50 15Z" fill="#34e7ff"/>
+  <!-- string lights -->
+  <path d="M0 160 q240 120 480 60 q240 -60 480 60" stroke="#9aa3d6" stroke-width="3" fill="none"/>
+  <g fill="#ffd23c"><circle cx="80" cy="205" r="9"/><circle cx="200" cy="245" r="9"/><circle cx="320" cy="250" r="9"/><circle cx="640" cy="200" r="9"/><circle cx="760" cy="200" r="9"/><circle cx="880" cy="200" r="9"/></g>
+  <!-- balloons -->
+  <g><line x1="120" y1="420" x2="140" y2="660" stroke="#f4f1ff" stroke-width="3"/><ellipse cx="120" cy="390" rx="46" ry="56" fill="#34e7ff"/>
+    <line x1="840" y1="380" x2="820" y2="660" stroke="#f4f1ff" stroke-width="3"/><ellipse cx="840" cy="350" rx="46" ry="56" fill="#39ff88"/>
+    <line x1="200" y1="480" x2="150" y2="660" stroke="#f4f1ff" stroke-width="3"/><ellipse cx="205" cy="450" rx="38" ry="46" fill="#ff5a3c"/></g>
+  <!-- rooftop -->
+  <rect y="700" width="960" height="260" fill="#1b1440"/>
+  <g stroke="#3b2a6b" stroke-width="6"><line x1="0" y1="760" x2="960" y2="760"/><line x1="0" y1="840" x2="960" y2="840"/></g>
+  <!-- clown face peeking from the tent door -->
+  <path d="M430 700 v-150 a50 50 0 0 1 100 0 v150Z" fill="#0b0a1f"/>
+  <circle cx="480" cy="600" r="44" fill="#f4f1ff"/>
+  <circle cx="440" cy="575" r="22" fill="#ff5a3c"/><circle cx="520" cy="575" r="22" fill="#ff5a3c"/>
+  <circle cx="465" cy="592" r="7" fill="#0b0a1f"/><circle cx="495" cy="592" r="7" fill="#0b0a1f"/>
+  <circle cx="480" cy="610" r="11" fill="#ff3fa4"/>
+  <path d="M455 625 q25 20 50 0" stroke="#ff3fa4" stroke-width="6" fill="none"/>
+</svg>

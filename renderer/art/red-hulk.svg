@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: a huge red-skinned farmer in overalls and a straw hat in front of a barn. Not game art. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+  </defs>
+  <rect width="960" height="960" fill="url(#sky)"/>
+  <!-- barn -->
+  <rect x="580" y="300" width="320" height="340" fill="#a8322a"/>
+  <path d="M560 310 L740 170 L920 310Z" fill="#7a1f1a"/>
+  <rect x="680" y="440" width="120" height="200" fill="#f4f1ff"/>
+  <path d="M680 440 L800 640 M800 440 L680 640" stroke="#a8322a" stroke-width="12"/>
+  <!-- field and fence -->
+  <rect y="620" width="960" height="340" fill="#c9a24a"/>
+  <g stroke="#7a5a2a" stroke-width="10"><line x1="0" y1="700" x2="960" y2="700"/><line x1="0" y1="740" x2="960" y2="740"/>
+    <line x1="60" y1="680" x2="60" y2="770"/><line x1="860" y1="680" x2="860" y2="770"/></g>
+  <!-- giant farmer -->
+  <g transform="translate(340 0)">
+    <!-- legs -->
+    <rect x="-90" y="700" width="70" height="200" fill="#2a4f8f"/><rect x="20" y="700" width="70" height="200" fill="#2a4f8f"/>
+    <rect x="-100" y="880" width="90" height="40" rx="10" fill="#3d2410"/><rect x="10" y="880" width="90" height="40" rx="10" fill="#3d2410"/>
+    <!-- arms -->
+    <path d="M-150 420 q-110 80 -90 260" stroke="#d9363e" stroke-width="80" stroke-linecap="round" fill="none"/>
+    <path d="M150 420 q110 80 90 260" stroke="#d9363e" stroke-width="80" stroke-linecap="round" fill="none"/>
+    <circle cx="-240" cy="690" r="50" fill="#d9363e"/><circle cx="240" cy="690" r="50" fill="#d9363e"/>
+    <!-- torso -->
+    <path d="M-170 400 q170 -60 340 0 l-30 320 h-280Z" fill="#d9363e"/>
+    <path d="M-110 520 h220 l-10 200 h-200Z" fill="#3a7bd5"/>
+    <g stroke="#3a7bd5" stroke-width="22"><line x1="-100" y1="530" x2="-130" y2="410"/><line x1="100" y1="530" x2="130" y2="410"/></g>
+    <circle cx="-90" cy="540" r="10" fill="#ffd23c"/><circle cx="90" cy="540" r="10" fill="#ffd23c"/>
+    <!-- head -->
+    <rect x="-30" y="330" width="60" height="50" fill="#c22d35"/>
+    <ellipse cx="0" cy="300" rx="80" ry="72" fill="#d9363e"/>
+    <path d="M-50 290 h30 M20 290 h30" stroke="#0b0f2a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-30 330 q30 -14 60 0" stroke="#0b0f2a" stroke-width="8" fill="none"/>
+    <!-- straw hat -->
+    <ellipse cx="0" cy="245" rx="140" ry="26" fill="#ffd23c"/>
+    <path d="M-70 245 q0 -80 70 -84 q70 4 70 84Z" fill="#f3c66a"/>
+    <rect x="-70" y="222" width="140" height="16" fill="#a8322a"/>
+  </g>
+  <!-- small hearts -->
+  <g fill="#ff3fa4"><path d="M120 300 c-20 -30 -60 0 0 40 c60 -40 20 -70 0 -40Z"/><path d="M500 180 c-14 -20 -42 0 0 28 c42 -28 14 -48 0 -28Z"/></g>
+</svg>

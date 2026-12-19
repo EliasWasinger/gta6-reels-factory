@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: a shaggy ape-like silhouette with glowing eyes in a mangrove swamp at night. Not game art. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07131f"/><stop offset="1" stop-color="#123a3a"/></linearGradient>
+    <radialGradient id="moon"><stop offset="0" stop-color="#f6e7b4"/><stop offset="1" stop-color="#f6e7b4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="960" height="960" fill="url(#sky)"/>
+  <circle cx="700" cy="220" r="200" fill="url(#moon)" opacity=".5"/>
+  <circle cx="700" cy="220" r="70" fill="#f6e7b4"/>
+  <!-- water -->
+  <rect y="700" width="960" height="260" fill="#0a2a2f"/>
+  <g stroke="#39ff88" stroke-width="4" opacity=".3" fill="none"><path d="M80 760 q40 -12 80 0 t80 0"/><path d="M600 820 q40 -12 80 0 t80 0"/><path d="M340 900 q40 -12 80 0 t80 0"/></g>
+  <!-- mangrove roots and trees -->
+  <g stroke="#0a1f1c" stroke-width="16" fill="none" stroke-linecap="round">
+    <path d="M110 720 q20 -90 40 -260 M150 460 q-60 120 -110 260 M150 460 q60 130 90 260"/>
+    <path d="M820 730 q-20 -90 -30 -280 M790 450 q-60 140 -100 280 M790 450 q70 130 120 280"/>
+  </g>
+  <g fill="#0f3a2a"><ellipse cx="150" cy="420" rx="170" ry="90"/><ellipse cx="790" cy="410" rx="180" ry="90"/><ellipse cx="60" cy="350" rx="110" ry="70"/><ellipse cx="900" cy="350" rx="110" ry="70"/></g>
+  <!-- the creature -->
+  <g fill="#3d2a1a">
+    <path d="M400 720 q-20 -180 20 -300 q60 -90 120 0 q40 120 20 300Z"/>
+    <ellipse cx="480" cy="390" rx="64" ry="70"/>
+    <path d="M425 470 q-80 60 -90 200 q30 0 40 -20 q10 -100 60 -150Z"/>
+    <path d="M535 470 q80 60 90 200 q-30 0 -40 -20 q-10 -100 -60 -150Z"/>
+  </g>
+  <g stroke="#3d2a1a" stroke-width="6" stroke-linecap="round"><line x1="420" y1="520" x2="405" y2="545"/><line x1="540" y1="560" x2="555" y2="585"/><line x1="470" y1="610" x2="460" y2="640"/><line x1="500" y1="500" x2="510" y2="525"/></g>
+  <ellipse cx="480" cy="720" rx="120" ry="18" fill="#07131f" opacity=".7"/>
+  <circle cx="458" cy="385" r="10" fill="#ffd23c"/><circle cx="502" cy="385" r="10" fill="#ffd23c"/>
+  <!-- stink lines -->
+  <g stroke="#39ff88" stroke-width="5" fill="none" opacity=".7"><path d="M600 380 q20 -20 0 -40 q-20 -20 0 -40"/><path d="M640 420 q20 -20 0 -40 q-20 -20 0 -40"/><path d="M340 390 q-20 -20 0 -40 q20 -20 0 -40"/></g>
+</svg>

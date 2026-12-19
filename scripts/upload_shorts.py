@@ -60,10 +60,26 @@ SERIES = {
                  "Grand Theft Auto VI", "Shorts"],
         "titles": ["GTA 6 secret: {label} 👀", "{label} | GTA 6 easter egg #{n}", "How to find the {label} in GTA 6"],
         "hooks": [""],
-        "desc": ("GTA 6 easter egg #{n}: {label}.\nWhere: {where}\nHow: {how}\nWhat you find: {see}\n\n"
+        "desc": ("GTA 6 easter egg #{n}: {label}.\nWhere: {region}\nHow:\n{steps}\nWhat you find: {see}\n\n"
                  "Schematic map and illustrations made by us, not gameplay and not the game's map.\n"
                  "Details come from fan guides; tell us in the comments if something changed.\n\n"),
         "hashtags": "#GTA6 #GTA6EasterEggs #Shorts",
+    },
+    # Spanish twin of "eggs": published only after the English version of the same egg.
+    "eggs-es": {
+        "lang": "es",
+        "playlist": "Easter eggs de GTA 6 (en español)",
+        "playlist_desc": "Dónde está cada easter egg de GTA 6 y cómo activarlo. Mapas esquemáticos e ilustraciones propias.",
+        "tags": ["GTA 6", "GTA 6 easter eggs", "secretos GTA 6", "GTA 6 español", "GTA VI", "guía GTA 6",
+                 "Grand Theft Auto VI", "Shorts"],
+        "titles": ["Secreto de GTA 6: {label} 👀", "{label} | easter egg de GTA 6 #{n}", "Cómo encontrar: {label} en GTA 6"],
+        "hooks": [""],
+        "desc": ("Easter egg de GTA 6 #{n}: {label}.\nDónde: {region}\nCómo:\n{steps}\nQué encontrás: {see}\n\n"
+                 "Mapa esquemático e ilustraciones hechos por nosotros: no es gameplay ni el mapa del juego.\n"
+                 "Los datos vienen de guías de fans; contanos en los comentarios si algo cambió.\n\n"),
+        "footer": ("GTA 6 Unseen: Vice City: choques, easter eggs y los detalles de Leonida que se te pasaron.\n"
+                   "Canal de fans no oficial, sin relación con Rockstar Games ni Take-Two.\n\n"),
+        "hashtags": "#GTA6 #GTA6EasterEggs #GTA6Español #Shorts",
     },
 }
 
@@ -100,15 +116,17 @@ def sync(q, root):
     known = {(i["kernel"], i["file"]) for i in q["items"]}
     added = 0
     for kernel, manifest in manifests(root):
-        series = MODE_SERIES.get(manifest.get("config", {}).get("mode", "crash"), "crash")
+        base = MODE_SERIES.get(manifest.get("config", {}).get("mode", "crash"), "crash")
         new = []
         for v in manifest["videos"]:
             for r in v["reels"]:
+                series = f"{base}-{r['lang']}" if r.get("lang", "en") != "en" else base
                 if (kernel, r["file"]) not in known:
                     new.append({"kernel": kernel, "series": series, "file": r["file"], "source": v["source"],
                                 "crash_at": r["crash_at"], "duration": round(r["end"] - r["start"], 1),
                                 "score": r["score"], "status": "pending", "video_id": None, "publish_at": None,
-                                **{k: r[k] for k in ("label", "where", "how", "see") if r.get(k)}})
+                                **{k: r[k] for k in ("label", "where", "how", "see", "region", "steps", "reward",
+                                                     "lang", "twin", "captions") if r.get(k)}})
         new.sort(key=lambda i: -i["score"])
         q["items"].extend(new)
         added += len(new)
@@ -123,13 +141,19 @@ def pick(q, count):
     for i in q["items"]:
         if i["status"] == "scheduled":
             last_used[i["series"]] = max(last_used.get(i["series"], ""), i.get("publish_at") or "")
+    done = {(i["kernel"], i["file"]) for i in q["items"] if i["status"] == "scheduled"}
+    # A translated version waits until its English twin is scheduled (in an earlier run or earlier in this one).
+    ready = lambda i: not i.get("twin") or (i["kernel"], i["twin"]) in done
     out = []
-    for k in range(min(count, len(pending))):
+    for k in range(count):
+        if not any(ready(i) for i in pending):
+            break
         order = list(SERIES)   # ties (e.g. never published) follow the order series were added
-        series = min({i["series"] for i in pending}, key=lambda s: (last_used.get(s, ""), order.index(s) if s in order else 99))
-        item = next(i for i in pending if i["series"] == series)
+        series = min({i["series"] for i in pending if ready(i)}, key=lambda s: (last_used.get(s, ""), order.index(s) if s in order else 99))
+        item = next(i for i in pending if i["series"] == series and ready(i))
         pending.remove(item)
         out.append(item)
+        done.add((item["kernel"], item["file"]))
         last_used[series] = f"~{k}"   # sorts after any date: just used
     return out
 
@@ -138,9 +162,10 @@ def metadata(item, q):
     s = SERIES[item["series"]]
     n = 1 + sum(1 for i in q["items"] if i["status"] == "scheduled" and i["series"] == item["series"])
     fields = {"n": n, "hook": s["hooks"][n % len(s["hooks"])], "label": item.get("label", ""),
-              "where": item.get("where", ""), "how": item.get("how", ""), "see": item.get("see", "")}
+              "where": item.get("where", ""), "how": item.get("how", ""), "see": item.get("see", ""),
+              "region": item.get("region", ""), "steps": "\n".join(f"{k}. {st}" for k, st in enumerate(item.get("steps", []), 1))}
     title = s["titles"][n % len(s["titles"])].format(**fields)
-    return title[:100], s["desc"].format(**fields) + FOOTER + s["hashtags"]
+    return title[:100], s["desc"].format(**fields) + s.get("footer", FOOTER) + s["hashtags"]
 
 
 def next_slots(count, taken):
@@ -184,11 +209,11 @@ def ensure_playlist(yt, series):
     return pid
 
 
-def upload(yt, path, title, description, tags, publish_at):
+def upload(yt, path, title, description, tags, publish_at, lang="en"):
     from googleapiclient.http import MediaFileUpload
     body = {
         "snippet": {"title": title, "description": description, "tags": tags, "categoryId": "20",  # Gaming
-                    "defaultLanguage": "en"},  # YouTube rejects "zxx" (no speech) as audio language
+                    "defaultLanguage": lang},  # YouTube rejects "zxx" (no speech) as audio language
         "status": {"privacyStatus": "private", "publishAt": publish_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
                    "license": "youtube", "embeddable": True, "publicStatsViewable": True},
@@ -245,10 +270,18 @@ def main():
         if a.dry_run:
             print(f"[DRY_RUN] {item['kernel']}/{item['file']} -> '{title}' at {when:%Y-%m-%d %H:%M} UTC")
             continue
-        vid = upload(yt, path, title, desc, SERIES[item["series"]]["tags"], when)
+        lang = SERIES[item["series"]].get("lang", "en")
+        vid = upload(yt, path, title, desc, SERIES[item["series"]]["tags"], when, lang)
         item.update(status="scheduled", video_id=vid, publish_at=when.strftime("%Y-%m-%dT%H:%M:%SZ"), title=title)
         save_queue(q)        # keep progress even if a later upload fails
         print(f"[youtube] {item['file']} -> https://youtu.be/{vid} ('{title}', public at {when:%H:%M} UTC)")
+        srt = os.path.join(a.kout, item["kernel"], item["captions"]) if item.get("captions") else None
+        if srt and os.path.exists(srt):
+            try:
+                add_captions(yt, vid, srt, lang)
+                print(f"[youtube] captions ({lang}) added")
+            except Exception as err:      # best effort: the on-screen text carries the same words
+                print(f"[youtube] WARNING captions: {err}")
         try:
             yt.playlistItems().insert(part="snippet", body={"snippet": {
                 "playlistId": ensure_playlist(yt, item["series"]),
@@ -259,6 +292,13 @@ def main():
     save_queue(q)
     left = sum(1 for i in q["items"] if i["status"] == "pending")
     print(f"[queue] {left} reels left")
+
+
+def add_captions(yt, video_id, srt_path, lang):
+    from googleapiclient.http import MediaFileUpload
+    yt.captions().insert(part="snippet", body={"snippet": {
+        "videoId": video_id, "language": lang, "name": {"en": "English", "es": "Español"}.get(lang, lang), "isDraft": False}},
+        media_body=MediaFileUpload(srt_path, mimetype="application/octet-stream")).execute()
 
 
 def video_problems(yt, items):

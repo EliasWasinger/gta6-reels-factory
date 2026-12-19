@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: four ordinary box turtles in glowing green water inside a concrete channel at night. Not game art. -->
+  <defs>
+    <linearGradient id="ooze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dff6a"/><stop offset="1" stop-color="#1f8f3a"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#7dff6a" stop-opacity=".55"/><stop offset="1" stop-color="#7dff6a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="960" height="960" fill="#0b1020"/>
+  <!-- tunnel arch -->
+  <path d="M80 960 V420 a400 340 0 0 1 800 0 V960Z" fill="#2a3048"/>
+  <path d="M170 960 V450 a310 260 0 0 1 620 0 V960Z" fill="#141a2e"/>
+  <g stroke="#3b4366" stroke-width="5"><path d="M80 520 H170 M790 520 H880 M80 640 H170 M790 640 H880 M80 760 H170 M790 760 H880"/></g>
+  <circle cx="480" cy="640" r="420" fill="url(#glow)"/>
+  <!-- green water -->
+  <path d="M170 660 q80 -20 155 0 t155 0 t155 0 t155 0 V960 H170Z" fill="url(#ooze)"/>
+  <g fill="#c9ffb8" opacity=".7"><circle cx="260" cy="760" r="8"/><circle cx="600" cy="820" r="10"/><circle cx="720" cy="720" r="6"/><circle cx="400" cy="880" r="7"/></g>
+  <!-- four box turtles (plain animals) -->
+  <g id="t">
+    <ellipse cx="0" cy="0" rx="70" ry="38" fill="#5b3a1d"/>
+    <path d="M-40 -20 l20 -12 h40 l20 12 l-20 14 h-40Z M-50 8 h30 M20 8 h30" stroke="#ffd23c" stroke-width="5" fill="none"/>
+    <ellipse cx="82" cy="4" rx="22" ry="16" fill="#8a6a3a"/><circle cx="90" cy="0" r="4" fill="#0b1020"/>
+  </g>
+  <use href="#t" x="290" y="690"/>
+  <use href="#t" x="560" y="700" transform="scale(-1 1) translate(-1120 0)"/>
+  <use href="#t" x="380" y="800"/>
+  <use href="#t" x="620" y="830" transform="scale(-1 1) translate(-1240 0)"/>
+  <!-- pipe dripping ooze -->
+  <rect x="440" y="380" width="80" height="60" rx="10" fill="#56609e"/>
+  <path d="M465 440 v120 q15 30 30 0 v-120Z" fill="#7dff6a" opacity=".9"/>
+</svg>

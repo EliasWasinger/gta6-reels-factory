@@ -81,3 +81,31 @@ def test_three_series_rotation_and_egg_metadata(tmp_path):
     egg = next(i for i in q["items"] if i["series"] == "eggs")
     title, desc = U.metadata(egg, q)
     assert "UFO abduction" in title and "Kelly County" in desc and "not gameplay" in desc
+
+
+def test_spanish_twin_waits_for_english(tmp_path):
+    q = {"settings": {"per_day": 1}, "items": []}
+    d = tmp_path / "gta6-eggs" / "reels"
+    d.mkdir(parents=True)
+    reels = []
+    for lang in ("en", "es"):
+        (d / f"ufo.{lang}.mp4").write_bytes(b"x")
+        (d / f"ufo.{lang}.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nhi\n")
+        reels.append({"file": f"reels/ufo.{lang}.mp4", "captions": f"reels/ufo.{lang}.srt", "lang": lang,
+                      "twin": None if lang == "en" else "reels/ufo.en.mp4", "egg": "ufo",
+                      "label": "UFO" if lang == "en" else "OVNI", "crash_at": 0, "start": 0, "end": 27, "score": 2,
+                      "region": "Kelly County", "steps": ["Go alone", "Wait"] if lang == "en" else ["Andá solo", "Esperá"],
+                      "see": "A UFO" if lang == "en" else "Un OVNI"})
+    (tmp_path / "gta6-eggs" / "manifest.json").write_text(json.dumps(
+        {"config": {"mode": "eggs"}, "videos": [{"source": "data/easter_eggs.json", "reels": reels}]}))
+    assert U.sync(q, str(tmp_path)) == 2
+    es = next(i for i in q["items"] if i["series"] == "eggs-es")
+    # Alone, the Spanish one is not ready; in one batch it comes right after its English twin.
+    en = next(i for i in q["items"] if i["series"] == "eggs")
+    en["status"] = "missing"
+    assert U.pick(q, 2) == []
+    en["status"] = "pending"
+    assert [i["series"] for i in U.pick(q, 2)] == ["eggs", "eggs-es"]
+    title, desc = U.metadata(es, q)
+    assert "OVNI" in title and "1. Andá solo" in desc and "Canal de fans no oficial" in desc
+    assert "Unofficial" not in desc

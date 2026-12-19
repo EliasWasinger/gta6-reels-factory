@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: a beach restroom stall with a warning flyer and a phone scanning it. Not game art. -->
+  <rect width="960" height="960" fill="#0f2a3a"/>
+  <g fill="#123a4f"><rect x="0" y="0" width="960" height="60"/></g>
+  <g stroke="#1b4a63" stroke-width="3"><path d="M0 120 H960 M0 200 H960 M0 280 H960 M0 360 H960 M0 440 H960 M0 520 H960 M0 600 H960 M0 680 H960"/>
+    <path d="M120 60 V720 M240 60 V720 M360 60 V720 M480 60 V720 M600 60 V720 M720 60 V720 M840 60 V720"/></g>
+  <rect y="720" width="960" height="240" fill="#2a3b52"/>
+  <!-- stall walls -->
+  <rect x="60" y="140" width="40" height="620" fill="#ff5a3c"/>
+  <rect x="860" y="140" width="40" height="620" fill="#ff5a3c"/>
+  <!-- toilet -->
+  <rect x="370" y="420" width="220" height="140" rx="20" fill="#f4f1ff"/>
+  <rect x="400" y="440" width="160" height="20" rx="8" fill="#c9cff0"/>
+  <circle cx="560" cy="450" r="10" fill="#9aa3d6"/>
+  <path d="M340 600 h280 a20 20 0 0 1 0 40 q-20 90 -140 100 q-120 -10 -140 -100 a20 20 0 0 1 0 -40Z" fill="#f4f1ff"/>
+  <ellipse cx="480" cy="610" rx="120" ry="22" fill="#c9cff0"/>
+  <rect x="430" y="740" width="100" height="40" fill="#e3e6f7"/>
+  <!-- warning flyer -->
+  <g transform="translate(190 260) rotate(-6)">
+    <rect x="-70" y="-90" width="140" height="180" fill="#ffd23c"/>
+    <text x="0" y="-40" fill="#0b0f2a" font-family="DejaVu Sans, Arial" font-size="34" font-weight="800" text-anchor="middle">STOP</text>
+    <text x="0" y="-5" fill="#0b0f2a" font-family="DejaVu Sans, Arial" font-size="18" font-weight="700" text-anchor="middle">DON'T</text>
+    <text x="0" y="20" fill="#0b0f2a" font-family="DejaVu Sans, Arial" font-size="18" font-weight="700" text-anchor="middle">FLUSH</text>
+    <rect x="-30" y="35" width="60" height="40" fill="#0b0f2a"/>
+    <g fill="#ffd23c"><rect x="-24" y="41" width="10" height="10"/><rect x="-4" y="51" width="10" height="10"/><rect x="12" y="41" width="10" height="10"/><rect x="-20" y="61" width="10" height="8"/></g>
+  </g>
+  <!-- phone scanning -->
+  <g transform="translate(720 330) rotate(12)">
+    <rect x="-80" y="-140" width="160" height="280" rx="24" fill="#0b0f2a" stroke="#34e7ff" stroke-width="6"/>
+    <rect x="-64" y="-110" width="128" height="200" rx="8" fill="#123a4f"/>
+    <rect x="-40" y="-60" width="80" height="80" fill="none" stroke="#39ff88" stroke-width="6" stroke-dasharray="20 14"/>
+    <rect x="-56" y="50" width="112" height="28" rx="6" fill="#39ff88"/>
+    <text x="0" y="70" fill="#0b0f2a" font-family="DejaVu Sans, Arial" font-size="18" font-weight="800" text-anchor="middle">TRUTH?</text>
+  </g>
+  <g stroke="#39ff88" stroke-width="4" opacity=".6"><line x1="600" y1="300" x2="270" y2="250"/><line x1="600" y1="360" x2="270" y2="330"/></g>
+</svg>

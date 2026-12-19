@@ -56,34 +56,46 @@
   <div class="brand">GTA 6 UNSEEN</div>
 
   <div class="scene" id="hook">
-    <div class="kicker">GTA 6 SECRET</div>
+    <div class="kicker" data-i18n="kicker"></div>
     <div class="title"></div>
-    <div class="sub">Where it is and how to trigger it ↓</div>
+    <div class="sub" data-i18n="sub"></div>
   </div>
 
   <div class="scene" id="map">
     <div class="region"></div>
     <svg viewBox="0 0 960 960"></svg>
     <div class="steps"></div>
-    <div class="tag">Schematic map · not to scale · not the game's map</div>
+    <div class="tag" data-i18n="maptag"></div>
   </div>
 
   <div class="scene" id="art">
     <div class="frame"><img alt=""></div>
-    <div class="ill">Illustration · not gameplay</div>
-    <div class="label">WHAT YOU FIND</div>
+    <div class="ill" data-i18n="ill"></div>
+    <div class="label" data-i18n="label"></div>
     <div class="what"></div>
     <div class="reward"></div>
   </div>
 
   <div class="scene" id="outro">
-    <div class="big">Which secret should we map next?</div>
-    <div class="small">Follow GTA 6 Unseen: Vice City</div>
+    <div class="big" data-i18n="outro"></div>
+    <div class="small" data-i18n="follow"></div>
   </div>
 </div>
 
 <script>
 // Scene timeline (seconds). SCENE_DURATION is read by the renderer.
+// Fixed on-screen text per language; render_egg.mjs builds the subtitles from the same strings.
+const UI = {
+  en: { kicker: "GTA 6 SECRET", sub: "Where it is and how to trigger it ↓", maptag: "Schematic map · not to scale · not the game's map",
+        ill: "Illustration · not gameplay", label: "WHAT YOU FIND", reward: "Reward", outro: "Which secret should we map next?",
+        follow: "Follow GTA 6 Unseen: Vice City" },
+  es: { kicker: "SECRETO DE GTA 6", sub: "Dónde está y cómo activarlo ↓", maptag: "Mapa esquemático · sin escala · no es el mapa del juego",
+        ill: "Ilustración · no es gameplay", label: "QUÉ ENCONTRÁS", reward: "Recompensa", outro: "¿Qué secreto mapeamos ahora?",
+        follow: "Seguí a GTA 6 Unseen: Vice City" },
+};
+window.EGG_UI = UI;
+// The egg in one language: the "es" block overrides the English fields.
+window.localize = (egg, lang) => (lang === "en" || !egg[lang] ? { ...egg, lang: "en" } : { ...egg, ...egg[lang], lang });
 const T = { hook: [0, 3.5], map: [3.5, 15.5], art: [15.5, 24], outro: [24, 27] };
 window.SCENE_DURATION = 27;
 const $ = (s) => document.querySelector(s);
@@ -131,13 +143,16 @@ function buildMap(c) {
 
 window.initScene = (c) => {
   cfg = c;
+  const ui = UI[c.lang] || UI.en;
+  document.documentElement.lang = c.lang || "en";
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = ui[el.dataset.i18n]; });
   document.documentElement.style.setProperty("--accent", c.color || "#39ff88");
   $("#hook .title").textContent = c.hook || c.name;
   $("#map .region").textContent = c.region;
   $("#map .steps").innerHTML = (c.steps || []).map((s, i) => `<div class="step"><b>${i + 1}</b>${highlight(s)}</div>`).join("");
   $("#art img").src = `art/${c.art}.svg`;
   $("#art .what").textContent = c.see;
-  $("#art .reward").textContent = c.reward ? `Reward: ${c.reward}` : "";
+  $("#art .reward").textContent = c.reward ? `${ui.reward}: ${c.reward}` : "";
   buildMap(c);
   return new Promise((res) => { const img = $("#art img"); if (img.complete) res(); else img.onload = img.onerror = () => res(); });
 };
@@ -172,9 +187,9 @@ window.renderAtTime = (t) => {
 
 // Browser preview: ?id=<egg> plays the Short in real time.
 if (!location.search.includes("render=1")) {
-  const id = new URLSearchParams(location.search).get("id") || "ufo-abduction";
+  const qs = new URLSearchParams(location.search), id = qs.get("id") || "ufo-abduction", lang = qs.get("lang") || "en";
   fetch("../data/easter_eggs.json").then((r) => r.json()).then(async (d) => {
-    await window.initScene(d.eggs.find((e) => e.id === id));
+    await window.initScene(window.localize(d.eggs.find((e) => e.id === id), lang));
     const t0 = performance.now();
     const loop = () => { window.renderAtTime(((performance.now() - t0) / 1000) % window.SCENE_DURATION); requestAnimationFrame(loop); };
     loop();

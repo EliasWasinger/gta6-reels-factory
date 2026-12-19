@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: an old sailboat in a backyard and a helm screen showing a coastline map. Not game art. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+  </defs>
+  <rect width="960" height="960" fill="url(#sky)"/>
+  <!-- palms and fence -->
+  <path d="M90 620 q-10 -160 30 -300" stroke="#5b3a1d" stroke-width="22" fill="none"/>
+  <g fill="#2fbf71"><path d="M120 320 q-110 -10 -130 50 q70 -30 130 -50Z"/><path d="M120 320 q100 -40 150 10 q-80 -20 -150 -10Z"/><path d="M120 320 q-30 -90 10 -130 q0 70 -10 130Z"/></g>
+  <rect y="560" width="960" height="40" fill="#f4f1ff" opacity=".7"/>
+  <g fill="#f4f1ff" opacity=".7"><rect x="20" y="520" width="16" height="80"/><rect x="200" y="520" width="16" height="80"/><rect x="380" y="520" width="16" height="80"/><rect x="560" y="520" width="16" height="80"/><rect x="740" y="520" width="16" height="80"/><rect x="920" y="520" width="16" height="80"/></g>
+  <rect y="600" width="960" height="360" fill="#6fbf5a"/>
+  <!-- trailer -->
+  <rect x="200" y="760" width="520" height="20" fill="#56609e"/>
+  <circle cx="300" cy="800" r="30" fill="#1b1440"/><circle cx="620" cy="800" r="30" fill="#1b1440"/>
+  <!-- boat -->
+  <path d="M160 640 h600 l-80 120 h-440Z" fill="#f4f1ff"/>
+  <path d="M170 660 h580" stroke="#3a7bd5" stroke-width="12"/>
+  <g fill="#9aa3d6" opacity=".6"><rect x="300" y="700" width="40" height="10"/><rect x="520" y="720" width="60" height="10"/></g>
+  <rect x="455" y="200" width="14" height="440" fill="#c9cff0"/>
+  <path d="M470 220 L470 600 L700 600Z" fill="#e3e6f7" opacity=".85"/>
+  <path d="M452 260 L452 600 L260 600Z" fill="#e3e6f7" opacity=".7"/>
+  <path d="M470 230 L700 600" stroke="#9aa3d6" stroke-width="3"/>
+  <!-- zoomed helm screen -->
+  <circle cx="760" cy="300" r="150" fill="#0b0f2a" stroke="#34e7ff" stroke-width="10"/>
+  <circle cx="760" cy="300" r="128" fill="#0d3a5c"/>
+  <path d="M660 250 q30 -40 80 -30 q30 30 60 10 q40 -10 50 40 q-20 60 -60 70 q-30 40 -70 20 q-40 -10 -50 -50 q-30 -30 -10 -60Z" fill="#39b86a"/>
+  <circle cx="745" cy="300" r="7" fill="#ff3fa4"/>
+  <line x1="760" y1="172" x2="760" y2="428" stroke="#34e7ff" stroke-width="2" opacity=".4"/>
+  <line x1="632" y1="300" x2="888" y2="300" stroke="#34e7ff" stroke-width="2" opacity=".4"/>
+  <line x1="650" y1="410" x2="560" y2="590" stroke="#34e7ff" stroke-width="5" stroke-dasharray="14 10"/>
+</svg>

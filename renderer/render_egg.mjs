@@ -2,8 +2,10 @@
 // Frames come from Playwright screenshots piped into x264; the music is synthesized here
 // (a slow synthwave chord loop), so the audio is ours too and carries no Content ID risk.
 //
-// Usage: node renderer/render_egg.mjs [id ...] [--out out/eggs]
-// Output: <out>/reels/<id>.mp4 and <out>/manifest.json (same shape as the Kaggle notebooks).
+// Every egg is rendered once per language (English first, then Spanish), each with its own subtitles.
+//
+// Usage: node renderer/render_egg.mjs [id ...] [--out out/eggs] [--langs en,es]
+// Output: <out>/reels/<id>.<lang>.mp4 + .srt and <out>/manifest.json (same shape as the Kaggle notebooks).
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
@@ -13,7 +15,8 @@ import { chromium } from "playwright";
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : def; };
 const outDir = path.resolve(opt("out", "out/eggs"));
-const ids = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--out");
+const ids = args.filter((a, i) => !a.startsWith("--") && !["--out", "--langs"].includes(args[i - 1]));
+const LANGS = opt("langs", "en,es").split(",");
 const fps = Number(process.env.RENDER_FPS || 25);
 const catalog = JSON.parse(fs.readFileSync("data/easter_eggs.json", "utf8"));
 const eggs = catalog.eggs.filter((e) => e.art && fs.existsSync(`renderer/art/${e.art}.svg`) && (!ids.length || ids.includes(e.id)));
@@ -53,18 +56,36 @@ function musicExpr(d) {
   return `(${pad}+${arp})*${env}`;
 }
 
+// Subtitles: the same text and timing as the on-screen animation (renderer/egg.html, T and step reveal).
+const srtTime = (t) => { const ms = Math.round(t * 1000), h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, sec = Math.floor(ms / 1000) % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")},${String(ms % 1000).padStart(3, "0")}`; };
+export function subtitles(egg, ui, T = { hook: [0, 3.5], map: [3.5, 15.5], art: [15.5, 24], outro: [24, 27] }) {
+  const cues = [[T.hook[0], T.hook[1], `${egg.hook}\n${ui.sub.replace(" ↓", "")}`]];
+  const n = egg.steps.length, span = T.map[1] - T.map[0];
+  const at = (i) => T.map[0] + span * (0.12 + i * (0.7 / n));
+  cues.push([T.map[0], at(0), egg.region]);
+  egg.steps.forEach((st, i) => cues.push([at(i), i + 1 < n ? at(i + 1) : T.map[1], `${i + 1}. ${st}`]));
+  cues.push([T.art[0], T.art[0] + (T.art[1] - T.art[0]) / 2, egg.see]);
+  if (egg.reward) cues.push([T.art[0] + (T.art[1] - T.art[0]) / 2, T.art[1], `${ui.reward}: ${egg.reward}`]);
+  cues.push([T.outro[0], T.outro[1], `${ui.outro}\n${ui.follow}`]);
+  return cues.map(([a, b, txt], k) => `${k + 1}\n${srtTime(a)} --> ${srtTime(b)}\n${txt.replace(/\s*\p{Extended_Pictographic}\uFE0F?/gu, "")}\n`).join("\n");
+}
+
 fs.mkdirSync(path.join(outDir, "reels"), { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const manifest = { config: { mode: "eggs" }, videos: [{ source: "data/easter_eggs.json", reels: [] }] };
 try {
-  for (const egg of eggs) {
+  for (const base of eggs) for (const lang of LANGS) {
     const t0 = Date.now();
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
     page.on("pageerror", (e) => console.error(`[page ${egg.id}] ${e.message}`));
     await page.goto(url, { waitUntil: "networkidle" });
+    const egg = await page.evaluate(([e, l]) => window.localize(e, l), [base, lang]);
+    const ui = await page.evaluate((l) => window.EGG_UI[l] || window.EGG_UI.en, lang);
     await page.evaluate((c) => window.initScene(c), egg);
     const duration = await page.evaluate("window.SCENE_DURATION");
-    const silent = path.join(outDir, `${egg.id}.video.mp4`), music = path.join(outDir, `${egg.id}.wav`);
+    const stem = `${egg.id}.${lang}`;
+    const silent = path.join(outDir, `${stem}.video.mp4`), music = path.join(outDir, `${stem}.wav`);
     const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", String(fps), "-i", "-",
       "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "faster", "-crf", "20", "-tune", "animation", "-an", silent],
       { stdio: ["pipe", "inherit", "inherit"] });
@@ -79,13 +100,15 @@ try {
     await page.close();
     await run("ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", `aevalsrc='${musicExpr(duration)}':s=48000:d=${duration}`,
       "-af", "loudnorm=I=-16:TP=-1.5", "-ac", "2", music]);
-    const file = `reels/${egg.id}.mp4`;
+    const file = `reels/${stem}.mp4`, captions = `reels/${stem}.srt`;
+    fs.writeFileSync(path.join(outDir, captions), subtitles(egg, ui));
     await run("ffmpeg", ["-y", "-loglevel", "error", "-i", silent, "-i", music, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
       "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", path.join(outDir, file)]);
     fs.rmSync(silent); fs.rmSync(music);
-    manifest.videos[0].reels.push({ file, egg: egg.id, label: egg.name, crash_at: 0, start: 0, end: duration,
-      score: egg.confidence === "both" ? 2 : 1, where: egg.where, how: egg.how, see: egg.see });
-    console.log(`[render] ${egg.id}: ${duration}s in ${((Date.now() - t0) / 1000).toFixed(0)} s -> ${file}`);
+    manifest.videos[0].reels.push({ file, captions, lang, twin: lang === LANGS[0] ? null : `reels/${egg.id}.${LANGS[0]}.mp4`,
+      egg: egg.id, label: egg.name, crash_at: 0, start: 0, end: duration,
+      score: egg.confidence === "both" ? 2 : 1, region: egg.region, steps: egg.steps, see: egg.see, reward: egg.reward });
+    console.log(`[render] ${stem}: ${duration}s in ${((Date.now() - t0) / 1000).toFixed(0)} s -> ${file}`);
   }
 } finally {
   await browser.close();

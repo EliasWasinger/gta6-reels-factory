@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: a round vault door in a bunker, a keypad, a tape and a blurry photo. Not game art. -->
+  <rect width="960" height="960" fill="#10142e"/>
+  <g fill="#1b2152"><rect x="0" y="0" width="960" height="120"/><rect x="0" y="840" width="960" height="120"/></g>
+  <g stroke="#2c3470" stroke-width="4"><line x1="0" y1="240" x2="960" y2="240"/><line x1="0" y1="360" x2="960" y2="360"/><line x1="0" y1="480" x2="960" y2="480"/><line x1="0" y1="600" x2="960" y2="600"/><line x1="0" y1="720" x2="960" y2="720"/></g>
+  <!-- vault door -->
+  <circle cx="400" cy="480" r="290" fill="#3b4380"/>
+  <circle cx="400" cy="480" r="250" fill="#56609e"/>
+  <circle cx="400" cy="480" r="250" fill="none" stroke="#9aa3d6" stroke-width="10" stroke-dasharray="30 30"/>
+  <circle cx="400" cy="480" r="80" fill="#3b4380" stroke="#c9cff0" stroke-width="10"/>
+  <g stroke="#c9cff0" stroke-width="22" stroke-linecap="round"><line x1="400" y1="380" x2="400" y2="300"/><line x1="487" y1="530" x2="556" y2="570"/><line x1="313" y1="530" x2="244" y2="570"/></g>
+  <circle cx="400" cy="480" r="24" fill="#ffd23c"/>
+  <!-- keypad -->
+  <rect x="740" y="330" width="150" height="220" rx="14" fill="#0b0f2a" stroke="#34e7ff" stroke-width="5"/>
+  <rect x="760" y="350" width="110" height="40" rx="6" fill="#123a2a"/>
+  <text x="815" y="380" fill="#39ff88" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="700" text-anchor="middle">******</text>
+  <g fill="#34e7ff" opacity=".85">
+    <rect x="765" y="405" width="28" height="24" rx="4"/><rect x="801" y="405" width="28" height="24" rx="4"/><rect x="837" y="405" width="28" height="24" rx="4"/>
+    <rect x="765" y="439" width="28" height="24" rx="4"/><rect x="801" y="439" width="28" height="24" rx="4"/><rect x="837" y="439" width="28" height="24" rx="4"/>
+    <rect x="765" y="473" width="28" height="24" rx="4"/><rect x="801" y="473" width="28" height="24" rx="4"/><rect x="837" y="473" width="28" height="24" rx="4"/>
+    <rect x="801" y="507" width="28" height="24" rx="4"/></g>
+  <!-- cassette tape -->
+  <g transform="translate(160 800) rotate(-8)">
+    <rect x="-100" y="-55" width="200" height="110" rx="10" fill="#ff3fa4"/>
+    <rect x="-70" y="-30" width="140" height="50" rx="6" fill="#0b0f2a"/>
+    <circle cx="-35" cy="-5" r="16" fill="#f4f1ff"/><circle cx="35" cy="-5" r="16" fill="#f4f1ff"/>
+  </g>
+  <!-- blurry photo -->
+  <g transform="translate(740 720) rotate(10)">
+    <rect x="-90" y="-80" width="180" height="160" fill="#f4f1ff"/>
+    <rect x="-75" y="-65" width="150" height="110" fill="#1f2a55"/>
+    <ellipse cx="0" cy="-10" rx="22" ry="30" fill="#39ff88" opacity=".8"/>
+    <ellipse cx="-9" cy="-18" rx="6" ry="9" fill="#0b0f2a"/><ellipse cx="9" cy="-18" rx="6" ry="9" fill="#0b0f2a"/>
+    <text x="0" y="68" fill="#56609e" font-family="DejaVu Sans, Arial" font-size="18" text-anchor="middle">???</text>
+  </g>
+</svg>

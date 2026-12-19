@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Our own flat neon illustration: a nest of painted eggs on top of a TV tower above a city. Not game art. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".55" stop-color="#b83a8c"/><stop offset="1" stop-color="#2a1458"/></linearGradient>
+  </defs>
+  <rect width="960" height="960" fill="url(#sky)"/>
+  <circle cx="760" cy="300" r="110" fill="#ffd23c" opacity=".9"/>
+  <!-- skyline far below -->
+  <g fill="#1b1440"><rect x="0" y="780" width="90" height="180"/><rect x="100" y="740" width="70" height="220"/><rect x="180" y="800" width="120" height="160"/>
+    <rect x="620" y="760" width="80" height="200"/><rect x="710" y="720" width="100" height="240"/><rect x="820" y="790" width="140" height="170"/></g>
+  <g fill="#ffd23c" opacity=".7"><rect x="115" y="770" width="10" height="14"/><rect x="140" y="800" width="10" height="14"/><rect x="730" y="750" width="10" height="14"/><rect x="760" y="790" width="10" height="14"/></g>
+  <!-- tower lattice -->
+  <g stroke="#0b0f2a" stroke-width="14" fill="none">
+    <path d="M380 960 L455 470 M580 960 L505 470"/>
+    <path d="M395 860 L565 760 M565 860 L395 760 M410 700 L550 620 M550 700 L410 620 M425 560 L535 500 M535 560 L425 500"/>
+  </g>
+  <rect x="420" y="440" width="120" height="40" fill="#0b0f2a"/>
+  <rect x="474" y="200" width="12" height="240" fill="#0b0f2a"/>
+  <circle cx="480" cy="195" r="14" fill="#ff3fa4"/>
+  <!-- nest -->
+  <ellipse cx="480" cy="430" rx="150" ry="46" fill="#7a5a2a"/>
+  <g stroke="#a67c3d" stroke-width="6" fill="none"><path d="M340 420 q70 -30 140 0 t140 0"/><path d="M350 440 q60 20 130 0 t130 0"/></g>
+  <ellipse cx="420" cy="395" rx="34" ry="44" fill="#34e7ff"/><path d="M390 390 q30 -14 60 0" stroke="#f4f1ff" stroke-width="6" fill="none"/>
+  <ellipse cx="485" cy="380" rx="38" ry="50" fill="#ff3fa4"/><g fill="#ffd23c"><circle cx="472" cy="370" r="7"/><circle cx="498" cy="390" r="7"/><circle cx="480" cy="405" r="6"/></g>
+  <ellipse cx="548" cy="398" rx="32" ry="42" fill="#39ff88"/><path d="M520 400 l14 -10 l14 10 l14 -10 l14 10" stroke="#0b0f2a" stroke-width="5" fill="none"/>
+  <!-- egg falling -->
+  <ellipse cx="660" cy="560" rx="22" ry="29" fill="#ffd23c" transform="rotate(25 660 560)"/>
+  <g stroke="#f4f1ff" stroke-width="4" opacity=".7"><line x1="640" y1="500" x2="630" y2="470"/><line x1="660" y1="505" x2="655" y2="475"/></g>
+</svg>
