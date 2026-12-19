@@ -1,0 +1,103 @@
+# Runs kaggle/reels/process.py on a Kaggle GPU over the private dataset that holds the
+# source videos. Outputs (reels, thumbnails, manifest) stay in the private Kaggle notebook:
+# this repo is public, so nothing is uploaded as an artifact and the Kaggle user is masked.
+# Secret: KAGGLE_API_TOKEN. Nothing is published to YouTube.
+name: make-reels
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: "Kaggle dataset slug with the videos (private)"
+        default: "gta6-raw"
+      file_match:
+        description: "Only videos whose file name contains this text"
+        default: "crash"
+      max_reels:
+        description: "Maximum reels per video"
+        default: "30"
+      layout:
+        description: "blur = whole frame over a blurred fill; crop = fill the screen with the centre"
+        type: choice
+        options: [blur, crop]
+        default: blur
+
+permissions:
+  contents: read
+
+concurrency:
+  group: make-reels
+  cancel-in-progress: false
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      DATASET: ${{ inputs.dataset }}
+      FILE_MATCH: ${{ inputs.file_match }}
+      MAX_REELS: ${{ inputs.max_reels }}
+      LAYOUT: ${{ inputs.layout }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q "kaggle==2.2.5" six
+      - name: Validate inputs
+        run: |
+          [[ "$DATASET" =~ ^[a-z0-9-]{3,50}$ ]] || { echo "bad dataset slug"; exit 1; }
+          [[ "$FILE_MATCH" =~ ^[A-Za-z0-9\ _-]{0,40}$ ]] || { echo "bad file_match"; exit 1; }
+          [[ "$MAX_REELS" =~ ^[0-9]{1,3}$ ]] || { echo "bad max_reels"; exit 1; }
+          [ -n "$KAGGLE_API_TOKEN" ] || { echo "::error::KAGGLE_API_TOKEN secret is missing"; exit 1; }
+      - name: Kaggle user (masked)
+        id: who
+        run: |
+          U=$(kaggle config view 2>/dev/null | sed -n 's/^- username: *//p' | tr -d '[:space:]')
+          if [ -z "$U" ]; then
+            U=$(python - <<'PY' 2>/dev/null || true
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          a = KaggleApi(); a.authenticate()
+          print(a.get_config_value("username") or "")
+          PY
+          )
+          fi
+          [ -n "$U" ] || { echo "could not resolve the Kaggle username"; exit 1; }
+          echo "::add-mask::$U"
+          echo "user=$U" >> "$GITHUB_OUTPUT"
+      - name: Check the dataset
+        env:
+          KUSER: ${{ steps.who.outputs.user }}
+        run: |
+          s=$(kaggle datasets status "$KUSER/$DATASET" 2>&1 || true); echo "$s"
+          [[ "$s" == *ready* ]] || { echo "::error::dataset $DATASET not found or not ready on Kaggle"; exit 1; }
+      - name: Run the notebook on a Kaggle GPU
+        env:
+          KUSER: ${{ steps.who.outputs.user }}
+        run: |
+          mkdir -p kernel
+          python - <<'PY'
+          import json, os
+          cfg = {"file_match": os.environ["FILE_MATCH"], "max_reels": int(os.environ["MAX_REELS"]),
+                 "layout": os.environ["LAYOUT"]}
+          src = open("kaggle/reels/process.py").read()
+          assert src.count("'__CONFIG__'") == 2
+          open("kernel/process.py", "w").write(src.replace("'__CONFIG__'", repr(json.dumps(cfg))))
+          meta = {"id": f"{os.environ['KUSER']}/gta6-reels", "title": "gta6-reels", "code_file": "process.py",
+                  "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": True,
+                  "enable_internet": True, "dataset_sources": [f"{os.environ['KUSER']}/{os.environ['DATASET']}"],
+                  "competition_sources": [], "kernel_sources": []}
+          json.dump(meta, open("kernel/kernel-metadata.json", "w"))
+          PY
+          out=$(kaggle kernels push -p kernel 2>&1); echo "$out"
+          if [[ "$out" == *"error"* || "$out" == *"Error"* ]]; then echo "::error::Kaggle push failed"; exit 1; fi
+          for i in $(seq 1 420); do
+            s=$(kaggle kernels status "$KUSER/gta6-reels" 2>&1 || true); echo "$(date -u +%T) $s"
+            [[ "$s" == *COMPLETE* || "$s" == *complete* ]] && exit 0
+            [[ "$s" == *ERROR* || "$s" == *error* || "$s" == *CANCEL* ]] && { echo "::error::Kaggle run failed: open the gta6-reels notebook log on kaggle.com"; exit 1; }
+            sleep 50
+          done
+          echo "::error::timed out waiting for Kaggle"; exit 1
+      - name: Where the reels are
+        run: echo "Reels are in the private Kaggle notebook 'gta6-reels' > Output (reels/, contact_sheet.jpg, manifest.json)."

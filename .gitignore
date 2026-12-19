@@ -1,0 +1,11 @@
+*.mp4
+*.webm
+*.mkv
+*.wav
+*.mp3
+kernel/
+out/
+__pycache__/
+.pytest_cache/
+kaggle.json
+.env
