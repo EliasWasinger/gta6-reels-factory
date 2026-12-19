@@ -20,6 +20,7 @@ QUEUE = os.path.join(os.path.dirname(__file__), "..", "data", "queue.json")
 # mass-produced, repetitive uploads, so the pace stays low. Add slots to go faster.
 SLOTS_UTC = ["23:00"]
 PLAYLIST = "GTA 6 Crashes"
+CHANNEL_MATCH = "GTA 6 Unseen"   # guard: never upload with another channel's token
 TAGS = ["GTA 6", "GTA VI", "GTA 6 crash", "GTA 6 car crash", "GTA 6 gameplay", "Grand Theft Auto VI", "car crash", "Shorts"]
 TITLES = [
     "GTA 6 crash #{n} 💥 {hook}",
@@ -139,6 +140,12 @@ def main():
         return
     published = sum(1 for i in q["items"] if i["status"] == "scheduled")
     yt = None if a.dry_run else youtube_client()
+    if yt:
+        chans = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
+        name = chans[0]["snippet"]["title"] if chans else ""
+        print(f"[youtube] channel: {name}")
+        if CHANNEL_MATCH.lower() not in name.lower():
+            raise SystemExit(f"token belongs to '{name}', not the GTA 6 Unseen channel: nothing uploaded")
     playlist = None if a.dry_run else ensure_playlist(yt)
     for item, when in zip(pending[:count], slots_for_today(count)):
         n = published + 1
