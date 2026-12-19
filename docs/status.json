@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T16:20:29Z",
+  "updated": "2026-12-19T18:22:49Z",
   "published_today": [],
   "scheduled_next": [
     {
@@ -15,7 +15,11 @@
   ],
   "pending": {
     "long": 0,
-    "short": 28
+    "short": 33
+  },
+  "pending_by_series": {
+    "crash": 28,
+    "vs": 5
   },
   "uploaded_total": 2,
   "missing": 0,
@@ -24,5 +28,6 @@
     "subscriberCount": 0,
     "viewCount": 0,
     "videoCount": 0
-  }
+  },
+  "video_problems": []
 }
