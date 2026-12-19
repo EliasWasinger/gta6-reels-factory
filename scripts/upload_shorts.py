@@ -63,9 +63,11 @@ def sync(q, manifest):
 def metadata(n):
     title = TITLES[n % len(TITLES)].format(n=n, hook=HOOKS[n % len(HOOKS)])
     description = (
-        f"GTA 6 crash #{n}. Raw game sound only, no commentary.\n"
+        f"GTA 6 crash #{n} in Vice City. Raw game sound only, no commentary.\n"
         "Recorded and edited by me from my own GTA 6 gameplay.\n\n"
-        "#GTA6 #GTAVI #Shorts"
+        "GTA 6 Unseen: Vice City: crashes, easter eggs and the details you missed in Leonida.\n"
+        "Unofficial fan channel, not affiliated with or endorsed by Rockstar Games or Take-Two.\n\n"
+        "#GTA6 #ViceCity #Shorts"
     )
     return title[:100], description
 
