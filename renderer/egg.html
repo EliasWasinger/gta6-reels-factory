@@ -145,7 +145,8 @@ window.initScene = (c) => {
 function show(id, t, [a, b]) {
   const el = $(`#${id}`), fade = 0.35;
   const o = t < a || t > b ? 0 : Math.min(clamp((t - a) / fade), clamp((b - t) / fade));
-  el.style.opacity = id === "outro" ? clamp((t - a) / fade) : o;
+  // The hook is fully visible on frame 0 (the first frame of a Short must hook); the outro holds to the end.
+  el.style.opacity = id === "outro" ? clamp((t - a) / fade) : id === "hook" ? (t > b ? 0 : clamp((b - t) / fade)) : o;
   return clamp((t - a) / (b - a));
 }
 

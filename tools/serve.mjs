@@ -6,7 +6,7 @@ import path from "node:path";
 const root = path.resolve(process.argv[2] || ".");
 const port = Number(process.argv[3] || 8777);
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".svg": "image/svg+xml",
-  ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
+  ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".mp4": "video/mp4" };
 http.createServer((req, res) => {
   const file = path.join(root, decodeURIComponent(new URL(req.url, "http://x").pathname));
   if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
