@@ -26,6 +26,11 @@ def write_wav(path, seconds, impacts, sr=44100):
         w.writeframes(pcm.tobytes())
 
 
+def test_sh_accepts_strings_and_lists():
+    assert P.sh("echo hi", capture=True).stdout.strip() == "hi"
+    assert P.sh(["echo", "hi"], capture=True).stdout.strip() == "hi"
+
+
 def test_impacts_found(tmp_path):
     wav = str(tmp_path / "a.wav")
     impacts = [10.0, 31.0, 55.0, 80.0]

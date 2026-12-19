@@ -33,7 +33,7 @@ WIN = 0.050          # envelope window, seconds
 
 def sh(cmd, check=True, capture=False):
     print("+", " ".join(cmd) if isinstance(cmd, list) else cmd, flush=True)
-    return subprocess.run(cmd, check=check, text=True,
+    return subprocess.run(cmd, check=check, text=True, shell=isinstance(cmd, str),
                           capture_output=capture)
 
 
