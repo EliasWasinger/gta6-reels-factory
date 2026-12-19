@@ -59,6 +59,18 @@ jobs:
             [ -f "kout/$k/manifest.json" ] && echo "$k: $(ls kout/$k/reels 2>/dev/null | wc -l) reels" || echo "$k: no output"
           done
           test -f kout/gta6-reels/manifest.json || { echo "::error::no crash manifest in the Kaggle output"; exit 1; }
+      - name: Fetch easter egg Shorts (release "eggs")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p kout/gta6-eggs/reels
+          if gh release view eggs >/dev/null 2>&1; then
+            gh release download eggs -p manifest.json -D kout/gta6-eggs --clobber
+            gh release download eggs -p "*.mp4" -D kout/gta6-eggs/reels --clobber
+            echo "gta6-eggs: $(ls kout/gta6-eggs/reels | wc -l) Shorts"
+          else
+            echo "gta6-eggs: no release yet"
+          fi
       - name: Schedule Shorts
         run: |
           if [ "$DRY_RUN" = "true" ]; then

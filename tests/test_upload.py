@@ -58,3 +58,26 @@ def test_video_problems_flags_blocks_and_rejections():
     ])
     probs = {p["video_id"]: p["problem"] for p in U.video_problems(yt, items)}
     assert probs == {"B": "rejected", "C": "blocked", "D": "missing"}
+
+
+def test_three_series_rotation_and_egg_metadata(tmp_path):
+    q = {"settings": {"per_day": 1}, "items": [
+        {"file": "reels/c0.mp4", "kernel": "gta6-reels", "series": "crash", "status": "scheduled",
+         "publish_at": "2026-12-19T23:00:00Z", "video_id": "a"},
+        {"file": "reels/v0.mp4", "kernel": "gta6-vs", "series": "vs", "status": "scheduled",
+         "publish_at": "2026-12-20T23:00:00Z", "video_id": "b"}]}
+    manifest(tmp_path, "gta6-reels", "crash", ["c0.mp4", "c1.mp4", "c2.mp4"])
+    manifest(tmp_path, "gta6-vs", "segments", ["v0.mp4", "v1.mp4"])
+    d = tmp_path / "gta6-eggs" / "reels"
+    d.mkdir(parents=True)
+    (d / "ufo.mp4").write_bytes(b"x")
+    (tmp_path / "gta6-eggs" / "manifest.json").write_text(json.dumps({"config": {"mode": "eggs"}, "videos": [
+        {"source": "data/easter_eggs.json", "reels": [{"file": "reels/ufo.mp4", "egg": "ufo", "label": "UFO abduction",
+         "crash_at": 0, "start": 0, "end": 27, "score": 2, "where": "Kelly County", "how": "Go after 2 AM",
+         "see": "A UFO landing"}]}]}))
+    assert U.sync(q, str(tmp_path)) == 4
+    order = [i["series"] for i in U.pick(q, 4)]
+    assert order == ["eggs", "crash", "vs", "crash"]   # never-published series first, then least recent
+    egg = next(i for i in q["items"] if i["series"] == "eggs")
+    title, desc = U.metadata(egg, q)
+    assert "UFO abduction" in title and "Kelly County" in desc and "not gameplay" in desc

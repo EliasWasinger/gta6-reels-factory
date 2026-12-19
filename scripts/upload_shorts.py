@@ -23,7 +23,7 @@ STATUS = os.path.join(os.path.dirname(__file__), "..", "docs", "status.json")
 SLOTS_UTC = ["23:00"]
 CHANNEL_MATCH = "GTA 6 Unseen"   # guard: never upload with another channel's token
 DEFAULT_KERNEL = "gta6-reels"    # items queued before series existed
-MODE_SERIES = {"crash": "crash", "segments": "vs"}
+MODE_SERIES = {"crash": "crash", "segments": "vs", "eggs": "eggs"}
 FOOTER = ("GTA 6 Unseen: Vice City: crashes, easter eggs and the details you missed in Leonida.\n"
           "Unofficial fan channel, not affiliated with or endorsed by Rockstar Games or Take-Two.\n\n")
 SERIES = {
@@ -52,6 +52,18 @@ SERIES = {
         "desc": ("GTA 6 vs GTA 5 #{n}: GTA 6 on top, GTA 5 below, side by side.\n"
                  "Game sound only, no commentary. Edited by me from my own comparison video.\n\n"),
         "hashtags": "#GTA6 #GTA5 #Shorts",
+    },
+    "eggs": {
+        "playlist": "GTA 6 Easter Eggs",
+        "playlist_desc": "Where every GTA 6 easter egg is and how to trigger it. Schematic maps and our own illustrations.",
+        "tags": ["GTA 6", "GTA 6 easter eggs", "GTA 6 secrets", "GTA VI", "GTA 6 hidden", "GTA 6 guide",
+                 "Grand Theft Auto VI", "Shorts"],
+        "titles": ["GTA 6 secret: {label} 👀", "{label} | GTA 6 easter egg #{n}", "How to find the {label} in GTA 6"],
+        "hooks": [""],
+        "desc": ("GTA 6 easter egg #{n}: {label}.\nWhere: {where}\nHow: {how}\nWhat you find: {see}\n\n"
+                 "Schematic map and illustrations made by us, not gameplay and not the game's map.\n"
+                 "Details come from fan guides; tell us in the comments if something changed.\n\n"),
+        "hashtags": "#GTA6 #GTA6EasterEggs #Shorts",
     },
 }
 
@@ -95,7 +107,8 @@ def sync(q, root):
                 if (kernel, r["file"]) not in known:
                     new.append({"kernel": kernel, "series": series, "file": r["file"], "source": v["source"],
                                 "crash_at": r["crash_at"], "duration": round(r["end"] - r["start"], 1),
-                                "score": r["score"], "status": "pending", "video_id": None, "publish_at": None})
+                                "score": r["score"], "status": "pending", "video_id": None, "publish_at": None,
+                                **{k: r[k] for k in ("label", "where", "how", "see") if r.get(k)}})
         new.sort(key=lambda i: -i["score"])
         q["items"].extend(new)
         added += len(new)
@@ -106,22 +119,27 @@ def pick(q, count):
     """Next pending items, alternating series: the channel should not post the same kind
     of clip day after day while another series has reels waiting."""
     pending = [i for i in q["items"] if i["status"] == "pending"]
-    done = sorted((i for i in q["items"] if i["status"] == "scheduled"), key=lambda i: i.get("publish_at") or "")
-    last = done[-1]["series"] if done else None
+    last_used = {}     # series -> latest publish_at; a series never published counts as oldest
+    for i in q["items"]:
+        if i["status"] == "scheduled":
+            last_used[i["series"]] = max(last_used.get(i["series"], ""), i.get("publish_at") or "")
     out = []
-    for _ in range(min(count, len(pending))):
-        item = next((i for i in pending if i["series"] != last), pending[0])
+    for k in range(min(count, len(pending))):
+        series = min({i["series"] for i in pending}, key=lambda s: (last_used.get(s, ""), s))
+        item = next(i for i in pending if i["series"] == series)
         pending.remove(item)
         out.append(item)
-        last = item["series"]
+        last_used[series] = f"~{k}"   # sorts after any date: just used
     return out
 
 
 def metadata(item, q):
     s = SERIES[item["series"]]
     n = 1 + sum(1 for i in q["items"] if i["status"] == "scheduled" and i["series"] == item["series"])
-    title = s["titles"][n % len(s["titles"])].format(n=n, hook=s["hooks"][n % len(s["hooks"])])
-    return title[:100], s["desc"].format(n=n) + FOOTER + s["hashtags"]
+    fields = {"n": n, "hook": s["hooks"][n % len(s["hooks"])], "label": item.get("label", ""),
+              "where": item.get("where", ""), "how": item.get("how", ""), "see": item.get("see", "")}
+    title = s["titles"][n % len(s["titles"])].format(**fields)
+    return title[:100], s["desc"].format(**fields) + FOOTER + s["hashtags"]
 
 
 def next_slots(count, taken):
