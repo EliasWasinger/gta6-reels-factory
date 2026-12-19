@@ -138,7 +138,8 @@ def main():
     print(f"[queue] {added} new reels added, {len(q['items'])} total")
     save_queue(q)
     pending = [i for i in q["items"] if i["status"] == "pending"]
-    count = min(a.count or q["settings"]["per_day"], len(SLOTS_UTC), len(pending))
+    per = q["settings"]["per_day"] if a.count is None else a.count   # --count 0 = status report only
+    count = min(per, len(SLOTS_UTC), len(pending))
     if a.keep_ahead:
         # Cron mode: top up so `keep_ahead` Shorts are waiting to go public, never more.
         # Running it several times a day is therefore safe (a missed cron is covered by the next).
@@ -187,5 +188,55 @@ def main():
     print(f"[queue] {left} reels left")
 
 
+STATUS = os.path.join(os.path.dirname(__file__), "..", "docs", "status.json")
+
+
+def write_status(notes):
+    """Public docs/status.json read by the daily report of the owner's other channels
+    (christmas-video-factory scripts/sister_channels.mjs). Same shape as trivia-quiz-factory."""
+    q = load_queue()
+    now = dt.datetime.now(dt.timezone.utc)
+    since = (now - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    live = [i for i in q["items"] if i["status"] == "scheduled"]
+    went_public = [i for i in live if since < (i.get("publish_at") or "") <= stamp]
+    upcoming = sorted((i for i in live if (i.get("publish_at") or "") > stamp), key=lambda i: i["publish_at"])
+    status = {
+        "updated": stamp,
+        "published_today": [{"title": i.get("title", i["file"]), "url": f"https://youtu.be/{i['video_id']}",
+                             "privacy": "public", "format": "Short"} for i in went_public],
+        "scheduled_next": [{"title": i.get("title", i["file"]), "url": f"https://youtu.be/{i['video_id']}",
+                            "publish_at": i["publish_at"]} for i in upcoming],
+        "pending": {"long": 0, "short": sum(1 for i in q["items"] if i["status"] == "pending")},
+        "uploaded_total": len(live),
+        "missing": sum(1 for i in q["items"] if i["status"] == "missing"),
+        "notes": notes,
+    }
+    try:
+        yt = youtube_client()
+        st = yt.channels().list(part="statistics", mine=True).execute()["items"][0]["statistics"]
+        status["stats"] = {k: int(st.get(k, 0)) for k in ("subscriberCount", "viewCount", "videoCount")}
+    except Exception as err:
+        notes.append(f"channel statistics failed: {err}")
+    os.makedirs(os.path.dirname(STATUS), exist_ok=True)
+    with open(STATUS, "w", encoding="utf-8") as f:
+        json.dump(status, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    print(f"[status] {json.dumps({k: status[k] for k in ('pending', 'uploaded_total', 'notes')})}")
+
+
+def entry():
+    dry = "--dry-run" in sys.argv
+    notes = []
+    try:
+        main()
+    except BaseException as err:          # SystemExit included: the report must say why
+        notes.append(f"publish run failed: {err}")
+        raise
+    finally:
+        if not dry and os.environ.get("YOUTUBE_REFRESH_TOKEN"):
+            write_status(notes)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(entry())
