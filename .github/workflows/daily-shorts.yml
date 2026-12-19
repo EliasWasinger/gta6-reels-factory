@@ -13,8 +13,8 @@ on:
         description: "Only print what would be uploaded"
         type: boolean
         default: true
-  # schedule:
-  #   - cron: "0 13 * * *"   # enabled after the first manual upload is checked
+  schedule:
+    - cron: "0 13 * * *"   # schedules the next free 23:00 UTC slot
 
 permissions:
   contents: write

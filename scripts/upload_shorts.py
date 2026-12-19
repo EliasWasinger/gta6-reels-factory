@@ -73,16 +73,18 @@ def metadata(n):
     return title[:100], description
 
 
-def slots_for_today(count):
-    today = dt.datetime.now(dt.timezone.utc)
-    out = []
-    for s in SLOTS_UTC:
-        h, m = map(int, s.split(":"))
-        t = today.replace(hour=h, minute=m, second=0, microsecond=0)
-        if t < today + dt.timedelta(minutes=20):   # too soon: push to the next day
-            t += dt.timedelta(days=1)
-        out.append(t)
-    return sorted(out)[:count]
+def next_slots(count, taken):
+    """The next `count` free publish slots, skipping ones already used by scheduled Shorts."""
+    now = dt.datetime.now(dt.timezone.utc)
+    out, day = [], now.replace(hour=0, minute=0, second=0, microsecond=0)
+    while len(out) < count:
+        for s in SLOTS_UTC:
+            h, m = map(int, s.split(":"))
+            t = day.replace(hour=h, minute=m)
+            if t >= now + dt.timedelta(minutes=20) and t.strftime("%Y-%m-%dT%H:%M:%SZ") not in taken:
+                out.append(t)
+        day += dt.timedelta(days=1)
+    return out[:count]
 
 
 def youtube_client():
@@ -148,7 +150,7 @@ def main():
         if CHANNEL_MATCH.lower() not in name.lower():
             raise SystemExit(f"token belongs to '{name}', not the GTA 6 Unseen channel: nothing uploaded")
     playlist = None if a.dry_run else ensure_playlist(yt)
-    for item, when in zip(pending[:count], slots_for_today(count)):
+    for item, when in zip(pending[:count], next_slots(count, {i["publish_at"] for i in q["items"] if i.get("publish_at")})):
         n = published + 1
         title, desc = metadata(n)
         path = os.path.join(a.kout, item["file"])
