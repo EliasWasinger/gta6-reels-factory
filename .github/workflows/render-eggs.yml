@@ -52,4 +52,4 @@ jobs:
             if (old) now.videos[0].reels.push(...old.videos[0].reels.filter((r) => !ids.has(r.egg)));
             fs.writeFileSync("out/eggs/manifest.json", JSON.stringify(now, null, 2));
             console.log(now.videos[0].reels.length + " eggs in the release manifest");'
-          gh release upload eggs out/eggs/reels/*.mp4 out/eggs/manifest.json --clobber
+          gh release upload eggs out/eggs/reels/*.mp4 out/eggs/reels/*.srt out/eggs/manifest.json --clobber

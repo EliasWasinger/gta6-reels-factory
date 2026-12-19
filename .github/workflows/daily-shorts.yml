@@ -66,7 +66,7 @@ jobs:
           mkdir -p kout/gta6-eggs/reels
           if gh release view eggs >/dev/null 2>&1; then
             gh release download eggs -p manifest.json -D kout/gta6-eggs --clobber
-            gh release download eggs -p "*.mp4" -D kout/gta6-eggs/reels --clobber
+            gh release download eggs -p "*.mp4" -p "*.srt" -D kout/gta6-eggs/reels --clobber
             echo "gta6-eggs: $(ls kout/gta6-eggs/reels | wc -l) Shorts"
           else
             echo "gta6-eggs: no release yet"

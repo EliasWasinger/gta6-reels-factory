@@ -11,12 +11,13 @@ import path from "node:path";
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
+import { LANGS as DEFAULT_LANGS, UI, localize, subtitles } from "./subtitles.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : def; };
 const outDir = path.resolve(opt("out", "out/eggs"));
 const ids = args.filter((a, i) => !a.startsWith("--") && !["--out", "--langs"].includes(args[i - 1]));
-const LANGS = opt("langs", "en,es").split(",");
+const LANGS = opt("langs", DEFAULT_LANGS.join(",")).split(",");
 const fps = Number(process.env.RENDER_FPS || 25);
 const catalog = JSON.parse(fs.readFileSync("data/easter_eggs.json", "utf8"));
 const eggs = catalog.eggs.filter((e) => e.art && fs.existsSync(`renderer/art/${e.art}.svg`) && (!ids.length || ids.includes(e.id)));
@@ -56,21 +57,6 @@ function musicExpr(d) {
   return `(${pad}+${arp})*${env}`;
 }
 
-// Subtitles: the same text and timing as the on-screen animation (renderer/egg.html, T and step reveal).
-const srtTime = (t) => { const ms = Math.round(t * 1000), h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, sec = Math.floor(ms / 1000) % 60;
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")},${String(ms % 1000).padStart(3, "0")}`; };
-export function subtitles(egg, ui, T = { hook: [0, 3.5], map: [3.5, 15.5], art: [15.5, 24], outro: [24, 27] }) {
-  const cues = [[T.hook[0], T.hook[1], `${egg.hook}\n${ui.sub.replace(" ↓", "")}`]];
-  const n = egg.steps.length, span = T.map[1] - T.map[0];
-  const at = (i) => T.map[0] + span * (0.12 + i * (0.7 / n));
-  cues.push([T.map[0], at(0), egg.region]);
-  egg.steps.forEach((st, i) => cues.push([at(i), i + 1 < n ? at(i + 1) : T.map[1], `${i + 1}. ${st}`]));
-  cues.push([T.art[0], T.art[0] + (T.art[1] - T.art[0]) / 2, egg.see]);
-  if (egg.reward) cues.push([T.art[0] + (T.art[1] - T.art[0]) / 2, T.art[1], `${ui.reward}: ${egg.reward}`]);
-  cues.push([T.outro[0], T.outro[1], `${ui.outro}\n${ui.follow}`]);
-  return cues.map(([a, b, txt], k) => `${k + 1}\n${srtTime(a)} --> ${srtTime(b)}\n${txt.replace(/\s*\p{Extended_Pictographic}\uFE0F?/gu, "")}\n`).join("\n");
-}
-
 fs.mkdirSync(path.join(outDir, "reels"), { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const manifest = { config: { mode: "eggs" }, videos: [{ source: "data/easter_eggs.json", reels: [] }] };
@@ -80,9 +66,8 @@ try {
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
     page.on("pageerror", (e) => console.error(`[page ${egg.id}] ${e.message}`));
     await page.goto(url, { waitUntil: "networkidle" });
-    const egg = await page.evaluate(([e, l]) => window.localize(e, l), [base, lang]);
-    const ui = await page.evaluate((l) => window.EGG_UI[l] || window.EGG_UI.en, lang);
-    await page.evaluate((c) => window.initScene(c), egg);
+    const egg = localize(base, lang), ui = UI[lang] || UI.en;
+    await page.evaluate((c) => window.initScene(c), { ...egg, ui });
     const duration = await page.evaluate("window.SCENE_DURATION");
     const stem = `${egg.id}.${lang}`;
     const silent = path.join(outDir, `${stem}.video.mp4`), music = path.join(outDir, `${stem}.wav`);
