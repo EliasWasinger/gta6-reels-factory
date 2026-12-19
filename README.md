@@ -26,6 +26,15 @@ Outputs: `reels/*.mp4`, `thumbs/*.jpg`, `contact_sheet.jpg` and `manifest.json` 
 3. Start the workflow: Actions → **make-reels** → Run workflow, or `gh workflow run make-reels.yml -R EliasWasinger/gta6-reels-factory`.
 4. Review the reels on kaggle.com → Code → `gta6-reels` → Output.
 
-## Not yet
+## Publish as Shorts
 
-- YouTube channel, upload queue and scheduled publishing. These come after the reels are approved, following the other channel factories.
+`daily-shorts.yml` takes the next pending reel from `data/queue.json` (best crash score first). It uploads the reel as a private video with `publishAt` 23:00 UTC (20:00 in Argentina), adds it to the "GTA 6 Crashes" playlist and commits the queue.
+
+The pace is one Short a day, because of YouTube's inauthentic-content rule. Upload settings: Gaming category, `containsSyntheticMedia=false`, not made for kids.
+
+One-time setup:
+1. Create the channel and a Desktop OAuth client with the YouTube Data API v3 enabled.
+2. From this folder, run `node scripts/get_youtube_token.mjs path\to\client_secret.json`. It stores the three `YOUTUBE_*` secrets and prints nothing.
+3. Upload the first Short by hand: `gh workflow run daily-shorts.yml -f count=1 -f dry_run=false`. Then enable the cron.
+
+Rockstar's policy (support.rockstargames.com, "Policy on posting copyrighted Rockstar Games material") tolerates gameplay clips. It says nothing about money made from them and keeps the right to take them down. It forbids pre-release or leaked footage, isolated cutscenes or spoilers, and in-game TV or comedy shown on its own.
