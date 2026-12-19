@@ -125,7 +125,8 @@ def pick(q, count):
             last_used[i["series"]] = max(last_used.get(i["series"], ""), i.get("publish_at") or "")
     out = []
     for k in range(min(count, len(pending))):
-        series = min({i["series"] for i in pending}, key=lambda s: (last_used.get(s, ""), s))
+        order = list(SERIES)   # ties (e.g. never published) follow the order series were added
+        series = min({i["series"] for i in pending}, key=lambda s: (last_used.get(s, ""), order.index(s) if s in order else 99))
         item = next(i for i in pending if i["series"] == series)
         pending.remove(item)
         out.append(item)
