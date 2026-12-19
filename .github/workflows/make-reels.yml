@@ -95,7 +95,22 @@ jobs:
           for i in $(seq 1 420); do
             s=$(kaggle kernels status "$KUSER/gta6-reels" 2>&1 || true); echo "$(date -u +%T) $s"
             [[ "$s" == *COMPLETE* || "$s" == *complete* ]] && exit 0
-            [[ "$s" == *ERROR* || "$s" == *error* || "$s" == *CANCEL* ]] && { echo "::error::Kaggle run failed: open the gta6-reels notebook log on kaggle.com"; exit 1; }
+            if [[ "$s" == *ERROR* || "$s" == *error* || "$s" == *CANCEL* ]]; then
+              # Only the notebook's log is fetched (no reels), and its tail printed to find the cause.
+              mkdir -p klog && kaggle kernels output "$KUSER/gta6-reels" -p klog --file-pattern '.*\.log$' >/dev/null 2>&1 \
+                || kaggle kernels output "$KUSER/gta6-reels" -p klog >/dev/null 2>&1 || true
+              python - <<'PY' || true
+          import glob, json
+          for f in glob.glob("klog/*.log"):
+              raw = open(f).read()
+              try:
+                  text = "".join(e.get("data", "") for e in json.loads(raw))
+              except Exception:
+                  text = raw
+              print("\n".join(text.splitlines()[-60:]))
+          PY
+              echo "::error::Kaggle run failed (log tail above)"; exit 1
+            fi
             sleep 50
           done
           echo "::error::timed out waiting for Kaggle"; exit 1
