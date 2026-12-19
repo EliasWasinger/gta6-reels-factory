@@ -65,5 +65,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f data/queue.json ] || { echo "no queue file to commit"; exit 0; }
           git add data/queue.json
           git diff --cached --quiet || { git commit -m "chore: update Shorts queue"; git push; }

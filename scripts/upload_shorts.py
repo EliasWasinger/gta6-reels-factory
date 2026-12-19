@@ -109,7 +109,7 @@ def upload(yt, path, title, description, publish_at):
     from googleapiclient.http import MediaFileUpload
     body = {
         "snippet": {"title": title, "description": description, "tags": TAGS, "categoryId": "20",  # Gaming
-                    "defaultLanguage": "en", "defaultAudioLanguage": "zxx"},  # no spoken language
+                    "defaultLanguage": "en"},  # YouTube rejects "zxx" (no speech) as audio language
         "status": {"privacyStatus": "private", "publishAt": publish_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
                    "license": "youtube", "embeddable": True, "publicStatsViewable": True},
@@ -132,6 +132,7 @@ def main():
     q = load_queue()
     added = sync(q, json.load(open(os.path.join(a.kout, "manifest.json"))))
     print(f"[queue] {added} new reels added, {len(q['items'])} total")
+    save_queue(q)
     pending = [i for i in q["items"] if i["status"] == "pending"]
     count = min(a.count or q["settings"]["per_day"], len(SLOTS_UTC), len(pending))
     if not count:
