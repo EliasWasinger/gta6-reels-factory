@@ -1,0 +1,309 @@
+{
+  "settings": {
+    "per_day": 1,
+    "privacy_after_publish": "public"
+  },
+  "items": [
+    {
+      "file": "reels/gta-6-car-crash-compilation_24_t12m37s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 757.77,
+      "duration": 11.0,
+      "score": 64.29,
+      "status": "scheduled",
+      "video_id": "mL8wSbwsmg4",
+      "publish_at": "2026-12-19T23:00:00Z",
+      "title": "full speed, zero brakes | GTA 6 crash #1"
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_29_t15m01s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 901.33,
+      "duration": 11.0,
+      "score": 54.19,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_01_t01m09s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 69.38,
+      "duration": 14.7,
+      "score": 53.03,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_27_t13m58s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 838.02,
+      "duration": 10.0,
+      "score": 52.47,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_12_t05m11s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 311.77,
+      "duration": 12.6,
+      "score": 51.76,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_11_t04m50s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 290.7,
+      "duration": 11.0,
+      "score": 51.04,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_07_t03m09s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 189.58,
+      "duration": 10.5,
+      "score": 50.36,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_22_t11m56s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 716.73,
+      "duration": 11.0,
+      "score": 48.53,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_20_t10m52s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 652.52,
+      "duration": 10.4,
+      "score": 47.69,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_03_t01m40s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 100.95,
+      "duration": 11.0,
+      "score": 47.5,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_04_t01m59s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 119.98,
+      "duration": 11.0,
+      "score": 46.85,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_02_t01m23s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 83.38,
+      "duration": 10.3,
+      "score": 45.48,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_23_t12m23s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 743.73,
+      "duration": 9.8,
+      "score": 45.13,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_19_t10m34s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 634.8,
+      "duration": 16.4,
+      "score": 43.65,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_18_t09m09s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 549.2,
+      "duration": 10.4,
+      "score": 43.6,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_14_t05m45s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 345.77,
+      "duration": 17.2,
+      "score": 43.57,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_21_t11m09s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 669.25,
+      "duration": 11.0,
+      "score": 42.57,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_25_t12m53s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 773.48,
+      "duration": 11.6,
+      "score": 42.44,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_13_t05m32s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 332.25,
+      "duration": 10.9,
+      "score": 41.81,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_17_t07m21s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 441.35,
+      "duration": 9.7,
+      "score": 41.14,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_10_t04m19s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 259.57,
+      "duration": 11.0,
+      "score": 40.77,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_08_t03m25s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 205.5,
+      "duration": 11.0,
+      "score": 40.24,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_16_t06m24s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 384.38,
+      "duration": 11.0,
+      "score": 40.23,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_09_t04m00s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 240.18,
+      "duration": 11.0,
+      "score": 39.79,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_05_t02m17s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 137.03,
+      "duration": 11.0,
+      "score": 39.7,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_06_t02m35s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 155.7,
+      "duration": 10.3,
+      "score": 39.68,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_28_t14m23s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 863.73,
+      "duration": 9.7,
+      "score": 38.74,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_30_t15m36s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 936.23,
+      "duration": 7.1,
+      "score": 38.16,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_15_t06m08s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 368.45,
+      "duration": 9.3,
+      "score": 37.75,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    },
+    {
+      "file": "reels/gta-6-car-crash-compilation_26_t13m30s.mp4",
+      "source": "GTA 6 Car Crash Compilation.webm",
+      "crash_at": 810.23,
+      "duration": 11.0,
+      "score": 35.62,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null
+    }
+  ]
+}
