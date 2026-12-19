@@ -149,16 +149,35 @@ def render(video, novox, w, path, enc):
         "-movflags", "+faststart", "-shortest", path])
 
 
+def preview(videos):
+    """Cheap look at each video: probe info, scene-cut count and a 6x5 sheet of evenly spaced frames."""
+    out = []
+    for video in videos:
+        name = slug(os.path.splitext(os.path.basename(video))[0])
+        info = probe(video)
+        step = info["duration"] / 31
+        sh(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf",
+            f"fps=1/{step:.3f},scale=320:-2,tile=6x5:padding=4", "-frames:v", "1", f"{WORK}/preview_{name}.jpg"])
+        cuts = scene_cuts(video)
+        out.append({"source": os.path.basename(video), **info, "scene_cuts": len(cuts),
+                    "mean_shot": round(info["duration"] / max(1, len(cuts)), 1)})
+        print(f"== {name}: {out[-1]}", flush=True)
+    json.dump(out, open(f"{WORK}/preview.json", "w"), indent=2)
+
+
 def main():
     os.makedirs(f"{WORK}/reels", exist_ok=True)
     os.makedirs(f"{WORK}/thumbs", exist_ok=True)
     sh("nvidia-smi --query-gpu=name,memory.total --format=csv", check=False)
-    sh(f"pip install -q {DEMUCS}")
-    videos = [p for p in glob.glob("/kaggle/input/**/*", recursive=True)
+    inputs = glob.glob("/kaggle/input/**/*", recursive=True)
+    print("inputs:", [os.path.basename(p) for p in inputs if p.lower().endswith(VIDEO_EXT)], flush=True)
+    videos = [p for p in inputs
               if p.lower().endswith(VIDEO_EXT) and CFG["file_match"].lower() in os.path.basename(p).lower()]
     if not videos:
-        print("inputs:", glob.glob("/kaggle/input/**/*", recursive=True))
         raise SystemExit(f"no video matches '{CFG['file_match']}'")
+    if CFG.get("preview"):
+        return preview(sorted(videos))
+    sh(f"pip install -q {DEMUCS}")
     enc = encoder()
     manifest = {"config": CFG, "videos": []}
     for video in sorted(videos):

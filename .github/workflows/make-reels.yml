@@ -1,32 +1,47 @@
 # Runs kaggle/reels/process.py on a Kaggle GPU over the private dataset that holds the
-# source videos. Outputs (reels, thumbnails, manifest) stay in the private Kaggle notebook:
-# this repo is public, so nothing is uploaded as an artifact and the Kaggle user is masked.
+# source videos. Outputs (reels, thumbnails, manifest) stay in the private Kaggle notebook.
+# This repo is public: the Kaggle user is masked, and only a preview run uploads an artifact
+# (a low-res frame sheet, kept 1 day and deleted right after it is reviewed).
+# Each series has its own notebook (kernel), because a new run replaces that notebook's output
+# and daily-shorts reads pending reels from it.
 # Secret: KAGGLE_API_TOKEN. Nothing is published to YouTube.
 name: make-reels
 
 on:
   workflow_dispatch:
     inputs:
+      kernel:
+        description: "Kaggle notebook for this series (gta6-reels = crashes, gta6-vs = GTA 6 vs GTA 5)"
+        default: "gta6-reels"
       dataset:
         description: "Kaggle dataset slug with the videos (private)"
         default: "gta6-raw"
       file_match:
         description: "Only videos whose file name contains this text"
         default: "crash"
+      mode:
+        description: "crash = one reel per impact; segments = one reel per section between scene cuts"
+        type: choice
+        options: [crash, segments]
+        default: crash
       max_reels:
         description: "Maximum reels per video"
         default: "30"
       layout:
-        description: "blur = whole frame over a blurred fill; crop = fill the screen with the centre"
+        description: "blur = frame over blurred fill; crop = centre fills the screen; stack = left/right halves stacked"
         type: choice
-        options: [blur, crop]
+        options: [blur, crop, stack]
         default: blur
+      preview:
+        description: "Only probe and make a frame sheet (notebook gta6-preview), no reels"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: make-reels
+  group: make-reels-${{ inputs.preview && 'preview' || inputs.kernel }}
   cancel-in-progress: false
 
 jobs:
@@ -35,10 +50,13 @@ jobs:
     timeout-minutes: 360
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KERNEL: ${{ inputs.preview && 'gta6-preview' || inputs.kernel }}
       DATASET: ${{ inputs.dataset }}
       FILE_MATCH: ${{ inputs.file_match }}
+      MODE: ${{ inputs.mode }}
       MAX_REELS: ${{ inputs.max_reels }}
       LAYOUT: ${{ inputs.layout }}
+      PREVIEW: ${{ inputs.preview }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,6 +65,7 @@ jobs:
       - run: pip install -q "kaggle==2.2.5" six
       - name: Validate inputs
         run: |
+          [[ "$KERNEL" =~ ^gta6-[a-z0-9-]{2,30}$ ]] || { echo "bad kernel (must start with gta6-)"; exit 1; }
           [[ "$DATASET" =~ ^[a-z0-9-]{3,50}$ ]] || { echo "bad dataset slug"; exit 1; }
           [[ "$FILE_MATCH" =~ ^[A-Za-z0-9\ _-]{0,40}$ ]] || { echo "bad file_match"; exit 1; }
           [[ "$MAX_REELS" =~ ^[0-9]{1,3}$ ]] || { echo "bad max_reels"; exit 1; }
@@ -80,25 +99,25 @@ jobs:
           python - <<'PY'
           import json, os
           cfg = {"file_match": os.environ["FILE_MATCH"], "max_reels": int(os.environ["MAX_REELS"]),
-                 "layout": os.environ["LAYOUT"]}
+                 "layout": os.environ["LAYOUT"], "mode": os.environ["MODE"],
+                 "preview": os.environ["PREVIEW"] == "true"}
           src = open("kaggle/reels/process.py").read()
           assert src.count("'__CONFIG__'") == 2
           open("kernel/process.py", "w").write(src.replace("'__CONFIG__'", repr(json.dumps(cfg))))
-          meta = {"id": f"{os.environ['KUSER']}/gta6-reels", "title": "gta6-reels", "code_file": "process.py",
+          k, u = os.environ["KERNEL"], os.environ["KUSER"]
+          meta = {"id": f"{u}/{k}", "title": k, "code_file": "process.py",
                   "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": True,
-                  "enable_internet": True, "dataset_sources": [f"{os.environ['KUSER']}/{os.environ['DATASET']}"],
+                  "enable_internet": True, "dataset_sources": [f"{u}/{os.environ['DATASET']}"],
                   "competition_sources": [], "kernel_sources": []}
           json.dump(meta, open("kernel/kernel-metadata.json", "w"))
           PY
           out=$(kaggle kernels push -p kernel 2>&1); echo "$out"
           if [[ "$out" == *"error"* || "$out" == *"Error"* ]]; then echo "::error::Kaggle push failed"; exit 1; fi
           for i in $(seq 1 420); do
-            s=$(kaggle kernels status "$KUSER/gta6-reels" 2>&1 || true); echo "$(date -u +%T) $s"
+            s=$(kaggle kernels status "$KUSER/$KERNEL" 2>&1 || true); echo "$(date -u +%T) $s"
             [[ "$s" == *COMPLETE* || "$s" == *complete* ]] && exit 0
             if [[ "$s" == *ERROR* || "$s" == *error* || "$s" == *CANCEL* ]]; then
-              # Only the notebook's log is fetched (no reels), and its tail printed to find the cause.
-              mkdir -p klog && kaggle kernels output "$KUSER/gta6-reels" -p klog --file-pattern '.*\.log$' >/dev/null 2>&1 \
-                || kaggle kernels output "$KUSER/gta6-reels" -p klog >/dev/null 2>&1 || true
+              mkdir -p klog && kaggle kernels output "$KUSER/$KERNEL" -p klog >/dev/null 2>&1 || true
               python - <<'PY' || true
           import glob, json
           for f in glob.glob("klog/*.log"):
@@ -114,5 +133,21 @@ jobs:
             sleep 50
           done
           echo "::error::timed out waiting for Kaggle"; exit 1
+      - name: Fetch the preview
+        if: env.PREVIEW == 'true'
+        env:
+          KUSER: ${{ steps.who.outputs.user }}
+        run: |
+          mkdir -p prev && kaggle kernels output "$KUSER/$KERNEL" -p prev >/dev/null 2>&1 || true
+          cat prev/preview.json
+      - uses: actions/upload-artifact@v4
+        if: env.PREVIEW == 'true'
+        with:
+          name: preview
+          path: |
+            prev/preview_*.jpg
+            prev/preview.json
+          retention-days: 1
       - name: Where the reels are
-        run: echo "Reels are in the private Kaggle notebook 'gta6-reels' > Output (reels/, contact_sheet.jpg, manifest.json)."
+        if: env.PREVIEW != 'true'
+        run: echo "Reels are in the private Kaggle notebook '${KERNEL}' > Output (reels/, contact_sheet.jpg, manifest.json)."
