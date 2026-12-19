@@ -14,7 +14,10 @@ on:
         type: boolean
         default: true
   schedule:
-    - cron: "0 13 * * *"   # schedules the next free 23:00 UTC slot
+    # Two tries a day, off the top of the hour (GitHub drops or delays busy cron slots;
+    # the 13:00 run of 2026-12-19 never fired). --keep-ahead makes the second one a no-op.
+    - cron: "7 13 * * *"
+    - cron: "37 19 * * *"
 
 permissions:
   contents: write
@@ -58,7 +61,8 @@ jobs:
             python scripts/upload_shorts.py kout --count "$COUNT" --dry-run
           else
             [ -n "$YOUTUBE_REFRESH_TOKEN" ] || { echo "::error::YouTube secrets missing: run scripts/get_youtube_token.mjs"; exit 1; }
-            python scripts/upload_shorts.py kout --count "$COUNT"
+            AHEAD=""; [ "$GITHUB_EVENT_NAME" = "schedule" ] && AHEAD="--keep-ahead 2"
+            python scripts/upload_shorts.py kout --count "$COUNT" $AHEAD
           fi
       - name: Commit the queue
         if: always() && env.DRY_RUN != 'true'

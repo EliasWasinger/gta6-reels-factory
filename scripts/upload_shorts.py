@@ -129,6 +129,8 @@ def main():
     ap.add_argument("kout")
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--keep-ahead", type=int, default=0,
+                    help="only schedule until this many Shorts are waiting to go public")
     a = ap.parse_args()
 
     q = load_queue()
@@ -137,6 +139,13 @@ def main():
     save_queue(q)
     pending = [i for i in q["items"] if i["status"] == "pending"]
     count = min(a.count or q["settings"]["per_day"], len(SLOTS_UTC), len(pending))
+    if a.keep_ahead:
+        # Cron mode: top up so `keep_ahead` Shorts are waiting to go public, never more.
+        # Running it several times a day is therefore safe (a missed cron is covered by the next).
+        now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        ahead = sum(1 for i in q["items"] if i["status"] == "scheduled" and (i.get("publish_at") or "") > now)
+        count = min(count, max(0, a.keep_ahead - ahead))
+        print(f"[queue] {ahead} Shorts already waiting to publish, scheduling {count}")
     if not count:
         print("[queue] nothing pending")
         save_queue(q)
