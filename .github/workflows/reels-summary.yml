@@ -8,6 +8,10 @@ on:
       kernel:
         description: "Kaggle notebook (gta6-reels = crashes, gta6-vs = GTA 6 vs GTA 5)"
         default: "gta6-reels"
+      sheet:
+        description: "Also upload contact_sheet.jpg as a 1-day artifact (delete it after review: public repo)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -47,3 +51,9 @@ jobs:
                         f"{r['end'] - r['start']:.1f}s, score {r['score']}, {size:.1f} MB")
           print("contact_sheet.jpg present:", os.path.exists("kout/contact_sheet.jpg"))
           PY
+      - uses: actions/upload-artifact@v4
+        if: inputs.sheet
+        with:
+          name: contact-sheet
+          path: kout/contact_sheet.jpg
+          retention-days: 1
