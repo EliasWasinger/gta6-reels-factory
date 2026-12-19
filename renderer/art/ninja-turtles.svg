@@ -14,11 +14,11 @@
   <path d="M170 660 q80 -20 155 0 t155 0 t155 0 t155 0 V960 H170Z" fill="url(#ooze)"/>
   <g fill="#c9ffb8" opacity=".7"><circle cx="260" cy="760" r="8"/><circle cx="600" cy="820" r="10"/><circle cx="720" cy="720" r="6"/><circle cx="400" cy="880" r="7"/></g>
   <!-- four box turtles (plain animals) -->
-  <g id="t">
+  <defs><g id="t">
     <ellipse cx="0" cy="0" rx="70" ry="38" fill="#5b3a1d"/>
     <path d="M-40 -20 l20 -12 h40 l20 12 l-20 14 h-40Z M-50 8 h30 M20 8 h30" stroke="#ffd23c" stroke-width="5" fill="none"/>
     <ellipse cx="82" cy="4" rx="22" ry="16" fill="#8a6a3a"/><circle cx="90" cy="0" r="4" fill="#0b1020"/>
-  </g>
+  </g></defs>
   <use href="#t" x="290" y="690"/>
   <use href="#t" x="560" y="700" transform="scale(-1 1) translate(-1120 0)"/>
   <use href="#t" x="380" y="800"/>
