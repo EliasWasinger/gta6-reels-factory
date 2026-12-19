@@ -4,6 +4,10 @@ name: reels-summary
 
 on:
   workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Kaggle notebook (gta6-reels = crashes, gta6-vs = GTA 6 vs GTA 5)"
+        default: "gta6-reels"
 
 permissions:
   contents: read
@@ -14,6 +18,7 @@ jobs:
     timeout-minutes: 15
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KERNEL: ${{ inputs.kernel }}
     steps:
       - uses: actions/setup-python@v5
         with:
@@ -21,6 +26,7 @@ jobs:
       - run: pip install -q "kaggle==2.2.5" six
       - name: Summary
         run: |
+          [[ "$KERNEL" =~ ^gta6-[a-z0-9-]{2,30}$ ]] || { echo "bad kernel"; exit 1; }
           U=$(python - <<'PY'
           from kaggle.api.kaggle_api_extended import KaggleApi
           a = KaggleApi(); a.authenticate()
@@ -28,7 +34,7 @@ jobs:
           PY
           )
           echo "::add-mask::$U"
-          mkdir -p kout && kaggle kernels output "$U/gta6-reels" -p kout >/dev/null 2>&1 || true
+          mkdir -p kout && kaggle kernels output "$U/$KERNEL" -p kout >/dev/null 2>&1 || true
           python - <<'PY'
           import json, os
           m = json.load(open("kout/manifest.json"))
