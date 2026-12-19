@@ -65,9 +65,9 @@ def test_render_vertical(tmp_path):
 def test_split_detection_and_segments(tmp_path):
     """8 s of full-frame video, then 10 s of two different pictures side by side."""
     full, side, both = str(tmp_path / "f.mp4"), str(tmp_path / "s.mp4"), str(tmp_path / "b.mp4")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=1280x720:r=30:d=8",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "gradients=s=1280x720:r=30:d=8:speed=0.05",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", full], check=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "mandelbrot=s=640x720:r=30",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "gradients=s=640x720:r=30:c0=0x203060:c1=0xa0c0f0",
                     "-f", "lavfi", "-i", "smptehdbars=s=640x720:r=30", "-filter_complex", "[0][1]hstack",
                     "-t", "10", "-c:v", "libx264", "-pix_fmt", "yuv420p", side], check=True)
     lst = tmp_path / "l.txt"

@@ -127,12 +127,18 @@ def split_flags(video, fps=2.0):
     p = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", f"fps={fps},scale={w}:{h},format=gray",
                         "-f", "rawvideo", "-"], check=True, capture_output=True)
     frames = np.frombuffer(p.stdout, dtype=np.uint8).reshape(-1, h, w).astype(np.int16)
-    d = np.abs(np.diff(frames, axis=2)).mean(axis=1)            # (n, w-1) column-to-column change
-    seam = d[:, w // 2 - 4: w // 2 + 3].max(axis=1)
+    dd = np.abs(np.diff(frames, axis=2))                         # (n, h, w-1) column-to-column change
+    d = dd.mean(axis=1)                                         # (n, w-1)
+    col = d[:, w // 2 - 4: w // 2 + 3].argmax(axis=1) + w // 2 - 4
+    seam = d[np.arange(len(d)), col]
     base = np.median(d, axis=1) + 1.0
-    # A real seam is an outlier for the frame, and both halves carry picture (not a black bar).
+    # A real seam runs down most of the picture, not just one strong edge in part of it.
+    rows = dd[np.arange(len(dd)), :, col]                       # (n, h) change across the seam per row
+    row_base = np.median(dd, axis=2) + 1.0                      # (n, h)
+    through = (rows > 3 * row_base).mean(axis=1)
+    # Both halves carry picture (not a black bar or a fade).
     halves_lit = (frames[:, :, : w // 2].mean(axis=(1, 2)) > 12) & (frames[:, :, w // 2:].mean(axis=(1, 2)) > 12)
-    return (seam / base > CFG.get("seam_ratio", 4.0)) & halves_lit, fps
+    return (seam / base > CFG.get("seam_ratio", 4.0)) & (through > 0.5) & halves_lit, fps
 
 
 def segment_windows(cuts, flags, fps, duration):
