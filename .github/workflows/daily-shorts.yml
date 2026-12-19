@@ -1,0 +1,69 @@
+# Schedules the next queued crash reel(s) as YouTube Shorts and commits data/queue.json.
+# Reels are read from the private Kaggle notebook output; nothing is stored in this repo.
+# Secrets: KAGGLE_API_TOKEN, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN.
+name: daily-shorts
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many reels to schedule now (max = slots per day)"
+        default: "1"
+      dry_run:
+        description: "Only print what would be uploaded"
+        type: boolean
+        default: true
+  # schedule:
+  #   - cron: "0 13 * * *"   # enabled after the first manual upload is checked
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-shorts
+  cancel-in-progress: false
+
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      COUNT: ${{ inputs.count || '1' }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q "kaggle==2.2.5" six "google-api-python-client>=2.160.0,<3.0.0"
+      - name: Fetch reels from Kaggle
+        run: |
+          [[ "$COUNT" =~ ^[0-9]{1,2}$ ]] || { echo "bad count"; exit 1; }
+          U=$(python - <<'PY'
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          a = KaggleApi(); a.authenticate()
+          print(a.get_config_value("username") or "")
+          PY
+          )
+          echo "::add-mask::$U"
+          mkdir -p kout && kaggle kernels output "$U/gta6-reels" -p kout >/dev/null 2>&1 || true
+          test -f kout/manifest.json || { echo "::error::no manifest in the Kaggle output"; exit 1; }
+      - name: Schedule Shorts
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python scripts/upload_shorts.py kout --count "$COUNT" --dry-run
+          else
+            [ -n "$YOUTUBE_REFRESH_TOKEN" ] || { echo "::error::YouTube secrets missing: run scripts/get_youtube_token.mjs"; exit 1; }
+            python scripts/upload_shorts.py kout --count "$COUNT"
+          fi
+      - name: Commit the queue
+        if: always() && env.DRY_RUN != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/queue.json
+          git diff --cached --quiet || { git commit -m "chore: update Shorts queue"; git push; }
