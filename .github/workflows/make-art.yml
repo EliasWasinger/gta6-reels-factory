@@ -1,0 +1,108 @@
+# Generates candidate easter egg illustrations with SDXL on a Kaggle GPU (kaggle/art/gen.py,
+# prompts in data/egg_art_prompts.json) and returns them as a 3-day artifact for review.
+# Chosen images are committed by hand to renderer/art/<id>.jpg. Secret: KAGGLE_API_TOKEN.
+name: make-art
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Egg ids, space separated (empty = all)"
+        default: ""
+      candidates:
+        description: "Images per egg"
+        default: "3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: make-art
+  cancel-in-progress: false
+
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KERNEL: gta6-art
+      IDS: ${{ inputs.ids }}
+      CANDIDATES: ${{ inputs.candidates }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q "kaggle==2.2.5" six
+      - name: Validate inputs
+        run: |
+          [[ "$IDS" =~ ^[a-z0-9\ -]*$ ]] || { echo "bad ids"; exit 1; }
+          [[ "$CANDIDATES" =~ ^[1-6]$ ]] || { echo "candidates must be 1-6"; exit 1; }
+          [ -n "$KAGGLE_API_TOKEN" ] || { echo "::error::KAGGLE_API_TOKEN secret is missing"; exit 1; }
+      - name: Kaggle user (masked)
+        id: who
+        run: |
+          U=$(python - <<'PY' 2>/dev/null || true
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          a = KaggleApi(); a.authenticate()
+          print(a.get_config_value("username") or "")
+          PY
+          )
+          [ -n "$U" ] || { echo "could not resolve the Kaggle username"; exit 1; }
+          echo "::add-mask::$U"
+          echo "user=$U" >> "$GITHUB_OUTPUT"
+      - name: Run the notebook on a Kaggle GPU
+        env:
+          KUSER: ${{ steps.who.outputs.user }}
+        run: |
+          mkdir -p kernel
+          python - <<'PY'
+          import json, os
+          cfg = {"prompts": json.load(open("data/egg_art_prompts.json")),
+                 "ids": os.environ["IDS"].split(), "candidates": int(os.environ["CANDIDATES"])}
+          src = open("kaggle/art/gen.py").read()
+          assert src.count("'__CONFIG__'") == 2
+          open("kernel/gen.py", "w").write(src.replace("'__CONFIG__'", repr(json.dumps(cfg))))
+          k, u = os.environ["KERNEL"], os.environ["KUSER"]
+          json.dump({"id": f"{u}/{k}", "title": k, "code_file": "gen.py", "language": "python",
+                     "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+                     "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
+                    open("kernel/kernel-metadata.json", "w"))
+          PY
+          out=$(kaggle kernels push -p kernel 2>&1); echo "$out"
+          if [[ "$out" == *"error"* || "$out" == *"Error"* ]]; then echo "::error::Kaggle push failed"; exit 1; fi
+          for i in $(seq 1 280); do
+            s=$(kaggle kernels status "$KUSER/$KERNEL" 2>&1 || true); echo "$(date -u +%T) $s"
+            [[ "$s" == *COMPLETE* || "$s" == *complete* ]] && exit 0
+            if [[ "$s" == *ERROR* || "$s" == *error* || "$s" == *CANCEL* ]]; then
+              mkdir -p klog && kaggle kernels output "$KUSER/$KERNEL" -p klog >/dev/null 2>&1 || true
+              python - <<'PY' || true
+          import glob, json
+          for f in glob.glob("klog/*.log"):
+              raw = open(f).read()
+              try:
+                  text = "".join(e.get("data", "") for e in json.loads(raw))
+              except Exception:
+                  text = raw
+              print("\n".join(text.splitlines()[-60:]))
+          PY
+              echo "::error::Kaggle run failed (log tail above)"; exit 1
+            fi
+            sleep 50
+          done
+          echo "::error::timed out waiting for Kaggle"; exit 1
+      - name: Fetch the images
+        env:
+          KUSER: ${{ steps.who.outputs.user }}
+        run: |
+          mkdir -p art && kaggle kernels output "$KUSER/$KERNEL" -p art >/dev/null
+          ls art art/art | head -60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: egg-art
+          path: |
+            art/contact_sheet.jpg
+            art/art.json
+            art/art/*.png
+          retention-days: 3
