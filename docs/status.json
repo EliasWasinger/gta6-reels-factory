@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T18:22:49Z",
+  "updated": "2026-12-19T22:29:58Z",
   "published_today": [],
   "scheduled_next": [
     {
@@ -15,11 +15,13 @@
   ],
   "pending": {
     "long": 0,
-    "short": 33
+    "short": 63
   },
   "pending_by_series": {
     "crash": 28,
-    "vs": 5
+    "vs": 5,
+    "eggs": 15,
+    "eggs-es": 15
   },
   "uploaded_total": 2,
   "missing": 0,
