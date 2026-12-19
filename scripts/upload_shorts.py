@@ -40,6 +40,7 @@ def load_queue():
 
 
 def save_queue(q):
+    os.makedirs(os.path.dirname(QUEUE), exist_ok=True)
     with open(QUEUE, "w", encoding="utf-8") as f:
         json.dump(q, f, indent=2, ensure_ascii=False)
         f.write("\n")
