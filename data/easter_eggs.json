@@ -1,0 +1,26 @@
+{
+  "_about": "GTA 6 easter eggs to record for the 'easter-eggs' Shorts series. Researched 2026-12-19 from fan guides; guides disagree on some details, so confirm each one in game while recording. 'confidence': both = in both main sources, one = a single source.",
+  "_sources": [
+    "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+    "https://gtaculture.com/guides/gta-6-easter-eggs",
+    "https://www.gtabase.com/gta-6/map/?feature=easter-eggs",
+    "https://gta6gps.com/map/game/easter-eggs"
+  ],
+  "eggs": [
+    {"id": "easter-egg-nest", "name": "The literal Easter egg", "where": "Top of the tallest TV/radio tower in Vice City", "how": "Climb to the nest at the top, take a painted egg and throw it off the ledge", "see": "A short cutscene", "confidence": "one", "status": "to_record"},
+    {"id": "vice-city-portal", "name": "Vice City 2002 portal", "where": "Badger R&D tower, Key Lento; 12 LPL substations; Reactor 2", "how": "Flip the tower switch, hit all 12 substations within 24 in-game hours without fast travel, enter Reactor 2 between 19:00 and 06:00", "see": "Malibu Club recreation and a Tommy Vercetti shirt", "confidence": "both", "status": "to_record"},
+    {"id": "russo-bunker", "name": "President Russo bunker chain", "where": "Friends of Freedom memorial (Downtown Vice City), Little Cuba apartment, Shark Tooth Island bunker, a hatch in the woods", "how": "Talk to the stranger at the memorial, play the tapes, door keypad 010317, hatch 085355 (hatch location and safe code differ between guides)", "see": "Russo recording, alien photo, armored car 'Pea Shooter'", "confidence": "both", "status": "to_record"},
+    {"id": "final-flush", "name": "The Final Flush", "where": "Corsair Key restroom, left stall", "how": "Scan the 'Stop, don't flush' flyer with WAiNK, reply TRUTH, meet Dr. Merle", "see": "Quest that ends with permanent max Stamina", "confidence": "both", "status": "to_record"},
+    {"id": "monster-crab", "name": "Monster crab lab", "where": "Crab outpost, south-west Pelican Valley", "how": "Turn the power on, log in as CLEAVES, safe 0072, boathouse 0212", "see": "Mutant crab attack and the Crabshack VF5 SMG", "confidence": "both", "status": "to_record"},
+    {"id": "frampton-bunker", "name": "Frampton bunker", "where": "Hillside on the Frampton Islands, East Lummox County", "how": "Keypad 3612", "see": "Water-testing tunnel with body or clone tanks (guides disagree)", "confidence": "both", "status": "to_record"},
+    {"id": "haymarket-clown", "name": "Haymarket clown lift", "where": "Ocean Beach, Vice Beach", "how": "Ride the balloon elevator next to the broken one up to the roof, at night (22:00-04:00 per one guide)", "see": "Carnival scene and a clown jumpscare", "confidence": "both", "status": "to_record"},
+    {"id": "sos-island", "name": "SOS Island", "where": "Islet west of Watson Bay", "how": "Just get there (boat or helicopter)", "see": "Debris spelling SOS and #SEND BEER", "confidence": "both", "status": "to_record"},
+    {"id": "cowboy-hat", "name": "Cowboy hat yard sale", "where": "Yard sale south of Port Gellhorn (blue house, Orchard Ave per one guide)", "how": "Buy the hat for $35", "see": "A brown hat that looks like a Red Dead Redemption 2 nod", "confidence": "both", "status": "to_record"},
+    {"id": "spaceship-house", "name": "Ambrosia spaceship house", "where": "Cedar Street, Ambrosia", "how": "Sit in the roof chair at night", "see": "The lights go out after a few seconds", "confidence": "both", "status": "to_record"},
+    {"id": "ufo-abduction", "name": "Kelly County UFO abduction", "where": "Road north-west of the Starlet Motel, Kelly County", "how": "Alone, at night (after 02:00 per one guide), then sleep through the dream", "see": "UFO, alien rescue and permanent Health/Stamina/Focus boosts", "confidence": "one", "status": "to_record"},
+    {"id": "red-hulk", "name": "Kyle McKittrick 'Red Hulk'", "where": "McKittrick Farm, Frogswater, Kelly County", "how": "Take the 'Pilot Wanted' flyer at the Starlet Motel (chapter 2)", "see": "A mutated farmer: hug him for a Focus boost or claim a $5,000 bounty", "confidence": "both", "status": "to_record"},
+    {"id": "skunk-ape", "name": "Skunk Ape", "where": "Southern mangroves around Gullet Marsh, across Gambit Bay", "how": "Follow the noises; the flyers start the mission", "see": "Leonida's Bigfoot", "confidence": "both", "status": "to_record"},
+    {"id": "michaels-boat", "name": "Michael's boat from GTA V", "where": "Old sailboat in Jason's yard, Key Lento (chapter 1)", "how": "Board it and zoom the phone camera on the helm screen", "see": "A coastline map that looks like Los Santos", "confidence": "one", "status": "to_record"},
+    {"id": "ninja-turtles", "name": "Ninja Turtles sewer", "where": "Pumping channel at Tallaloko Dam, north of Millport", "how": "Scan the green ooze with WAiNK and come back at night", "see": "Four box turtles in glowing green water", "confidence": "one", "status": "to_record"}
+  ]
+}
