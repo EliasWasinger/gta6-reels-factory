@@ -374,9 +374,10 @@
       "crash_at": 861.15,
       "duration": 17.8,
       "score": 17.9,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null
+      "status": "scheduled",
+      "video_id": "-DtMqSqDZt4",
+      "publish_at": "2026-12-21T23:00:00Z",
+      "title": "same idea, 13 years later | GTA 6 vs GTA 5 #1"
     },
     {
       "kernel": "gta6-vs",

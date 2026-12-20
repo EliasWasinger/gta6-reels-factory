@@ -1,35 +1,42 @@
 {
-  "updated": "2026-12-19T22:29:58Z",
-  "published_today": [],
-  "scheduled_next": [
+  "updated": "2026-12-20T17:41:25Z",
+  "published_today": [
     {
       "title": "full speed, zero brakes | GTA 6 crash #1",
       "url": "https://youtu.be/mL8wSbwsmg4",
-      "publish_at": "2026-12-19T23:00:00Z"
-    },
+      "privacy": "public",
+      "format": "Short"
+    }
+  ],
+  "scheduled_next": [
     {
       "title": "GTA 6 car crash #2: that physics though",
       "url": "https://youtu.be/b8sLowVOQfw",
       "publish_at": "2026-12-20T23:00:00Z"
+    },
+    {
+      "title": "same idea, 13 years later | GTA 6 vs GTA 5 #1",
+      "url": "https://youtu.be/-DtMqSqDZt4",
+      "publish_at": "2026-12-21T23:00:00Z"
     }
   ],
   "pending": {
     "long": 0,
-    "short": 63
+    "short": 62
   },
   "pending_by_series": {
     "crash": 28,
-    "vs": 5,
+    "vs": 4,
     "eggs": 15,
     "eggs-es": 15
   },
-  "uploaded_total": 2,
+  "uploaded_total": 3,
   "missing": 0,
   "notes": [],
   "stats": {
     "subscriberCount": 0,
     "viewCount": 0,
-    "videoCount": 0
+    "videoCount": 1
   },
   "video_problems": []
 }
