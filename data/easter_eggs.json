@@ -42,7 +42,8 @@
         "see": "Un nido de huevos pintados y una escena corta",
         "reward": null
       },
-      "art": "easter-egg-nest"
+      "art": "easter-egg-nest.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "vice-city-portal",
@@ -79,7 +80,8 @@
         "see": "Una recreación del Malibu Club y una camisa de Tommy Vercetti",
         "reward": "Camisa de Tommy Vercetti"
       },
-      "art": "vice-city-portal"
+      "art": "vice-city-portal.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "russo-bunker",
@@ -116,7 +118,8 @@
         "see": "Una grabación de Russo, una foto alienígena y el blindado 'Pea Shooter'",
         "reward": "Auto blindado 'Pea Shooter'"
       },
-      "art": "russo-bunker"
+      "art": "russo-bunker.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "final-flush",
@@ -153,7 +156,8 @@
         "see": "Una misión rara con el Dr. Merle",
         "reward": "Resistencia máxima permanente"
       },
-      "art": "final-flush"
+      "art": "final-flush.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "monster-crab",
@@ -176,7 +180,7 @@
         "Safe 0072 · boathouse 0212"
       ],
       "reward": "Crabshack VF5 SMG",
-      "art": "monster-crab",
+      "art": "monster-crab.jpg",
       "es": {
         "name": "Laboratorio del cangrejo gigante",
         "hook": "Hay un laboratorio de cangrejos gigantes en GTA 6 🦀",
@@ -190,7 +194,8 @@
         ],
         "see": "Ataque de un cangrejo mutante y el subfusil Crabshack VF5",
         "reward": "Subfusil Crabshack VF5"
-      }
+      },
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "frampton-bunker",
@@ -227,7 +232,8 @@
         "see": "Un túnel de pruebas de agua con tanques raros (las guías no coinciden en qué hay adentro)",
         "reward": null
       },
-      "art": "frampton-bunker"
+      "art": "frampton-bunker.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "haymarket-clown",
@@ -264,7 +270,8 @@
         "see": "Una escena de feria y un susto de payaso",
         "reward": null
       },
-      "art": "haymarket-clown"
+      "art": "haymarket-clown.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "sos-island",
@@ -338,7 +345,8 @@
         "see": "Un sombrero vaquero marrón que parece un guiño a Red Dead Redemption 2",
         "reward": "Sombrero vaquero"
       },
-      "art": "cowboy-hat"
+      "art": "cowboy-hat.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "spaceship-house",
@@ -375,7 +383,8 @@
         "see": "A los pocos segundos se apagan todas las luces",
         "reward": null
       },
-      "art": "spaceship-house"
+      "art": "spaceship-house.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "ufo-abduction",
@@ -398,7 +407,7 @@
         "Sleep through the dream"
       ],
       "reward": "Permanent Health, Stamina and Focus boost",
-      "art": "ufo-abduction",
+      "art": "ufo-abduction.jpg",
       "es": {
         "name": "Abducción OVNI en Kelly County",
         "hook": "Un OVNI aterriza en Kelly County 👽",
@@ -412,7 +421,8 @@
         ],
         "see": "Un OVNI que aterriza y un rescate alienígena",
         "reward": "Mejora permanente de Salud, Resistencia y Concentración"
-      }
+      },
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "red-hulk",
@@ -449,7 +459,8 @@
         "see": "Un granjero mutado: abrazalo o cobrá la recompensa",
         "reward": "Mejora de Concentración o $5.000 de recompensa"
       },
-      "art": "red-hulk"
+      "art": "red-hulk.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "skunk-ape",
@@ -486,7 +497,8 @@
         "see": "El Skunk Ape, el Pie Grande de Leonida",
         "reward": null
       },
-      "art": "skunk-ape"
+      "art": "skunk-ape.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "michaels-boat",
@@ -523,7 +535,8 @@
         "see": "Un mapa de costa que se parece a Los Santos",
         "reward": null
       },
-      "art": "michaels-boat"
+      "art": "michaels-boat.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "ninja-turtles",
@@ -560,7 +573,8 @@
         "see": "Cuatro tortugas de caja en agua verde brillante",
         "reward": null
       },
-      "art": "ninja-turtles"
+      "art": "ninja-turtles.jpg",
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     }
   ]
 }
