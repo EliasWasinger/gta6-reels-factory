@@ -435,9 +435,9 @@
       "crash_at": 0,
       "duration": 27,
       "score": 2,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "_EK0hPGNmz0",
+      "publish_at": "2026-12-22T23:00:00Z",
       "label": "Vice City 2002 portal",
       "see": "A recreation of the Malibu Club and a Tommy Vercetti shirt",
       "region": "Key Lento",
@@ -449,7 +449,8 @@
       ],
       "reward": "Tommy Vercetti shirt",
       "lang": "en",
-      "captions": "reels/vice-city-portal.en.srt"
+      "captions": "reels/vice-city-portal.en.srt",
+      "title": "Vice City 2002 portal | GTA 6 easter egg #1"
     },
     {
       "kernel": "gta6-eggs",
