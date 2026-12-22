@@ -36,11 +36,12 @@
       "crash_at": 69.38,
       "duration": 14.7,
       "score": 53.03,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "1P1oXu35Hb0",
+      "publish_at": "2026-12-24T23:00:00Z",
       "kernel": "gta6-reels",
-      "series": "crash"
+      "series": "crash",
+      "title": "GTA 6 crash #3 💥 worst lane change ever"
     },
     {
       "file": "reels/gta-6-car-crash-compilation_27_t13m58s.mp4",
