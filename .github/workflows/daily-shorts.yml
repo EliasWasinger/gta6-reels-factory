@@ -46,19 +46,20 @@ jobs:
       - name: Fetch reels from Kaggle
         run: |
           [[ "$COUNT" =~ ^[0-9]{1,2}$ ]] || { echo "bad count"; exit 1; }
-          U=$(python - <<'PY'
+          U=$(python - <<'PY' | sed -n 's/^KUSER=//p'   # the library may print notices too
           from kaggle.api.kaggle_api_extended import KaggleApi
           a = KaggleApi(); a.authenticate()
-          print(a.get_config_value("username") or "")
+          print("KUSER=" + (a.get_config_value("username") or ""))
           PY
           )
-          echo "::add-mask::$U"
+          [ -n "$U" ] && echo "::add-mask::$U" || echo "::warning::could not resolve the Kaggle username"
           # One notebook per series; a series whose notebook does not exist yet is skipped.
           for k in gta6-reels gta6-vs; do
-            mkdir -p "kout/$k" && kaggle kernels output "$U/$k" -p "kout/$k" >/dev/null 2>&1 || true
+            mkdir -p "kout/$k"; kaggle kernels output "$U/$k" -p "kout/$k" >kaggle.log 2>&1 || tail -n 5 kaggle.log
             [ -f "kout/$k/manifest.json" ] && echo "$k: $(ls kout/$k/reels 2>/dev/null | wc -l) reels" || echo "$k: no output"
           done
-          test -f kout/gta6-reels/manifest.json || { echo "::error::no crash manifest in the Kaggle output"; exit 1; }
+          # Not fatal here: series that did arrive (eggs come from a release) still publish; the last step fails the run.
+          [ -f kout/gta6-reels/manifest.json ] || echo "::warning::no crash manifest in the Kaggle output"
       - name: Fetch easter egg Shorts (release "eggs")
         env:
           GH_TOKEN: ${{ github.token }}
@@ -87,3 +88,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in data/queue.json docs/status.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || { git commit -m "chore: update Shorts queue and status [skip ci]"; git pull --rebase --autostash -q; git push; }
+      - name: Fail if Kaggle gave no crash reels
+        run: test -f kout/gta6-reels/manifest.json || { echo "::error::no crash manifest in the Kaggle output"; exit 1; }

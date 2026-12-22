@@ -133,10 +133,11 @@ def sync(q, root):
     return added
 
 
-def pick(q, count):
+def pick(q, count, kernels=None):
     """Next pending items, alternating series: the channel should not post the same kind
-    of clip day after day while another series has reels waiting."""
-    pending = [i for i in q["items"] if i["status"] == "pending"]
+    of clip day after day while another series has reels waiting. `kernels` limits the choice
+    to outputs that were fetched, so a failed download never marks its reels as missing."""
+    pending = [i for i in q["items"] if i["status"] == "pending" and (kernels is None or i["kernel"] in kernels)]
     last_used = {}     # series -> latest publish_at; a series never published counts as oldest
     for i in q["items"]:
         if i["status"] == "scheduled":
@@ -260,7 +261,7 @@ def main():
         if CHANNEL_MATCH.lower() not in name.lower():
             raise SystemExit(f"token belongs to '{name}', not the GTA 6 Unseen channel: nothing uploaded")
     taken = {i["publish_at"] for i in q["items"] if i.get("publish_at")}
-    for item, when in zip(pick(q, count), next_slots(count, taken)):
+    for item, when in zip(pick(q, count, {k for k, _ in manifests(a.kout)}), next_slots(count, taken)):
         title, desc = metadata(item, q)
         path = os.path.join(a.kout, item["kernel"], item["file"])
         if not os.path.exists(path):

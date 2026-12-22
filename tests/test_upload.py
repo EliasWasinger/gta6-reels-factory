@@ -109,3 +109,12 @@ def test_spanish_twin_waits_for_english(tmp_path):
     title, desc = U.metadata(es, q)
     assert "OVNI" in title and "1. Andá solo" in desc and "Canal de fans no oficial" in desc
     assert "Unofficial" not in desc
+
+
+def test_pick_skips_kernels_that_were_not_fetched():
+    q = {"items": [
+        {"kernel": "gta6-reels", "series": "crash", "file": "reels/c.mp4", "status": "pending"},
+        {"kernel": "gta6-eggs", "series": "eggs", "file": "reels/e.mp4", "status": "pending"}]}
+    assert [i["series"] for i in U.pick(q, 2, {"gta6-eggs"})] == ["eggs"]
+    assert U.pick(q, 2, set()) == []
+    assert len(U.pick(q, 2)) == 2

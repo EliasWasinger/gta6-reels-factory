@@ -31,14 +31,14 @@ jobs:
       - name: Summary
         run: |
           [[ "$KERNEL" =~ ^gta6-[a-z0-9-]{2,30}$ ]] || { echo "bad kernel"; exit 1; }
-          U=$(python - <<'PY'
+          U=$(python - <<'PY' | sed -n 's/^KUSER=//p'   # the library may print notices too
           from kaggle.api.kaggle_api_extended import KaggleApi
           a = KaggleApi(); a.authenticate()
-          print(a.get_config_value("username") or "")
+          print("KUSER=" + (a.get_config_value("username") or ""))
           PY
           )
           echo "::add-mask::$U"
-          mkdir -p kout && kaggle kernels output "$U/$KERNEL" -p kout >/dev/null 2>&1 || true
+          mkdir -p kout && kaggle kernels output "$U/$KERNEL" -p kout >kaggle.log 2>&1 || tail -n 5 kaggle.log
           python - <<'PY'
           import json, os
           m = json.load(open("kout/manifest.json"))

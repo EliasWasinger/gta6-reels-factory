@@ -75,10 +75,10 @@ jobs:
         run: |
           U=$(kaggle config view 2>/dev/null | sed -n 's/^- username: *//p' | tr -d '[:space:]')
           if [ -z "$U" ]; then
-            U=$(python - <<'PY' 2>/dev/null || true
+            U=$(python - <<'PY' 2>/dev/null | sed -n 's/^KUSER=//p' || true
           from kaggle.api.kaggle_api_extended import KaggleApi
           a = KaggleApi(); a.authenticate()
-          print(a.get_config_value("username") or "")
+          print("KUSER=" + (a.get_config_value("username") or ""))
           PY
           )
           fi
