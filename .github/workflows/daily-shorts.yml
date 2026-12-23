@@ -9,6 +9,11 @@ on:
       count:
         description: "How many reels to schedule now (max = slots per day)"
         default: "1"
+      lane:
+        description: "Which lane"
+        type: choice
+        options: [all, gta6, blocky]
+        default: all
       dry_run:
         description: "Only print what would be uploaded"
         type: boolean
@@ -36,6 +41,7 @@ jobs:
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
       COUNT: ${{ inputs.count || '1' }}
+      LANE: ${{ inputs.lane != 'all' && inputs.lane || '' }}
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
     steps:
       - uses: actions/checkout@v4
@@ -72,14 +78,22 @@ jobs:
           else
             echo "gta6-eggs: no release yet"
           fi
+      - name: Fetch approved animations (blocky-shorts-factory, release "approved")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=EliasWasinger/blocky-shorts-factory; D=kout/blocky; mkdir -p $D/reels
+          gh release download approved -R $R -p manifest.json -D $D --clobber && gh release download approved -R $R -p "*.mp4" -D $D/reels --clobber \
+            && echo "blocky: $(ls $D/reels | wc -l) Shorts" || { echo "::warning::no approved animations could be fetched"; rm -rf $D; }
       - name: Schedule Shorts
         run: |
+          ONLY=""; [ -n "$LANE" ] && ONLY="--lane $LANE"
           if [ "$DRY_RUN" = "true" ]; then
-            python scripts/upload_shorts.py kout --count "$COUNT" --dry-run
+            python scripts/upload_shorts.py kout --count "$COUNT" $ONLY --dry-run
           else
             [ -n "$YOUTUBE_REFRESH_TOKEN" ] || { echo "::error::YouTube secrets missing: run scripts/get_youtube_token.mjs"; exit 1; }
             AHEAD=""; [ "$GITHUB_EVENT_NAME" = "schedule" ] && AHEAD="--keep-ahead 2"
-            python scripts/upload_shorts.py kout --count "$COUNT" $AHEAD
+            python scripts/upload_shorts.py kout --count "$COUNT" $AHEAD $ONLY
           fi
       - name: Commit the queue
         if: always() && env.DRY_RUN != 'true'

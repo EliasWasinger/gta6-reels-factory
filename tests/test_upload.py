@@ -118,3 +118,27 @@ def test_pick_skips_kernels_that_were_not_fetched():
     assert [i["series"] for i in U.pick(q, 2, {"gta6-eggs"})] == ["eggs"]
     assert U.pick(q, 2, set()) == []
     assert len(U.pick(q, 2)) == 2
+
+
+def test_lanes_have_their_own_slot_and_the_translation_follows(tmp_path):
+    q = {"settings": {"per_day": 1}, "items": []}
+    manifest(tmp_path, "gta6-reels", "crash", ["c1.mp4"])
+    d = tmp_path / "blocky" / "reels"
+    d.mkdir(parents=True)
+    reels = [{"file": f"reels/egg-{lang}.mp4", "lang": lang, "twin": None if lang == "en" else "reels/egg-en.mp4",
+              "label": "POV: wrong egg" if lang == "en" else "POV: huevo equivocado", "crash_at": 0, "start": 0,
+              "end": 16, "score": 0} for lang in ("en", "es")]
+    (tmp_path / "blocky" / "manifest.json").write_text(json.dumps(
+        {"config": {"mode": "blocky"}, "videos": [{"source": "blocky", "reels": reels}]}))
+    assert U.sync(q, str(tmp_path)) == 3
+    assert [i["series"] for i in U.pick(q, 3, lane="gta6")] == ["crash"]
+    picked = U.pick(q, 3, lane="blocky")
+    assert [i["series"] for i in picked] == ["blocky", "blocky-es"]
+    title, desc = U.metadata(picked[1], q)
+    assert title == "POV: huevo equivocado" and "no es gameplay" in desc and "GTA" not in desc
+    a, b = U.next_slots(2, set(), U.LANES["blocky"])
+    assert a.hour == b.hour == 20 and (b - a).days == 1
+
+
+def test_every_series_belongs_to_a_known_lane():
+    assert {U.lane_of(s) for s in U.SERIES} == set(U.LANES)

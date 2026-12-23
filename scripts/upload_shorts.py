@@ -20,11 +20,13 @@ QUEUE = os.path.join(os.path.dirname(__file__), "..", "data", "queue.json")
 STATUS = os.path.join(os.path.dirname(__file__), "..", "docs", "status.json")
 # One Short a day (20:00 in Argentina): YouTube's inauthentic-content rule penalises
 # mass-produced, repetitive uploads, so the pace stays low. Add slots to go faster.
-SLOTS_UTC = ["23:00"]
-CHANNEL_MATCH = "GTA 6 Unseen"   # guard: never upload with another channel's token
+# Two lanes with one slot each: the GTA 6 series rotate in "gta6"; the owner-approved
+# original animations of blocky-shorts-factory have their own slot (17:00 in Argentina).
+LANES = {"gta6": ["23:00"], "blocky": ["20:00"]}
+CHANNEL_ID = "UC9zsHza5WNtgZ1RkXn_oxSQ"   # guard: never upload with another channel's token (the name may change)
 DEFAULT_KERNEL = "gta6-reels"    # items queued before series existed
-MODE_SERIES = {"crash": "crash", "segments": "vs", "eggs": "eggs"}
-FOOTER = ("GTA 6 Unseen: Vice City: crashes, easter eggs and the details you missed in Leonida.\n"
+MODE_SERIES = {"crash": "crash", "segments": "vs", "eggs": "eggs", "blocky": "blocky"}
+FOOTER = ("Crashes, easter eggs and the details you missed in Leonida.\n"
           "Unofficial fan channel, not affiliated with or endorsed by Rockstar Games or Take-Two.\n\n")
 SERIES = {
     "crash": {
@@ -77,18 +79,46 @@ SERIES = {
         "desc": ("Easter egg de GTA 6 #{n}: {label}.\nDónde: {region}\nCómo:\n{steps}\nQué encontrás: {see}\n\n"
                  "Mapa esquemático e ilustraciones hechos por nosotros: no es gameplay ni el mapa del juego.\n"
                  "Los datos vienen de guías de fans; contanos en los comentarios si algo cambió.\n\n"),
-        "footer": ("GTA 6 Unseen: Vice City: choques, easter eggs y los detalles de Leonida que se te pasaron.\n"
+        "footer": ("Choques, easter eggs y los detalles de Leonida que se te pasaron.\n"
                    "Canal de fans no oficial, sin relación con Rockstar Games ni Take-Two.\n\n"),
         "hashtags": "#GTA6 #GTA6EasterEggs #GTA6Español #Shorts",
     },
+    # Original comedy animations from blocky-shorts-factory, approved one by one by the owner.
+    "blocky": {
+        "lane": "blocky",
+        "playlist": "Blocky Comedy",
+        "playlist_desc": "Original animated comedy set in blocky worlds. Not gameplay.",
+        "tags": ["gaming comedy", "funny animation", "gamer memes", "blocky animation", "gaming shorts", "POV", "Shorts"],
+        "titles": ["{label}"],
+        "hooks": [""],
+        "desc": "{label}\n\nOriginal animated comedy with our own characters: not gameplay. Character voices are AI-generated.\n",
+        "footer": ("Unofficial fan-made content, not affiliated with or endorsed by any game or studio.\n\n"),
+        "hashtags": "#gaming #animation #Shorts",
+    },
+    "blocky-es": {
+        "lane": "blocky",
+        "lang": "es",
+        "playlist": "Comedia en bloques (en español)",
+        "playlist_desc": "Comedia animada original en mundos de bloques. No es gameplay.",
+        "tags": ["humor gamer", "animación graciosa", "memes gamer", "animación de bloques", "gaming en español", "POV", "Shorts"],
+        "titles": ["{label}"],
+        "hooks": [""],
+        "desc": "{label}\n\nComedia animada original con personajes propios: no es gameplay. Las voces son generadas con IA.\n",
+        "footer": ("Contenido de fans no oficial, sin relación con ningún juego ni estudio.\n\n"),
+        "hashtags": "#gaming #animacion #Shorts",
+    },
 }
+
+
+def lane_of(series):
+    return SERIES.get(series, {}).get("lane", "gta6")
 
 
 def load_queue():
     if os.path.exists(QUEUE):
         q = json.load(open(QUEUE, encoding="utf-8"))
     else:
-        q = {"settings": {"per_day": len(SLOTS_UTC), "privacy_after_publish": "public"}, "items": []}
+        q = {"settings": {"per_day": 1, "privacy_after_publish": "public"}, "items": []}
     for i in q["items"]:
         i.setdefault("kernel", DEFAULT_KERNEL)
         i.setdefault("series", "crash")
@@ -133,11 +163,12 @@ def sync(q, root):
     return added
 
 
-def pick(q, count, kernels=None):
+def pick(q, count, kernels=None, lane=None):
     """Next pending items, alternating series: the channel should not post the same kind
     of clip day after day while another series has reels waiting. `kernels` limits the choice
     to outputs that were fetched, so a failed download never marks its reels as missing."""
-    pending = [i for i in q["items"] if i["status"] == "pending" and (kernels is None or i["kernel"] in kernels)]
+    pending = [i for i in q["items"] if i["status"] == "pending" and (kernels is None or i["kernel"] in kernels)
+               and (lane is None or lane_of(i["series"]) == lane)]
     last_used = {}     # series -> latest publish_at; a series never published counts as oldest
     for i in q["items"]:
         if i["status"] == "scheduled":
@@ -169,12 +200,12 @@ def metadata(item, q):
     return title[:100], s["desc"].format(**fields) + s.get("footer", FOOTER) + s["hashtags"]
 
 
-def next_slots(count, taken):
+def next_slots(count, taken, slots=LANES["gta6"]):
     """The next `count` free publish slots, skipping ones already used by scheduled Shorts."""
     now = dt.datetime.now(dt.timezone.utc)
     out, day = [], now.replace(hour=0, minute=0, second=0, microsecond=0)
     while len(out) < count:
-        for s in SLOTS_UTC:
+        for s in slots:
             h, m = map(int, s.split(":"))
             t = day.replace(hour=h, minute=m)
             if t >= now + dt.timedelta(minutes=20) and t.strftime("%Y-%m-%dT%H:%M:%SZ") not in taken:
@@ -232,6 +263,7 @@ def main():
     ap.add_argument("kout")
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--lane", choices=list(LANES), help="only this lane (default: every lane)")
     ap.add_argument("--keep-ahead", type=int, default=0,
                     help="only schedule until this many Shorts are waiting to go public")
     a = ap.parse_args()
@@ -240,28 +272,31 @@ def main():
     added = sync(q, a.kout)
     print(f"[queue] {added} new reels added, {len(q['items'])} total")
     save_queue(q)
-    pending = [i for i in q["items"] if i["status"] == "pending"]
     per = q["settings"]["per_day"] if a.count is None else a.count   # --count 0 = status report only
-    count = min(per, len(SLOTS_UTC), len(pending))
-    if a.keep_ahead:
-        # Cron mode: top up so `keep_ahead` Shorts are waiting to go public, never more.
-        # Running it several times a day is therefore safe (a missed cron is covered by the next).
-        now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        ahead = sum(1 for i in q["items"] if i["status"] == "scheduled" and (i.get("publish_at") or "") > now)
-        count = min(count, max(0, a.keep_ahead - ahead))
-        print(f"[queue] {ahead} Shorts already waiting to publish, scheduling {count}")
-    if not count:
+    kernels = {k for k, _ in manifests(a.kout)}
+    taken = {i["publish_at"] for i in q["items"] if i.get("publish_at")}
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    plan = []
+    for lane in [a.lane] if a.lane else LANES:
+        mine = [i for i in q["items"] if lane_of(i["series"]) == lane]
+        count = min(per, len(LANES[lane]), sum(1 for i in mine if i["status"] == "pending"))
+        if a.keep_ahead:
+            # Cron mode: top up so `keep_ahead` Shorts per lane are waiting to go public, never more.
+            # Running it several times a day is therefore safe (a missed cron is covered by the next).
+            ahead = sum(1 for i in mine if i["status"] == "scheduled" and (i.get("publish_at") or "") > now)
+            count = min(count, max(0, a.keep_ahead - ahead))
+            print(f"[queue] {lane}: {ahead} Shorts already waiting to publish, scheduling {count}")
+        plan += zip(pick(q, count, kernels, lane), next_slots(count, taken, LANES[lane]))
+    if not plan:
         print("[queue] nothing to schedule now")
         return
     yt = None if a.dry_run else youtube_client()
     if yt:
         chans = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
-        name = chans[0]["snippet"]["title"] if chans else ""
-        print(f"[youtube] channel: {name}")
-        if CHANNEL_MATCH.lower() not in name.lower():
-            raise SystemExit(f"token belongs to '{name}', not the GTA 6 Unseen channel: nothing uploaded")
-    taken = {i["publish_at"] for i in q["items"] if i.get("publish_at")}
-    for item, when in zip(pick(q, count, {k for k, _ in manifests(a.kout)}), next_slots(count, taken)):
+        print(f"[youtube] channel: {chans[0]['snippet']['title'] if chans else 'none'}")
+        if not chans or chans[0]["id"] != CHANNEL_ID:
+            raise SystemExit("the token belongs to another channel: nothing uploaded")
+    for item, when in plan:
         title, desc = metadata(item, q)
         path = os.path.join(a.kout, item["kernel"], item["file"])
         if not os.path.exists(path):
