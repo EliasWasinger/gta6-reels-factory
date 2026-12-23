@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T18:32:46Z",
+  "updated": "2026-12-23T18:34:03Z",
   "published_today": [
     {
       "title": "Vice City 2002 portal | GTA 6 easter egg #1",
@@ -20,6 +20,11 @@
       "publish_at": "2026-12-23T23:00:00Z"
     },
     {
+      "title": "POV: robaste el huevo equivocado 💀",
+      "url": "https://youtu.be/uDedueCYZj4",
+      "publish_at": "2026-12-24T20:00:00Z"
+    },
+    {
       "title": "GTA 6 crash #3 💥 worst lane change ever",
       "url": "https://youtu.be/1P1oXu35Hb0",
       "publish_at": "2026-12-24T23:00:00Z"
@@ -27,7 +32,7 @@
   ],
   "pending": {
     "long": 0,
-    "short": 64
+    "short": 63
   },
   "pending_by_series": {
     "crash": 27,
@@ -35,9 +40,9 @@
     "eggs": 14,
     "eggs-es": 14,
     "blocky": 2,
-    "blocky-es": 3
+    "blocky-es": 2
   },
-  "uploaded_total": 7,
+  "uploaded_total": 8,
   "missing": 0,
   "notes": [],
   "stats": {

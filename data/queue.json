@@ -1172,12 +1172,13 @@
       "crash_at": 0,
       "duration": 16.3,
       "score": 0,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "uDedueCYZj4",
+      "publish_at": "2026-12-24T20:00:00Z",
       "label": "POV: robaste el huevo equivocado 💀",
       "lang": "es",
-      "twin": "reels/wrong-egg-en.mp4"
+      "twin": "reels/wrong-egg-en.mp4",
+      "title": "POV: robaste el huevo equivocado 💀"
     },
     {
       "kernel": "blocky",
