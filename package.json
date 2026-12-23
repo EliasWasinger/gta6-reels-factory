@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "GTA 6 Unseen Shorts: easter egg explainers rendered with Playwright + FFmpeg (our own art and schematic maps).",
+  "description": "Gaming Unseen Shorts: easter egg explainers rendered with Playwright + FFmpeg (our own art and schematic maps).",
   "scripts": {
     "render:eggs": "node renderer/render_egg.mjs",
     "preview": "node tools/serve.mjs . 8777"
