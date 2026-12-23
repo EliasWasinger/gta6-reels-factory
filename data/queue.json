@@ -388,9 +388,10 @@
       "crash_at": 702.65,
       "duration": 11.2,
       "score": 11.3,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null
+      "status": "scheduled",
+      "video_id": "pcUYDbx4E_U",
+      "publish_at": "2026-12-25T23:00:00Z",
+      "title": "GTA 6 vs GTA 5 #2 👀 look at the lighting"
     },
     {
       "kernel": "gta6-vs",
@@ -1188,11 +1189,12 @@
       "crash_at": 0,
       "duration": 20.1,
       "score": -1,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "mmYT0uxlKLk",
+      "publish_at": "2026-12-25T20:00:00Z",
       "label": "POV: you asked your chicken for help 💀",
-      "lang": "en"
+      "lang": "en",
+      "title": "POV: you asked your chicken for help 💀"
     },
     {
       "kernel": "blocky",
@@ -1237,6 +1239,35 @@
       "label": "POV: haces drama para un mandado simple 💀",
       "lang": "es",
       "twin": "reels/shinobi-errand-en.mp4"
+    },
+    {
+      "kernel": "blocky",
+      "series": "blocky",
+      "file": "reels/granny-tower-defense-en.mp4",
+      "source": "blocky-shorts-factory",
+      "crash_at": 0,
+      "duration": 20.5,
+      "score": -3,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null,
+      "label": "POV: getting caught past your bedtime 💀",
+      "lang": "en"
+    },
+    {
+      "kernel": "blocky",
+      "series": "blocky-es",
+      "file": "reels/granny-tower-defense-es.mp4",
+      "source": "blocky-shorts-factory",
+      "crash_at": 0,
+      "duration": 22.1,
+      "score": -3,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null,
+      "label": "POV: te atrapan despierto a medianoche 💀",
+      "lang": "es",
+      "twin": "reels/granny-tower-defense-en.mp4"
     }
   ]
 }

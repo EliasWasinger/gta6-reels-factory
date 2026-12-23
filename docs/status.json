@@ -1,24 +1,20 @@
 {
-  "updated": "2026-12-23T19:32:29Z",
+  "updated": "2026-12-23T23:51:39Z",
   "published_today": [
     {
-      "title": "Vice City 2002 portal | GTA 6 easter egg #1",
-      "url": "https://youtu.be/_EK0hPGNmz0",
+      "title": "Portal a la Vice City de 2002 | easter egg de GTA 6 #1",
+      "url": "https://youtu.be/UXrsI6RIHkU",
+      "privacy": "public",
+      "format": "Short"
+    },
+    {
+      "title": "POV: you stole the wrong egg 💀",
+      "url": "https://youtu.be/V3UNPDdtDoA",
       "privacy": "public",
       "format": "Short"
     }
   ],
   "scheduled_next": [
-    {
-      "title": "POV: you stole the wrong egg 💀",
-      "url": "https://youtu.be/V3UNPDdtDoA",
-      "publish_at": "2026-12-23T20:00:00Z"
-    },
-    {
-      "title": "Portal a la Vice City de 2002 | easter egg de GTA 6 #1",
-      "url": "https://youtu.be/UXrsI6RIHkU",
-      "publish_at": "2026-12-23T23:00:00Z"
-    },
     {
       "title": "POV: robaste el huevo equivocado 💀",
       "url": "https://youtu.be/uDedueCYZj4",
@@ -28,6 +24,16 @@
       "title": "GTA 6 crash #3 💥 worst lane change ever",
       "url": "https://youtu.be/1P1oXu35Hb0",
       "publish_at": "2026-12-24T23:00:00Z"
+    },
+    {
+      "title": "POV: you asked your chicken for help 💀",
+      "url": "https://youtu.be/mmYT0uxlKLk",
+      "publish_at": "2026-12-25T20:00:00Z"
+    },
+    {
+      "title": "GTA 6 vs GTA 5 #2 👀 look at the lighting",
+      "url": "https://youtu.be/pcUYDbx4E_U",
+      "publish_at": "2026-12-25T23:00:00Z"
     }
   ],
   "pending": {
@@ -36,19 +42,19 @@
   },
   "pending_by_series": {
     "crash": 27,
-    "vs": 4,
+    "vs": 3,
     "eggs": 14,
     "eggs-es": 14,
     "blocky": 2,
-    "blocky-es": 2
+    "blocky-es": 3
   },
-  "uploaded_total": 8,
+  "uploaded_total": 10,
   "missing": 0,
   "notes": [],
   "stats": {
     "subscriberCount": 0,
     "viewCount": 48,
-    "videoCount": 4
+    "videoCount": 6
   },
   "video_problems": []
 }
