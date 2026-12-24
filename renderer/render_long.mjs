@@ -39,7 +39,7 @@ function music(n) {
   const parts = [[0, v.T.note[1]], ...v.T.eggs.map((e) => [e.card[0], e.find[1]]), [v.T.close[0], v.duration]];
   parts.forEach(([a, b], k) => { const mul = 2 ** (KEYS[k % KEYS.length] / 12), W = 2 * Math.PI;
     for (let i = Math.floor(a * SR), e = Math.min(n, Math.floor(b * SR)); i < e; i++) {
-      const t = i / SR - a, ch = PROG[Math.floor(t / 4) % 4], x = t % 4, swell = Math.min(1, x / .5, (4 - x) / .5), step = Math.floor(t * 2), f = ch[[0, 2, 1, 2][step % 4]] * 4 * mul, y = t % .5;
+      const t = Math.max(0, i / SR - a), ch = PROG[Math.floor(t / 4) % 4], x = t % 4, swell = Math.min(1, x / .5, (4 - x) / .5), step = Math.floor(t * 2), f = ch[[0, 2, 1, 2][step % 4]] * 4 * mul, y = t % .5;
       const pad = ch.reduce((s, h, j) => s + Math.sin(W * h * mul * t) + .4 * Math.sin(W * h * 2.004 * mul * t + j), 0) * .07 * swell;
       L[i] = (pad + .06 * Math.sin(W * f * t) * Math.min(1, y / .01) * Math.exp(-6 * y)) * Math.min(1, t / .8, (b - a - t) / 1.1);
     } });
