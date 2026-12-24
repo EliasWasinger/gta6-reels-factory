@@ -12,7 +12,7 @@ const UI = {
   es: { kicker: "GTA 6", head: "secretos y easter eggs", label: "Qué se encuentra", reward: "Recompensa", maptag: "Mapa esquemático, sin escala. No es el mapa del juego.",
     ill: "Ilustración propia, no es gameplay", closeBig: "¿Cuál vas a probar primero?", closeSmall: "Contanos en los comentarios" },
 };
-const GAP = 0.35, PART = 0.7;
+const PART = 0.7;
 
 // Seconds of a 16-bit mono WAV, and its samples.
 export function wav(file) {
@@ -22,6 +22,7 @@ export function wav(file) {
 }
 
 export function build(lang, dur) {   // dur(key) -> seconds of that sentence
+  const GAP = lang === "en" ? 0.55 : 0.35;   // the English voice is faster: more time to read the steps, and past 8 minutes
   const N = read("long_eggs.json")[lang], cat = read("easter_eggs.json").eggs, lines = [], T = { eggs: [] };
   let t = 0;
   const say = (key, text, gap = GAP) => { const at = t, d = dur(key); lines.push({ key, text, at, end: at + d }); t += d + gap; return at; };
