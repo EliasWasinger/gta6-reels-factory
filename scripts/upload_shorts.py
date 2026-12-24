@@ -22,7 +22,7 @@ STATUS = os.path.join(os.path.dirname(__file__), "..", "docs", "status.json")
 # reels for about a month; more would repeat formats too often (YouTube's inauthentic-content rule). Add slots to go faster.
 # Two lanes: the GTA 6 series rotate in "gta6"; the owner-approved
 # original animations of blocky-shorts-factory have their own slot (17:00 in Argentina).
-LANES = {"gta6": ["13:00", "16:00", "23:00"], "blocky": ["20:00"]}
+LANES = {"gta6": ["16:00", "23:00"], "blocky": ["20:00"]}
 CHANNEL_ID = "UC9zsHza5WNtgZ1RkXn_oxSQ"   # guard: never upload with another channel's token (the name may change)
 DEFAULT_KERNEL = "gta6-reels"    # items queued before series existed
 MODE_SERIES = {"crash": "crash", "segments": "vs", "eggs": "eggs", "blocky": "blocky"}
