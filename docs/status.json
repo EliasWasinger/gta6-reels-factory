@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T23:51:39Z",
+  "updated": "2026-12-24T18:12:45Z",
   "published_today": [
     {
       "title": "Portal a la Vice City de 2002 | easter egg de GTA 6 #1",
@@ -26,6 +26,11 @@
       "publish_at": "2026-12-24T23:00:00Z"
     },
     {
+      "title": "How to find the President Russo bunker chain in GTA 6",
+      "url": "https://youtu.be/X6P-hhJ_czE",
+      "publish_at": "2026-12-25T16:00:00Z"
+    },
+    {
       "title": "POV: you asked your chicken for help 💀",
       "url": "https://youtu.be/mmYT0uxlKLk",
       "publish_at": "2026-12-25T20:00:00Z"
@@ -34,26 +39,31 @@
       "title": "GTA 6 vs GTA 5 #2 👀 look at the lighting",
       "url": "https://youtu.be/pcUYDbx4E_U",
       "publish_at": "2026-12-25T23:00:00Z"
+    },
+    {
+      "title": "Cómo encontrar: El búnker del presidente Russo en GTA 6",
+      "url": "https://youtu.be/KMopZrlVtzY",
+      "publish_at": "2026-12-26T16:00:00Z"
     }
   ],
   "pending": {
     "long": 0,
-    "short": 63
+    "short": 61
   },
   "pending_by_series": {
     "crash": 27,
     "vs": 3,
-    "eggs": 14,
-    "eggs-es": 14,
+    "eggs": 13,
+    "eggs-es": 13,
     "blocky": 2,
     "blocky-es": 3
   },
-  "uploaded_total": 10,
+  "uploaded_total": 12,
   "missing": 0,
   "notes": [],
   "stats": {
     "subscriberCount": 0,
-    "viewCount": 48,
+    "viewCount": 61,
     "videoCount": 6
   },
   "video_problems": []

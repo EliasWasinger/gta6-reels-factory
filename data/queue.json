@@ -488,9 +488,9 @@
       "crash_at": 0,
       "duration": 27,
       "score": 2,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "X6P-hhJ_czE",
+      "publish_at": "2026-12-25T16:00:00Z",
       "label": "President Russo bunker chain",
       "see": "A Russo recording, an alien photo and the 'Pea Shooter' armored car",
       "region": "Downtown Vice City",
@@ -502,7 +502,9 @@
       ],
       "reward": "Armored car 'Pea Shooter'",
       "lang": "en",
-      "captions": "reels/russo-bunker.en.srt"
+      "captions": "reels/russo-bunker.en.srt",
+      "title": "How to find the President Russo bunker chain in GTA 6",
+      "uploaded_at": "2026-12-24T18:12:33Z"
     },
     {
       "kernel": "gta6-eggs",
@@ -512,9 +514,9 @@
       "crash_at": 0,
       "duration": 27,
       "score": 2,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "KMopZrlVtzY",
+      "publish_at": "2026-12-26T16:00:00Z",
       "label": "El búnker del presidente Russo",
       "see": "Una grabación de Russo, una foto alienígena y el blindado 'Pea Shooter'",
       "region": "Downtown Vice City",
@@ -527,7 +529,9 @@
       "reward": "Auto blindado 'Pea Shooter'",
       "lang": "es",
       "twin": "reels/russo-bunker.en.mp4",
-      "captions": "reels/russo-bunker.es.srt"
+      "captions": "reels/russo-bunker.es.srt",
+      "title": "Cómo encontrar: El búnker del presidente Russo en GTA 6",
+      "uploaded_at": "2026-12-24T18:12:41Z"
     },
     {
       "kernel": "gta6-eggs",
