@@ -1,5 +1,5 @@
 {
-  "_about": "GTA 6 easter eggs to record for the 'easter-eggs' Shorts series. Researched 2026-12-19 from fan guides; guides disagree on some details, so confirm each one in game while recording. 'confidence': both = in both main sources, one = a single source.",
+  "_about": "GTA 6 easter eggs to record for the 'easter-eggs' Shorts series. Researched 2026-12-19 from fan guides; guides disagree on some details, so confirm each one in game while recording. 'confidence': both = in both main sources, one = a single source. Checked again 2026-12-24 against more guides: locations of the nest, SOS Island and the Skunk Ape were wrong and are fixed.",
   "_sources": [
     "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
     "https://gtaculture.com/guides/gta-6-easter-eggs",
@@ -10,20 +10,20 @@
     {
       "id": "easter-egg-nest",
       "name": "The literal Easter egg",
-      "where": "Top of the tallest TV/radio tower in Vice City",
+      "where": "Tallest radio tower in Vice-Dale County, north of Hamlet",
       "how": "Climb to the nest at the top, take a painted egg and throw it off the ledge",
       "see": "A painted egg nest and a short cutscene",
       "confidence": "one",
       "status": "to_record",
       "hook": "GTA 6 has a literal Easter egg 🥚",
-      "region": "Vice City",
-      "from": "Downtown",
-      "to": "Tallest TV tower",
+      "region": "Vice-Dale County",
+      "from": "Hamlet",
+      "to": "Radio tower",
       "dir": "N",
       "color": "#ffd23c",
       "steps": [
-        "Find the tallest TV/radio tower in Vice City",
-        "Climb all the way to the top",
+        "Find the tallest radio tower, north of Hamlet",
+        "Climb to the top (5 to 8 minutes)",
         "Grab a painted egg from the nest",
         "Throw it off the ledge"
       ],
@@ -31,16 +31,17 @@
       "es": {
         "name": "El huevo de Pascua literal",
         "hook": "GTA 6 tiene un huevo de Pascua literal 🥚",
-        "from": "Centro",
-        "to": "Torre de TV más alta",
+        "from": "Hamlet",
+        "to": "Torre de radio",
         "steps": [
-          "Buscá la torre de TV/radio más alta de Vice City",
-          "Subí hasta arriba de todo",
+          "Buscá la torre de radio más alta, al norte de Hamlet",
+          "Subí hasta arriba (de 5 a 8 minutos)",
           "Agarrá un huevo pintado del nido",
           "Tiralo desde el borde"
         ],
         "see": "Un nido de huevos pintados y una escena corta",
-        "reward": null
+        "reward": null,
+        "region": "Condado de Vice-Dale"
       },
       "art": "easter-egg-nest.jpg",
       "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
@@ -49,8 +50,8 @@
       "id": "vice-city-portal",
       "name": "Vice City 2002 portal",
       "where": "Badger R&D tower, Key Lento; 12 LPL substations; Reactor 2",
-      "how": "Flip the tower switch, hit all 12 substations within 24 in-game hours without fast travel, enter Reactor 2 between 19:00 and 06:00",
-      "see": "A recreation of the Malibu Club and a Tommy Vercetti shirt",
+      "how": "Flip the switch in the Badger radio tower (Key Lento), activate the 12 LPL substations in order without fast travel, enter Reactor 2 at Turtle Head Power Station between 19:00 and 06:00",
+      "see": "A PS2-style Malibu Club and Tommy Vercetti's shirt",
       "confidence": "both",
       "status": "to_record",
       "hook": "A portal back to 2002 Vice City 🌴",
@@ -60,25 +61,25 @@
       "dir": "E",
       "color": "#ff3fa4",
       "steps": [
-        "Flip the switch in the Badger R&D tower",
-        "Hit all 12 LPL substations in 24 game hours",
-        "No fast travel allowed",
-        "Enter Reactor 2 between 19:00 and 06:00"
+        "Flip the switch in the Badger tower, Key Lento",
+        "Activate the 12 LPL substations, in order",
+        "No fast travel: it can reset your progress",
+        "Enter Reactor 2, Turtle Head, 19:00–06:00"
       ],
-      "reward": "Tommy Vercetti shirt",
+      "reward": "Tommy's blue shirt and a chopper",
       "es": {
         "name": "Portal a la Vice City de 2002",
         "hook": "Un portal a la Vice City de 2002 🌴",
-        "from": "Torre Badger R&D",
+        "from": "Torre Badger",
         "to": "Reactor 2",
         "steps": [
-          "Activá el interruptor de la torre Badger R&D",
-          "Pasá por las 12 subestaciones LPL en 24 horas del juego",
-          "Sin viaje rápido",
-          "Entrá al Reactor 2 entre las 19:00 y las 06:00"
+          "Activá el interruptor de la torre Badger, Key Lento",
+          "Activá las 12 subestaciones LPL, en orden",
+          "Sin viaje rápido: puede borrar el progreso",
+          "Entrá al Reactor 2, Turtle Head, 19:00–06:00"
         ],
-        "see": "Una recreación del Malibu Club y una camisa de Tommy Vercetti",
-        "reward": "Camisa de Tommy Vercetti"
+        "see": "El Malibu Club con gráficos de PS2 y la camisa de Tommy Vercetti",
+        "reward": "La camisa azul de Tommy y una moto chopper"
       },
       "art": "vice-city-portal.jpg",
       "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
@@ -86,37 +87,37 @@
     {
       "id": "russo-bunker",
       "name": "President Russo bunker chain",
-      "where": "Friends of Freedom memorial (Downtown Vice City), Little Cuba apartment, Shark Tooth Island bunker, a hatch in the woods",
+      "where": "Friends of Freedom memorial (Downtown Vice City), Little Cuba apartment, Sharktooth Island bunker, second bunker west of Big Pine",
       "how": "Talk to the stranger at the memorial, play the tapes, door keypad 010317, hatch 085355 (hatch location and safe code differ between guides)",
-      "see": "A Russo recording, an alien photo and the 'Pea Shooter' armored car",
+      "see": "The president's two secret bunkers",
       "confidence": "both",
       "status": "to_record",
       "hook": "The secret bunker of President Russo 🗝️",
       "region": "Downtown Vice City",
       "from": "Freedom memorial",
-      "to": "Shark Tooth bunker",
+      "to": "Bunkers",
       "dir": "SE",
       "color": "#34e7ff",
       "steps": [
         "Talk to the stranger at the Friends of Freedom memorial",
-        "Play the tapes in the Little Cuba apartment",
-        "Bunker door keypad 010317",
-        "Hatch code 085355 (guides differ)"
+        "Search his apartment in Little Cuba",
+        "Sharktooth Island bunker: code 010317",
+        "Second bunker, near Big Pine: 085355 (guides differ)"
       ],
-      "reward": "Armored car 'Pea Shooter'",
+      "reward": "A unique pistol and an armored vehicle",
       "es": {
         "name": "El búnker del presidente Russo",
         "hook": "El búnker secreto del presidente Russo 🗝️",
-        "from": "Monumento a la Libertad",
-        "to": "Búnker de Shark Tooth",
+        "from": "Monumento",
+        "to": "Búnkeres",
         "steps": [
           "Hablá con el desconocido del monumento Friends of Freedom",
-          "Escuchá las cintas en el departamento de Little Cuba",
-          "Teclado de la puerta del búnker: 010317",
-          "Código de la escotilla: 085355 (las guías difieren)"
+          "Revisá su departamento en Little Cuba",
+          "Búnker de Sharktooth Island: código 010317",
+          "Segundo búnker, cerca de Big Pine: 085355 (las guías difieren)"
         ],
-        "see": "Una grabación de Russo, una foto alienígena y el blindado 'Pea Shooter'",
-        "reward": "Auto blindado 'Pea Shooter'"
+        "see": "Los dos búnkeres secretos del presidente",
+        "reward": "Una pistola única y un vehículo blindado"
       },
       "art": "russo-bunker.jpg",
       "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
@@ -124,8 +125,8 @@
     {
       "id": "final-flush",
       "name": "The Final Flush",
-      "where": "Corsair Key restroom, left stall",
-      "how": "Scan the 'Stop, don't flush' flyer with WAiNK, reply TRUTH, meet Dr. Merle",
+      "where": "Public restroom, north end of Corsair Key",
+      "how": "Scan the No Flusher poster with WAiNK, reply TRUTH, meet Dr. Merle at Frank's Waffles",
       "see": "A strange quest with Dr. Merle",
       "confidence": "both",
       "status": "to_record",
@@ -133,13 +134,13 @@
       "region": "Corsair Key",
       "from": "Corsair Key beach",
       "to": "Public restroom",
-      "dir": "S",
+      "dir": "N",
       "color": "#39ff88",
       "steps": [
-        "Go to the Corsair Key restroom, left stall",
-        "Scan the 'Stop, don't flush' flyer with WAiNK",
+        "Go to the public restroom, north end of Corsair Key",
+        "Scan the No Flusher poster with WAiNK",
         "Reply TRUTH",
-        "Meet Dr. Merle and finish the quest"
+        "Meet Dr. Merle at Frank's Waffles"
       ],
       "reward": "Permanent max Stamina",
       "es": {
@@ -148,10 +149,10 @@
         "from": "Playa de Corsair Key",
         "to": "Baño público",
         "steps": [
-          "Andá al baño de Corsair Key, cubículo izquierdo",
-          "Escaneá el cartel 'Stop, don't flush' con WAiNK",
+          "Andá al baño público, extremo norte de Corsair Key",
+          "Escaneá el cartel No Flusher con WAiNK",
           "Respondé TRUTH",
-          "Encontrate con el Dr. Merle y terminá la misión"
+          "Encontrate con el Dr. Merle en Frank's Waffles"
         ],
         "see": "Una misión rara con el Dr. Merle",
         "reward": "Resistencia máxima permanente"
@@ -185,7 +186,7 @@
         "name": "Laboratorio del cangrejo gigante",
         "hook": "Hay un laboratorio de cangrejos gigantes en GTA 6 🦀",
         "from": "Pelican Valley",
-        "to": "Puesto del cangrejo",
+        "to": "Puesto de cangrejos",
         "steps": [
           "Andá al puesto de cangrejos, SO de Pelican Valley",
           "Encendé la electricidad",
@@ -222,7 +223,7 @@
         "name": "El búnker de Frampton",
         "hook": "Un búnker escondido en las islas Frampton 🧪",
         "from": "Muelle de Frampton",
-        "to": "Búnker en la colina",
+        "to": "Búnker",
         "steps": [
           "Andá a las islas Frampton",
           "Subí la colina",
@@ -239,35 +240,35 @@
       "id": "haymarket-clown",
       "name": "Haymarket clown lift",
       "where": "Ocean Beach, Vice Beach",
-      "how": "Ride the balloon elevator next to the broken one up to the roof, at night (22:00-04:00 per one guide)",
-      "see": "A carnival scene and a clown jumpscare",
+      "how": "Call the lift full of balloons, 22:00-02:00",
+      "see": "A clown jumpscare in a lift full of balloons",
       "confidence": "both",
       "status": "to_record",
       "hook": "Don't take this elevator at night 🤡",
       "region": "Vice Beach",
       "from": "Ocean Beach",
-      "to": "Haymarket roof",
+      "to": "Haymarket lift",
       "dir": "N",
       "color": "#ff3fa4",
       "steps": [
-        "Go to the Haymarket, Ocean Beach",
-        "Find the balloon elevator next to the broken one",
-        "Ride it at night (22:00–04:00)",
-        "Look around the roof"
+        "Go to the Haymarket building, Ocean Beach",
+        "Go between 22:00 and 02:00",
+        "Call the elevator full of balloons",
+        "Ride it... and wait for the lights"
       ],
       "reward": null,
       "es": {
         "name": "El ascensor del payaso",
         "hook": "No tomes este ascensor de noche 🤡",
         "from": "Ocean Beach",
-        "to": "Terraza del Haymarket",
+        "to": "Ascensor",
         "steps": [
-          "Andá al Haymarket, Ocean Beach",
-          "Buscá el ascensor de globos al lado del roto",
-          "Subí de noche (22:00–04:00)",
-          "Recorré la terraza"
+          "Andá al edificio Haymarket, Ocean Beach",
+          "Entrá entre las 22:00 y las 02:00",
+          "Llamá al ascensor lleno de globos",
+          "Subí... y esperá que se corte la luz"
         ],
-        "see": "Una escena de feria y un susto de payaso",
+        "see": "Un payaso en un ascensor lleno de globos",
         "reward": null
       },
       "art": "haymarket-clown.jpg",
@@ -276,38 +277,39 @@
     {
       "id": "sos-island",
       "name": "SOS Island",
-      "where": "Islet west of Watson Bay",
+      "where": "Leonida Bay, tiny island just north of the military air station, far west of Watson Bay",
       "how": "Just get there (boat or helicopter)",
-      "see": "Debris spelling SOS and #SEND BEER",
+      "see": "SOS and #sendbeer in debris, and a dropped phone",
       "confidence": "both",
       "status": "to_record",
       "hook": "There is an SOS island off Watson Bay 🏝️",
-      "region": "Watson Bay",
-      "from": "Watson Bay coast",
+      "region": "Leonida Bay",
+      "from": "Air station",
       "to": "SOS Island",
-      "dir": "W",
+      "dir": "N",
       "color": "#ffd23c",
       "steps": [
-        "Take a boat or helicopter",
-        "Head west from Watson Bay",
-        "Find the small islet",
-        "Look at the debris from above"
+        "Take a boat or a helicopter",
+        "Head for the military air station, far west",
+        "Find the tiny island just north of it",
+        "Look at the SOS and the dropped phone"
       ],
       "reward": null,
       "art": "sos-island",
       "es": {
         "name": "La isla SOS",
-        "hook": "Hay una isla con un SOS frente a Watson Bay 🏝️",
-        "from": "Costa de Watson Bay",
+        "hook": "Hay una isla con un SOS en GTA 6 🏝️",
+        "from": "Base aérea",
         "to": "Isla SOS",
         "steps": [
           "Conseguí un bote o un helicóptero",
-          "Andá hacia el oeste desde Watson Bay",
-          "Buscá el islote",
-          "Mirá los restos desde arriba"
+          "Andá hacia la base aérea militar, bien al oeste",
+          "Buscá el islote justo al norte",
+          "Mirá el SOS y el teléfono tirado"
         ],
-        "see": "Restos que forman SOS y #SEND BEER",
-        "reward": null
+        "see": "SOS y #sendbeer hechos con restos, y un teléfono tirado",
+        "reward": null,
+        "region": "Leonida Bay"
       }
     },
     {
@@ -325,10 +327,10 @@
       "dir": "S",
       "color": "#ffd23c",
       "steps": [
-        "Drive south of Port Gellhorn",
-        "Look for the yard sale at a blue house",
-        "Find the brown hat",
-        "Buy it for $35"
+        "From Chapter 2, go to southern Port Gellhorn",
+        "Find the yard sale at a blue house",
+        "No sale? Come back another day",
+        "Buy the hat for $35"
       ],
       "reward": "Cowboy hat",
       "es": {
@@ -337,10 +339,10 @@
         "from": "Port Gellhorn",
         "to": "Venta de garaje",
         "steps": [
-          "Manejá al sur de Port Gellhorn",
+          "Desde el capítulo 2, andá al sur de Port Gellhorn",
           "Buscá la venta de garaje en una casa azul",
-          "Encontrá el sombrero marrón",
-          "Compralo por $35"
+          "¿No hay venta? Volvé otro día",
+          "Comprá el sombrero por $35"
         ],
         "see": "Un sombrero vaquero marrón que parece un guiño a Red Dead Redemption 2",
         "reward": "Sombrero vaquero"
@@ -352,8 +354,8 @@
       "id": "spaceship-house",
       "name": "Ambrosia spaceship house",
       "where": "Cedar Street, Ambrosia",
-      "how": "Sit in the roof chair at night",
-      "see": "After a few seconds every light goes out",
+      "how": "Sit in the roof chair after 2 AM",
+      "see": "The lights go out and a UFO flies past",
       "confidence": "both",
       "status": "to_record",
       "hook": "This house in Ambrosia is a spaceship 🚀",
@@ -363,24 +365,24 @@
       "dir": "W",
       "color": "#34e7ff",
       "steps": [
-        "Go to Cedar Street, Ambrosia",
-        "Find the spaceship-shaped house",
-        "Climb to the roof chair",
-        "Sit there at night and wait"
+        "Go to the west side of Ambrosia",
+        "Climb the ladder behind the house",
+        "Sit in the roof chair after 2 AM",
+        "Wait a few seconds"
       ],
       "reward": null,
       "es": {
         "name": "La casa nave espacial de Ambrosia",
         "hook": "Esta casa de Ambrosia es una nave espacial 🚀",
         "from": "Centro de Ambrosia",
-        "to": "Cedar Street",
+        "to": "Casa nave",
         "steps": [
-          "Andá a Cedar Street, Ambrosia",
-          "Buscá la casa con forma de nave",
-          "Subí a la silla del techo",
-          "Sentate de noche y esperá"
+          "Andá al lado oeste de Ambrosia",
+          "Subí por la escalera de atrás de la casa",
+          "Sentate en la silla del techo después de las 2 AM",
+          "Esperá unos segundos"
         ],
-        "see": "A los pocos segundos se apagan todas las luces",
+        "see": "Se apagan las luces y pasa un OVNI",
         "reward": null
       },
       "art": "spaceship-house.jpg",
@@ -412,7 +414,7 @@
         "name": "Abducción OVNI en Kelly County",
         "hook": "Un OVNI aterriza en Kelly County 👽",
         "from": "Starlet Motel",
-        "to": "Zona de aterrizaje",
+        "to": "Aterrizaje",
         "steps": [
           "Andá solo, después de las 2 AM",
           "Tomá el camino de tierra al NO del Starlet Motel",
@@ -444,7 +446,7 @@
         "Drive to McKittrick Farm, Frogswater",
         "Meet Kyle McKittrick"
       ],
-      "reward": "Focus boost or a $5,000 bounty",
+      "reward": "A hug, or a $5,000 bounty",
       "es": {
         "name": "El 'Hulk rojo' Kyle McKittrick",
         "hook": "Hay un Hulk rojo en una granja de GTA 6 💪",
@@ -457,7 +459,7 @@
           "Conocé a Kyle McKittrick"
         ],
         "see": "Un granjero mutado: abrazalo o cobrá la recompensa",
-        "reward": "Mejora de Concentración o $5.000 de recompensa"
+        "reward": "Un abrazo, o $5.000 de recompensa"
       },
       "art": "red-hulk.jpg",
       "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
@@ -465,37 +467,38 @@
     {
       "id": "skunk-ape",
       "name": "Skunk Ape",
-      "where": "Southern mangroves around Gullet Marsh, across Gambit Bay",
+      "where": "Swamp south of Cottonmouth Lake and Hamlet (guides differ)",
       "how": "Follow the noises; the flyers start the mission",
       "see": "The Skunk Ape, Leonida's Bigfoot",
       "confidence": "both",
       "status": "to_record",
       "hook": "Leonida has its own Bigfoot 🦍",
-      "region": "Gullet Marsh",
-      "from": "Gambit Bay",
-      "to": "Southern mangroves",
+      "region": "Swamps near Hamlet",
+      "from": "Hamlet",
+      "to": "Swamp",
       "dir": "S",
       "color": "#39ff88",
       "steps": [
-        "Find the Skunk Ape flyers",
-        "Cross Gambit Bay",
-        "Go into the southern mangroves",
-        "Follow the strange noises"
+        "Find a 'Have you seen Skunk Ape?' flyer",
+        "There is one at Skeeter's bar, Hamlet",
+        "Go to the swamp south of Cottonmouth Lake",
+        "Follow the growls"
       ],
       "reward": null,
       "es": {
         "name": "El Skunk Ape",
         "hook": "Leonida tiene su propio Pie Grande 🦍",
-        "from": "Gambit Bay",
-        "to": "Manglares del sur",
+        "from": "Hamlet",
+        "to": "Pantano",
         "steps": [
-          "Buscá los carteles del Skunk Ape",
-          "Cruzá Gambit Bay",
-          "Entrá a los manglares del sur",
-          "Seguí los ruidos raros"
+          "Buscá un cartel 'Have you seen Skunk Ape?'",
+          "Hay uno en el bar Skeeter’s, en Hamlet",
+          "Andá al pantano al sur de Cottonmouth Lake",
+          "Seguí los gruñidos"
         ],
         "see": "El Skunk Ape, el Pie Grande de Leonida",
-        "reward": null
+        "reward": null,
+        "region": "Pantanos cerca de Hamlet"
       },
       "art": "skunk-ape.jpg",
       "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
@@ -543,7 +546,7 @@
       "name": "Ninja Turtles sewer",
       "where": "Pumping channel at Tallaloko Dam, north of Millport",
       "how": "Scan the green ooze with WAiNK and come back at night",
-      "see": "Four box turtles in glowing green water",
+      "see": "Four turtles in glowing green water",
       "confidence": "one",
       "status": "to_record",
       "hook": "Four turtles in glowing green water 🐢",
@@ -553,10 +556,10 @@
       "dir": "N",
       "color": "#39ff88",
       "steps": [
-        "Drive north of Millport to Tallaloko Dam",
-        "Find the pumping channel",
-        "Scan the green ooze with WAiNK",
-        "Come back at night"
+        "Go just north of Millport, to the Tallaloko Dam drains",
+        "Find the concrete storm drain",
+        "Go after 22:00",
+        "Scan the green ooze with WAiNK"
       ],
       "reward": null,
       "es": {
@@ -565,12 +568,12 @@
         "from": "Millport",
         "to": "Represa Tallaloko",
         "steps": [
-          "Manejá al norte de Millport hasta la represa Tallaloko",
-          "Buscá el canal de bombeo",
-          "Escaneá el líquido verde con WAiNK",
-          "Volvé de noche"
+          "Andá al norte de Millport, a los desagües de Tallaloko",
+          "Buscá el desagüe de hormigón",
+          "Andá después de las 22:00",
+          "Escaneá el líquido verde con WAiNK"
         ],
-        "see": "Cuatro tortugas de caja en agua verde brillante",
+        "see": "Cuatro tortugas en agua verde brillante",
         "reward": null
       },
       "art": "ninja-turtles.jpg",

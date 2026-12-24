@@ -1,0 +1,52 @@
+# Renders the long 16:9 "15 secrets" video, one job per language, from the voices in the release "long-voices".
+# The result is an artifact to review; nothing is published here.
+name: render-long
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Only stills at these seconds, comma separated (empty = full video)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, es]
+    env:
+      FRAMES: ${{ inputs.frames }}
+      L: ${{ matrix.lang }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-montserrat fonts-dejavu-core
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir voices && gh release download long-voices -p "secrets-15.$L.tar.gz" -O - | tar xz -C voices
+      - name: Render
+        run: |
+          [[ "$FRAMES" =~ ^[0-9.,]*$ ]] || { echo "bad frames"; exit 1; }
+          node renderer/render_long.mjs --lang "$L" --voices voices --out out/long ${FRAMES:+--frames "$FRAMES"}
+          ls -la out/long
+      - name: Check length, sound and picture
+        if: inputs.frames == ''
+        run: |
+          f="out/long/secrets-15.$L.mp4"
+          ffprobe -v error -show_entries stream=codec_type,width,height,duration -of compact "$f"
+          ffmpeg -hide_banner -nostats -i "$f" -vf "blackdetect=d=0.2:pix_th=0.03" -af "loudnorm=print_format=summary,silencedetect=n=-45dB:d=2.5" -f null - 2>&1 | grep -E "Input (Integrated|True)|black_start|silence_start" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: secrets-15-${{ matrix.lang }}
+          path: out/long
+          retention-days: 7

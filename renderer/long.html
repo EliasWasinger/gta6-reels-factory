@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GTA 6 secrets, long video</title>
+<!--
+  16:9 countdown of the easter eggs: title card, map with steps, what you find. Drawn entirely by us.
+  window.initLong(cfg) once, then window.renderAtTime(t). cfg comes from renderer/timeline.mjs.
+-->
+<style>
+  :root { --bg: #0b0f2a; --ink: #f4f1ff; --muted: #a9b1de; --pink: #ff3fa4; --cyan: #34e7ff; --accent: #39ff88; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink);
+    font-family: Montserrat, "Segoe UI", "DejaVu Sans", Arial, sans-serif; }
+  #stage { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(ellipse 90% 60% at 50% 108%, #3a1464 0%, transparent 65%), linear-gradient(180deg, #0b0f2a 0%, #141a46 60%, #22104a 100%); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .frame { position: absolute; width: 840px; height: 840px; top: 90px; border-radius: 32px; overflow: hidden; background: #0d1236;
+    box-shadow: 0 0 0 3px var(--accent), 0 24px 70px rgba(0,0,0,.55); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .foot { position: absolute; left: 100px; bottom: 28px; font-size: 24px; color: var(--muted); font-weight: 500; }
+  #bar { position: absolute; right: 100px; bottom: 34px; display: flex; gap: 12px; }
+  #bar i { width: 34px; height: 8px; border-radius: 4px; background: rgba(169,177,222,.28); }
+  #bar i.done { background: rgba(169,177,222,.75); } #bar i.on { background: var(--accent); }
+  /* opening: art full bleed with a dark side for the text */
+  #open img, #thumb img { position: absolute; right: 0; top: 50%; width: 1250px; height: 1250px; object-fit: cover; margin-top: -625px; opacity: 0; }
+  #thumb img { opacity: 1; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0b0f2a 36%, rgba(11,15,42,.82) 48%, rgba(11,15,42,.05) 78%); }
+  .headline { position: absolute; left: 100px; top: 300px; width: 1000px; font-weight: 800; line-height: 1.04; }
+  .headline .k { font-size: 44px; color: var(--cyan); font-weight: 700; margin-bottom: 26px; }
+  .headline .n { font-size: 330px; line-height: .86; color: var(--pink); }
+  .headline .w { font-size: 92px; margin-top: 26px; }
+  /* grid of the fifteen drawings */
+  #grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; position: absolute; left: 100px; right: 100px; top: 70px; height: 720px; }
+  #grid, .g2 { grid-auto-rows: 1fr; }
+  .g2 { display: grid; grid-template-columns: repeat(5, 1fr); position: absolute; inset: 0; opacity: .6; }
+  .g2 div { position: relative; overflow: hidden; } .g2 img { position: absolute; width: 100%; height: 100%; object-fit: cover; } .g2 b { display: none; }
+  #grid div { position: relative; border-radius: 18px; overflow: hidden; background: #0d1236; }
+  #grid img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: .8; }
+  #grid b { position: absolute; left: 14px; top: 10px; font-size: 44px; font-weight: 800; text-shadow: 0 2px 10px #000; }
+  #noteText { position: absolute; left: 100px; right: 100px; top: 830px; font-size: 40px; font-weight: 600; line-height: 1.35; }
+  /* secret: title card */
+  #card .num { position: absolute; left: 100px; top: 190px; font-size: 330px; line-height: .86; font-weight: 800; color: var(--accent); }
+  #card .name { position: absolute; left: 100px; top: 520px; width: 800px; font-size: 84px; font-weight: 800; line-height: 1.08; }
+  #card .place { position: absolute; left: 100px; top: 868px; width: 800px; font-size: 38px; color: var(--muted); font-weight: 600; }
+  /* secret: map and steps */
+  #map svg { position: absolute; left: 100px; top: 90px; width: 840px; height: 840px; }
+  .steps { position: absolute; left: 1010px; width: 810px; top: 90px; height: 840px; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+  .step { position: relative; padding-left: 96px; font-size: 45px; line-height: 1.25; font-weight: 600; opacity: 0; }
+  .step b { position: absolute; left: 0; top: -4px; width: 66px; height: 66px; border-radius: 50%; border: 3px solid var(--accent); color: var(--accent);
+    font-size: 36px; display: flex; align-items: center; justify-content: center; }
+  .step.on b { background: var(--accent); color: #0b0f2a; }
+  .code { color: var(--accent); font-weight: 800; }
+  /* secret: what you find */
+  #find .label { font-size: 34px; color: var(--accent); font-weight: 700; margin-bottom: 22px; }
+  #find .txt { position: absolute; left: 1010px; width: 810px; top: 90px; height: 840px; display: flex; flex-direction: column; justify-content: center; }
+  #find .what { font-size: 66px; font-weight: 800; line-height: 1.14; }
+  #find .reward { margin-top: 56px; padding-top: 40px; border-top: 3px solid rgba(169,177,222,.3); font-size: 44px; font-weight: 600; line-height: 1.25; }
+  #find .reward span { display: block; font-size: 32px; color: var(--muted); margin-bottom: 10px; }
+  #close .shade { background: rgba(11,15,42,.8); } #close .big { position: absolute; left: 160px; right: 160px; top: 380px; text-align: center; font-size: 100px; font-weight: 800; line-height: 1.12; }
+  #close .small { position: absolute; left: 160px; right: 160px; top: 660px; text-align: center; font-size: 48px; color: var(--cyan); font-weight: 700; }
+  #thumb .headline { top: 170px; } #thumb .n { font-size: 470px; } #thumb .w { font-size: 128px; margin-top: 34px; } #thumb .k { font-size: 84px; color: var(--ink); font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="scene" id="open"><span class="imgs"></span><div class="shade"></div><div class="headline"><div class="k"></div><div class="n">15</div><div class="w"></div></div></div>
+  <div class="scene" id="note"><div id="grid"></div><div id="noteText"></div></div>
+  <div class="scene" id="card"><div class="num"></div><div class="name"></div><div class="place"></div><div class="frame" style="left:980px"><img alt=""></div></div>
+  <div class="scene" id="map"><div class="frame" style="left:100px"><img alt=""></div><svg viewBox="0 0 960 960"></svg><div class="steps"></div></div>
+  <div class="scene" id="find"><div class="frame" style="left:100px"><img alt=""></div><div class="txt"><div class="label"></div><div class="what"></div><div class="reward"></div></div></div>
+  <div class="scene" id="close"><span class="g"></span><div class="shade"></div><div class="big"></div><div class="small"></div></div>
+  <div class="scene" id="thumb"><img alt=""><div class="shade"></div><div class="headline"><div class="k">GTA 6</div><div class="n">15</div><div class="w"></div></div></div>
+  <div class="foot"></div><div id="bar"></div>
+</div>
+<script src="map.js"></script>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const HERO = ["vice-city-portal", "monster-crab", "ufo-abduction"], src = (e) => `art/${e.art.includes(".") ? e.art : e.art + ".svg"}`;
+let C = null, cur = -1;
+
+window.initLong = async (cfg) => {
+  C = cfg; document.documentElement.lang = C.lang;
+  const byId = Object.fromEntries(C.eggs.map((e) => [e.id, e]));
+  $("#open .imgs").innerHTML = HERO.map((id) => `<img src="${src(byId[id])}">`).join("");
+  $("#open .k").textContent = C.ui.kicker; $("#open .w").textContent = C.ui.head;
+  $("#grid").innerHTML = C.eggs.map((e, i) => `<div><img src="${src(e)}"><b>${15 - i}</b></div>`).join("");
+  $("#noteText").textContent = C.ui.note;
+  $("#close .g").innerHTML = `<div class="g2">${$("#grid").innerHTML}</div>`;
+  $("#close .big").textContent = C.ui.closeBig; $("#close .small").textContent = C.ui.closeSmall;
+  $("#thumb img").src = src(byId[HERO[0]]); $("#thumb .w").innerHTML = C.ui.thumb;
+  $("#bar").innerHTML = C.eggs.map(() => "<i></i>").join("");
+  await Promise.all([...$$("img").filter((i) => i.getAttribute("src")).map((i) => i.decode()), ...C.eggs.map((e) => { const i = new Image(); i.src = src(e); return i.decode(); }), document.fonts.ready]);
+};
+
+async function setEgg(k) {
+  if (cur === k) return; cur = k; const e = C.eggs[k];
+  document.documentElement.style.setProperty("--accent", e.color);
+  $("#card .num").textContent = 15 - k; $("#card .name").textContent = e.name; $("#card .place").textContent = e.region;
+  $("#map .steps").innerHTML = e.steps.map((s, i) => `<div class="step"><b>${i + 1}</b>${highlight(s)}</div>`).join("");
+  $("#find .label").textContent = C.ui.label; $("#find .what").textContent = e.see;
+  $("#find .reward").innerHTML = e.reward ? `<span>${C.ui.reward}</span>${e.reward}` : ""; $("#find .reward").style.display = e.reward ? "" : "none";
+  buildMap(e); const box = $("#map svg rect"); box.setAttribute("fill-opacity", ".74"); box.setAttribute("stroke", "none"); $$("#bar i").forEach((b, i) => { b.className = i < k ? "done" : i === k ? "on" : ""; });
+  const im = [$("#card img"), $("#map img"), $("#find img")]; im.forEach((i) => { i.src = src(e); }); await Promise.all(im.map((i) => i.decode()));
+}
+
+// Each scene fades in over the one before it, so there is never an empty frame.
+function show(id, t, [a, b], hold) { const el = $(`#${id}`), o = t < a || t >= b ? 0 : hold ? 1 : clamp((t - a) / .3); el.style.opacity = o; return clamp((t - a) / (b - a)); }
+
+window.renderAtTime = async (t) => {
+  const T = C.T, k = T.eggs.findIndex((e) => t >= e.card[0] && t < e.find[1]);
+  if (k >= 0) await setEgg(k);
+  const p = show("open", t, T.open, true);
+  $$("#open img").forEach((im, i, all) => { const x = p * all.length - i; im.style.opacity = i === 0 ? 1 : clamp(x * 4); im.style.transform = `scale(${1.02 + .05 * clamp((x + .3) / 1.3)})`; });
+  const pn = show("note", t, T.note); $("#noteText").style.opacity = clamp(pn * 8 - .5);
+  const e = k >= 0 ? T.eggs[k] : null, off = [-2, -1];
+  const pc = show("card", t, e ? e.card : off); $("#card .num").style.transform = `translateY(${30 * (1 - ease(pc * 4))}px)`;
+  $("#card img").style.transform = `scale(${1.02 + .04 * pc})`;
+  show("map", t, e ? e.map : off);
+  if (e && t >= e.map[0] && t < e.map[1]) {
+    const n = e.steps.length, i = e.steps.filter((s) => t >= s).length - 1, end = e.steps[i + 1] ?? e.map[1];
+    const prog = i < 0 ? 0 : (i + ease((t - e.steps[i]) / Math.min(2.5, end - e.steps[i]))) / n;
+    $("#route").style.strokeDashoffset = `${pathLen * (1 - prog)}`;
+    const arrived = clamp((prog - .9) / .1), pulse = (t * .8) % 1;
+    $("#dest").setAttribute("r", 26 * (.4 + .6 * arrived)); $("#pulse").setAttribute("r", 30 + 60 * pulse); $("#pulse").style.opacity = arrived * (1 - pulse);
+    $("#destLabel").style.opacity = .35 + .65 * arrived;
+    $$("#map .step").forEach((s, j) => { const o = clamp((t - e.steps[j]) / .35); s.style.opacity = o * (j === i ? 1 : .55); s.className = j === i ? "step on" : "step"; });
+  }
+  const pf = show("find", t, e ? e.find : off); $("#find img").style.transform = `scale(${1.02 + .08 * pf})`; $("#find .reward").style.opacity = clamp((pf - .35) * 5);
+  show("close", t, T.close);
+  $("#thumb").style.opacity = t < 0 ? 1 : 0;   // t = -1 draws the thumbnail
+  $("#bar").style.opacity = e ? 1 : 0; $(".foot").textContent = t < 0 ? "" : e && t >= e.map[0] && t < e.map[1] ? C.ui.maptag : C.ui.ill;
+};
+// Boxes whose text does not fit, checked by the renderer before it spends time on frames.
+window.overflows = async () => { const out = [], over = (el, h, what) => { if (el.scrollHeight > h + 2 || el.scrollWidth > el.clientWidth + 2) out.push(`${what}: ${el.scrollHeight}/${h}`); };
+  for (let k = 0; k < C.eggs.length; k++) { await setEgg(k); const id = C.eggs[k].id; over($("#card .name"), 330, `${id} name`); over($("#map .steps"), 840, `${id} steps`); over($("#find .txt"), 840, `${id} find`); } return out; };
+</script>
+</body>
+</html>
