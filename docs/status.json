@@ -1,30 +1,20 @@
 {
-  "updated": "2026-12-24T18:12:45Z",
+  "updated": "2026-12-24T23:46:13Z",
   "published_today": [
     {
-      "title": "Portal a la Vice City de 2002 | easter egg de GTA 6 #1",
-      "url": "https://youtu.be/UXrsI6RIHkU",
+      "title": "GTA 6 crash #3 💥 worst lane change ever",
+      "url": "https://youtu.be/1P1oXu35Hb0",
       "privacy": "public",
       "format": "Short"
     },
     {
-      "title": "POV: you stole the wrong egg 💀",
-      "url": "https://youtu.be/V3UNPDdtDoA",
+      "title": "POV: robaste el huevo equivocado 💀",
+      "url": "https://youtu.be/uDedueCYZj4",
       "privacy": "public",
       "format": "Short"
     }
   ],
   "scheduled_next": [
-    {
-      "title": "POV: robaste el huevo equivocado 💀",
-      "url": "https://youtu.be/uDedueCYZj4",
-      "publish_at": "2026-12-24T20:00:00Z"
-    },
-    {
-      "title": "GTA 6 crash #3 💥 worst lane change ever",
-      "url": "https://youtu.be/1P1oXu35Hb0",
-      "publish_at": "2026-12-24T23:00:00Z"
-    },
     {
       "title": "How to find the President Russo bunker chain in GTA 6",
       "url": "https://youtu.be/X6P-hhJ_czE",
@@ -44,27 +34,37 @@
       "title": "Cómo encontrar: El búnker del presidente Russo en GTA 6",
       "url": "https://youtu.be/KMopZrlVtzY",
       "publish_at": "2026-12-26T16:00:00Z"
+    },
+    {
+      "title": "POV: le pediste ayuda a tu gallina 💀",
+      "url": "https://youtu.be/tfaTT3T0ij8",
+      "publish_at": "2026-12-26T20:00:00Z"
+    },
+    {
+      "title": "the hit at the end | GTA 6 crash #4",
+      "url": "https://youtu.be/rtLNo3-xFjQ",
+      "publish_at": "2026-12-26T23:00:00Z"
     }
   ],
   "pending": {
     "long": 0,
-    "short": 61
+    "short": 59
   },
   "pending_by_series": {
-    "crash": 27,
+    "crash": 26,
     "vs": 3,
     "eggs": 13,
     "eggs-es": 13,
     "blocky": 2,
-    "blocky-es": 3
+    "blocky-es": 2
   },
-  "uploaded_total": 12,
+  "uploaded_total": 14,
   "missing": 0,
   "notes": [],
   "stats": {
     "subscriberCount": 0,
     "viewCount": 61,
-    "videoCount": 6
+    "videoCount": 8
   },
   "video_problems": []
 }

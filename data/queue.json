@@ -49,11 +49,13 @@
       "crash_at": 838.02,
       "duration": 10,
       "score": 52.47,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "rtLNo3-xFjQ",
+      "publish_at": "2026-12-26T23:00:00Z",
       "kernel": "gta6-reels",
-      "series": "crash"
+      "series": "crash",
+      "title": "the hit at the end | GTA 6 crash #4",
+      "uploaded_at": "2026-12-24T23:46:03Z"
     },
     {
       "file": "reels/gta-6-car-crash-compilation_12_t05m11s.mp4",
@@ -1208,12 +1210,14 @@
       "crash_at": 0,
       "duration": 21.5,
       "score": -1,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "tfaTT3T0ij8",
+      "publish_at": "2026-12-26T20:00:00Z",
       "label": "POV: le pediste ayuda a tu gallina 💀",
       "lang": "es",
-      "twin": "reels/chicken-advice-en.mp4"
+      "twin": "reels/chicken-advice-en.mp4",
+      "title": "POV: le pediste ayuda a tu gallina 💀",
+      "uploaded_at": "2026-12-24T23:46:09Z"
     },
     {
       "kernel": "blocky",
