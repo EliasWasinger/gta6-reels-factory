@@ -1,0 +1,13 @@
+name: Retry failed runs
+# Starts a failed publishing run again, up to 2 times, after a pause. Publishing twice is safe: the queue skips what is already uploaded.
+on:
+  workflow_run: { workflows: ["daily-shorts"], types: [completed] }
+permissions: { actions: write }
+jobs:
+  retry:
+    if: contains(fromJSON('["failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion) && github.event.workflow_run.run_attempt < 3 && github.event.workflow_run.head_branch == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", ID: "${{ github.event.workflow_run.id }}" }
+        run: sleep 300; gh run rerun "$ID" --failed && echo "run $ID started again"

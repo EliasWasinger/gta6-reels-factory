@@ -142,3 +142,63 @@ def test_lanes_have_their_own_slot_and_the_translation_follows(tmp_path):
 
 def test_every_series_belongs_to_a_known_lane():
     assert {U.lane_of(s) for s in U.SERIES} == set(U.LANES)
+
+
+class FakeYouTube:
+    """Answers the calls of repair() and find_lost(); keeps the updates."""
+    def __init__(self, statuses, uploads=()):
+        self.statuses, self.uploads, self.updates = statuses, uploads, []
+
+    def videos(self):
+        return self
+
+    def playlistItems(self):
+        me = self
+
+        class Items:
+            def list(self, **_):
+                return Answer({"items": me.uploads})
+        return Items()
+
+    def list(self, id, **_):
+        return Answer({"items": [{"id": v, "status": self.statuses[v]} for v in id.split(",") if v in self.statuses]})
+
+    def update(self, body, **_):
+        self.updates.append((body["id"], body["status"]["privacyStatus"]))
+        return Answer({})
+
+
+class Answer:
+    def __init__(self, data):
+        self.data = data
+
+    def execute(self):
+        return self.data
+
+
+def _item(vid, **more):
+    return {"kernel": "k", "series": "crash", "file": f"{vid}.mp4", "status": "scheduled", "video_id": vid,
+            "publish_at": "2026-12-01T23:00:00Z", "title": vid, **more}
+
+
+def test_repair_requeues_broken_and_releases_late(monkeypatch):
+    import upload_shorts as u
+    monkeypatch.setattr(u, "save_queue", lambda q: None)
+    q = {"items": [_item("BROKEN"), _item("LATE"), _item("CLAIM"), _item("FINE"), _item("GONE"), _item("TWICE", redo=2)]}
+    yt = FakeYouTube({"BROKEN": {"uploadStatus": "failed"}, "TWICE": {"uploadStatus": "failed"},
+                      "LATE": {"uploadStatus": "processed", "privacyStatus": "private", "publishAt": "2026-12-01T23:00:00Z"},
+                      "CLAIM": {"uploadStatus": "rejected"}, "FINE": {"uploadStatus": "processed", "privacyStatus": "public"}})
+    notes = u.repair(yt, q)
+    assert [i["status"] for i in q["items"]] == ["pending"] + ["scheduled"] * 5
+    assert q["items"][0]["old_ids"] == ["BROKEN"] and q["items"][0]["video_id"] is None
+    assert yt.updates == [("LATE", "public")] and len(notes) == 2
+
+
+def test_find_lost_takes_over_only_unknown_recent_videos():
+    import datetime as dt
+    import upload_shorts as u
+    at = lambda h: (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    row = lambda vid, title, h: {"snippet": {"title": title, "publishedAt": at(h), "resourceId": {"videoId": vid}}}
+    yt = FakeYouTube({}, [row("KNOWN", "a", 1), row("OLD", "a", 90), row("LOST", "a", 2), row("OTHER", "b", 1)])
+    assert u.find_lost(yt, "a", {"items": [_item("KNOWN")]}) == "LOST"
+    assert u.find_lost(yt, "c", {"items": []}) is None

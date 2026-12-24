@@ -18,11 +18,11 @@ import time
 
 QUEUE = os.path.join(os.path.dirname(__file__), "..", "data", "queue.json")
 STATUS = os.path.join(os.path.dirname(__file__), "..", "docs", "status.json")
-# One Short a day (20:00 in Argentina): YouTube's inauthentic-content rule penalises
-# mass-produced, repetitive uploads, so the pace stays low. Add slots to go faster.
-# Two lanes with one slot each: the GTA 6 series rotate in "gta6"; the owner-approved
+# Owner, 2026-12-24: publish as many as possible a day. Two GTA 6 Shorts (13:00 and 20:00 in Argentina) keep the
+# reels for about a month; more would repeat formats too often (YouTube's inauthentic-content rule). Add slots to go faster.
+# Two lanes: the GTA 6 series rotate in "gta6"; the owner-approved
 # original animations of blocky-shorts-factory have their own slot (17:00 in Argentina).
-LANES = {"gta6": ["23:00"], "blocky": ["20:00"]}
+LANES = {"gta6": ["16:00", "23:00"], "blocky": ["20:00"]}
 CHANNEL_ID = "UC9zsHza5WNtgZ1RkXn_oxSQ"   # guard: never upload with another channel's token (the name may change)
 DEFAULT_KERNEL = "gta6-reels"    # items queued before series existed
 MODE_SERIES = {"crash": "crash", "segments": "vs", "eggs": "eggs", "blocky": "blocky"}
@@ -241,14 +241,58 @@ def ensure_playlist(yt, series):
     return pid
 
 
+def upload_status(publish_at):
+    return {"privacyStatus": "private", "publishAt": publish_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
+            "license": "youtube", "embeddable": True, "publicStatsViewable": True}
+
+
+def find_lost(yt, title, q):
+    """A video of the last 48 hours with this title that the queue does not know, or None."""
+    known = {v for i in q["items"] for v in [i.get("video_id"), *i.get("old_ids", [])]}
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=48)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    resp = yt.playlistItems().list(part="snippet", playlistId="UU" + CHANNEL_ID[2:], maxResults=50).execute()
+    return next((s["resourceId"]["videoId"] for s in (v["snippet"] for v in resp.get("items", []))
+                 if s["title"] == title and s["resourceId"]["videoId"] not in known and s["publishedAt"] > since), None)
+
+
+def repair(yt, q):
+    """Put videos that YouTube could not process back in the queue (twice at most) and release the ones whose
+    time passed while still private. Rejected, blocked or deleted videos are only reported: a person decides."""
+    now = dt.datetime.now(dt.timezone.utc)
+    ago = lambda h: (now - dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    live = [i for i in q["items"] if i.get("video_id")][-100:]
+    notes = []
+    for k in range(0, len(live), 50):
+        part = live[k:k + 50]
+        resp = yt.videos().list(part="status", id=",".join(i["video_id"] for i in part)).execute()
+        status = {v["id"]: v["status"] for v in resp.get("items", [])}
+        for i in part:
+            s, name = status.get(i["video_id"]), i.get("title", i["file"])
+            if not s:
+                continue
+            stuck = s.get("uploadStatus") == "uploaded" and i.get("uploaded_at") and i["uploaded_at"] < ago(12)
+            if (s.get("uploadStatus") == "failed" or stuck) and i.get("redo", 0) < 2:
+                i.update(status="pending", redo=i.get("redo", 0) + 1, old_ids=[*i.get("old_ids", []), i["video_id"]],
+                         video_id=None, publish_at=None)
+                notes.append(f"failed video, uploading it again ({s.get('failureReason', 'not processed')}): {name}")
+            elif s.get("privacyStatus") == "private" and s.get("publishAt") and s["publishAt"][:19] < ago(1)[:19]:
+                yt.videos().update(part="status", body={"id": i["video_id"], "status": {
+                    "privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
+                    "license": "youtube", "embeddable": True, "publicStatsViewable": True}}).execute()
+                notes.append(f"failed release, made public now: {name}")
+    save_queue(q)
+    for n in notes:
+        print(f"[repair] {n}")
+    return notes
+
+
 def upload(yt, path, title, description, tags, publish_at, lang="en"):
     from googleapiclient.http import MediaFileUpload
     body = {
         "snippet": {"title": title, "description": description, "tags": tags, "categoryId": "20",  # Gaming
                     "defaultLanguage": lang},  # YouTube rejects "zxx" (no speech) as audio language
-        "status": {"privacyStatus": "private", "publishAt": publish_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                   "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
-                   "license": "youtube", "embeddable": True, "publicStatsViewable": True},
+        "status": upload_status(publish_at),
     }
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(path, chunksize=8 * 1024 * 1024, resumable=True))
@@ -258,20 +302,33 @@ def upload(yt, path, title, description, tags, publish_at, lang="en"):
     return resp["id"]
 
 
-def main():
+def own_channel(yt):
+    chans = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
+    print(f"[youtube] channel: {chans[0]['snippet']['title'] if chans else 'none'}")
+    if not chans or chans[0]["id"] != CHANNEL_ID:
+        raise SystemExit("the token belongs to another channel: nothing uploaded")
+
+
+def main(notes=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("kout")
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--lane", choices=list(LANES), help="only this lane (default: every lane)")
     ap.add_argument("--keep-ahead", type=int, default=0,
-                    help="only schedule until this many Shorts are waiting to go public")
+                    help="only schedule until this many days of Shorts are waiting to go public")
     a = ap.parse_args()
 
     q = load_queue()
     added = sync(q, a.kout)
     print(f"[queue] {added} new reels added, {len(q['items'])} total")
     save_queue(q)
+    yt = None if a.dry_run else youtube_client()
+    if yt:
+        own_channel(yt)
+        found = repair(yt, q)
+        if notes is not None:
+            notes.extend(found)
     per = q["settings"]["per_day"] if a.count is None else a.count   # --count 0 = status report only
     kernels = {k for k, _ in manifests(a.kout)}
     taken = {i["publish_at"] for i in q["items"] if i.get("publish_at")}
@@ -284,18 +341,13 @@ def main():
             # Cron mode: top up so `keep_ahead` Shorts per lane are waiting to go public, never more.
             # Running it several times a day is therefore safe (a missed cron is covered by the next).
             ahead = sum(1 for i in mine if i["status"] == "scheduled" and (i.get("publish_at") or "") > now)
-            count = min(count, max(0, a.keep_ahead - ahead))
+            target = a.keep_ahead * len(LANES[lane])      # keep_ahead = days
+            count = min(count, max(0, target - ahead))
             print(f"[queue] {lane}: {ahead} Shorts already waiting to publish, scheduling {count}")
         plan += zip(pick(q, count, kernels, lane), next_slots(count, taken, LANES[lane]))
     if not plan:
         print("[queue] nothing to schedule now")
         return
-    yt = None if a.dry_run else youtube_client()
-    if yt:
-        chans = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
-        print(f"[youtube] channel: {chans[0]['snippet']['title'] if chans else 'none'}")
-        if not chans or chans[0]["id"] != CHANNEL_ID:
-            raise SystemExit("the token belongs to another channel: nothing uploaded")
     for item, when in plan:
         title, desc = metadata(item, q)
         path = os.path.join(a.kout, item["kernel"], item["file"])
@@ -307,8 +359,14 @@ def main():
             print(f"[DRY_RUN] {item['kernel']}/{item['file']} -> '{title}' at {when:%Y-%m-%d %H:%M} UTC")
             continue
         lang = SERIES[item["series"]].get("lang", "en")
-        vid = upload(yt, path, title, desc, SERIES[item["series"]]["tags"], when, lang)
-        item.update(status="scheduled", video_id=vid, publish_at=when.strftime("%Y-%m-%dT%H:%M:%SZ"), title=title)
+        vid = find_lost(yt, title, q)
+        if vid:      # a run died after the upload and before the queue was saved: take that video over
+            print(f"[youtube] already on the channel: {vid}")
+            yt.videos().update(part="status", body={"id": vid, "status": upload_status(when)}).execute()
+        else:
+            vid = upload(yt, path, title, desc, SERIES[item["series"]]["tags"], when, lang)
+        item.update(status="scheduled", video_id=vid, publish_at=when.strftime("%Y-%m-%dT%H:%M:%SZ"), title=title,
+                    uploaded_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         save_queue(q)        # keep progress even if a later upload fails
         print(f"[youtube] {item['file']} -> https://youtu.be/{vid} ('{title}', public at {when:%H:%M} UTC)")
         srt = os.path.join(a.kout, item["kernel"], item["captions"]) if item.get("captions") else None
@@ -408,7 +466,7 @@ def entry():
     dry = "--dry-run" in sys.argv
     notes = []
     try:
-        main()
+        main(notes)
     except BaseException as err:          # SystemExit included: the report must say why
         notes.append(f"publish run failed: {err}")
         raise

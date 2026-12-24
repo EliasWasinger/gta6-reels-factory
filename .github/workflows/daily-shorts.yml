@@ -19,10 +19,10 @@ on:
         type: boolean
         default: true
   schedule:
-    # Two tries a day, off the top of the hour (GitHub drops or delays busy cron slots;
-    # the 13:00 run of 2026-12-19 never fired). --keep-ahead makes the second one a no-op.
-    - cron: "7 13 * * *"
-    - cron: "37 19 * * *"
+    # Several tries a day, off the top of the hour (GitHub drops or delays busy cron slots;
+    # the 13:00 run of 2026-12-19 never fired). --keep-ahead (days) makes the extra ones a no-op.
+    - cron: "7 1,7,13,16 * * *"
+    - cron: "37 10,19,22 * * *"
 
 permissions:
   contents: write
@@ -40,7 +40,7 @@ jobs:
       YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-      COUNT: ${{ inputs.count || '1' }}
+      COUNT: ${{ inputs.count || '4' }}
       LANE: ${{ inputs.lane != 'all' && inputs.lane || '' }}
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
     steps:
