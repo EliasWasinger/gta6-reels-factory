@@ -295,7 +295,7 @@
         "Look at the SOS and the dropped phone"
       ],
       "reward": null,
-      "art": "sos-island",
+      "art": "sos-island.jpg",
       "es": {
         "name": "La isla SOS",
         "hook": "Hay una isla con un SOS en GTA 6 🏝️",
@@ -310,7 +310,8 @@
         "see": "SOS y #sendbeer hechos con restos, y un teléfono tirado",
         "reward": null,
         "region": "Leonida Bay"
-      }
+      },
+      "art_source": "SDXL base 1.0 (own prompt, data/egg_art_prompts.json)"
     },
     {
       "id": "cowboy-hat",
