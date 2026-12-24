@@ -28,7 +28,7 @@ Outputs: `reels/*.mp4`, `thumbs/*.jpg`, `contact_sheet.jpg` and `manifest.json` 
 
 ## Publish as Shorts
 
-`daily-shorts.yml` takes the next pending reel from `data/queue.json` (best crash score first). It uploads the reel as a private video with `publishAt` 23:00 UTC (20:00 in Argentina), adds it to the "GTA 6 Crashes" playlist and commits the queue.
+`daily-shorts.yml` takes the next pending reel from `data/queue.json` (best crash score first). It uploads the reel as a private video with `publishAt` 16:00 or 23:00 UTC (comedy Shorts: 20:00 UTC), adds it to the "GTA 6 Crashes" playlist and commits the queue.
 
 The pace is one Short a day, because of YouTube's inauthentic-content rule. Upload settings: Gaming category, `containsSyntheticMedia=false`, not made for kids.
 
