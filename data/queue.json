@@ -8,7 +8,7 @@
       "file": "reels/gta-6-car-crash-compilation_24_t12m37s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 757.77,
-      "duration": 11.0,
+      "duration": 11,
       "score": 64.29,
       "status": "scheduled",
       "video_id": "mL8wSbwsmg4",
@@ -21,7 +21,7 @@
       "file": "reels/gta-6-car-crash-compilation_29_t15m01s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 901.33,
-      "duration": 11.0,
+      "duration": 11,
       "score": 54.19,
       "status": "scheduled",
       "video_id": "b8sLowVOQfw",
@@ -47,7 +47,7 @@
       "file": "reels/gta-6-car-crash-compilation_27_t13m58s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 838.02,
-      "duration": 10.0,
+      "duration": 10,
       "score": 52.47,
       "status": "pending",
       "video_id": null,
@@ -71,7 +71,7 @@
       "file": "reels/gta-6-car-crash-compilation_11_t04m50s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 290.7,
-      "duration": 11.0,
+      "duration": 11,
       "score": 51.04,
       "status": "pending",
       "video_id": null,
@@ -95,7 +95,7 @@
       "file": "reels/gta-6-car-crash-compilation_22_t11m56s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 716.73,
-      "duration": 11.0,
+      "duration": 11,
       "score": 48.53,
       "status": "pending",
       "video_id": null,
@@ -119,7 +119,7 @@
       "file": "reels/gta-6-car-crash-compilation_03_t01m40s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 100.95,
-      "duration": 11.0,
+      "duration": 11,
       "score": 47.5,
       "status": "pending",
       "video_id": null,
@@ -131,7 +131,7 @@
       "file": "reels/gta-6-car-crash-compilation_04_t01m59s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 119.98,
-      "duration": 11.0,
+      "duration": 11,
       "score": 46.85,
       "status": "pending",
       "video_id": null,
@@ -203,7 +203,7 @@
       "file": "reels/gta-6-car-crash-compilation_21_t11m09s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 669.25,
-      "duration": 11.0,
+      "duration": 11,
       "score": 42.57,
       "status": "pending",
       "video_id": null,
@@ -251,7 +251,7 @@
       "file": "reels/gta-6-car-crash-compilation_10_t04m19s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 259.57,
-      "duration": 11.0,
+      "duration": 11,
       "score": 40.77,
       "status": "pending",
       "video_id": null,
@@ -263,7 +263,7 @@
       "file": "reels/gta-6-car-crash-compilation_08_t03m25s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 205.5,
-      "duration": 11.0,
+      "duration": 11,
       "score": 40.24,
       "status": "pending",
       "video_id": null,
@@ -275,7 +275,7 @@
       "file": "reels/gta-6-car-crash-compilation_16_t06m24s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 384.38,
-      "duration": 11.0,
+      "duration": 11,
       "score": 40.23,
       "status": "pending",
       "video_id": null,
@@ -287,7 +287,7 @@
       "file": "reels/gta-6-car-crash-compilation_09_t04m00s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 240.18,
-      "duration": 11.0,
+      "duration": 11,
       "score": 39.79,
       "status": "pending",
       "video_id": null,
@@ -299,7 +299,7 @@
       "file": "reels/gta-6-car-crash-compilation_05_t02m17s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 137.03,
-      "duration": 11.0,
+      "duration": 11,
       "score": 39.7,
       "status": "pending",
       "video_id": null,
@@ -359,7 +359,7 @@
       "file": "reels/gta-6-car-crash-compilation_26_t13m30s.mp4",
       "source": "GTA 6 Car Crash Compilation.webm",
       "crash_at": 810.23,
-      "duration": 11.0,
+      "duration": 11,
       "score": 35.62,
       "status": "pending",
       "video_id": null,
@@ -411,7 +411,7 @@
       "file": "reels/gta-6-vs-gta-5-la-comparacin-definitiva_02_t06m37s.mp4",
       "source": "GTA 6 vs GTA 5_ La Comparacin Definitiva.webm",
       "crash_at": 397.55,
-      "duration": 8.0,
+      "duration": 8,
       "score": 8.1,
       "status": "pending",
       "video_id": null,
@@ -548,10 +548,10 @@
       "see": "A strange quest with Dr. Merle",
       "region": "Corsair Key",
       "steps": [
-        "Go to the Corsair Key restroom, left stall",
-        "Scan the 'Stop, don't flush' flyer with WAiNK",
+        "Go to the public restroom, north end of Corsair Key",
+        "Scan the No Flusher poster with WAiNK",
         "Reply TRUTH",
-        "Meet Dr. Merle and finish the quest"
+        "Meet Dr. Merle at Frank's Waffles"
       ],
       "reward": "Permanent max Stamina",
       "lang": "en",
@@ -572,10 +572,10 @@
       "see": "Una misión rara con el Dr. Merle",
       "region": "Corsair Key",
       "steps": [
-        "Andá al baño de Corsair Key, cubículo izquierdo",
-        "Escaneá el cartel 'Stop, don't flush' con WAiNK",
+        "Andá al baño público, extremo norte de Corsair Key",
+        "Escaneá el cartel No Flusher con WAiNK",
         "Respondé TRUTH",
-        "Encontrate con el Dr. Merle y terminá la misión"
+        "Encontrate con el Dr. Merle en Frank's Waffles"
       ],
       "reward": "Resistencia máxima permanente",
       "lang": "es",
@@ -690,13 +690,13 @@
       "video_id": null,
       "publish_at": null,
       "label": "Haymarket clown lift",
-      "see": "A carnival scene and a clown jumpscare",
+      "see": "A clown jumpscare in a lift full of balloons",
       "region": "Vice Beach",
       "steps": [
-        "Go to the Haymarket, Ocean Beach",
-        "Find the balloon elevator next to the broken one",
-        "Ride it at night (22:00–04:00)",
-        "Look around the roof"
+        "Go to the Haymarket building, Ocean Beach",
+        "Go between 22:00 and 02:00",
+        "Call the elevator full of balloons",
+        "Ride it... and wait for the lights"
       ],
       "lang": "en",
       "captions": "reels/haymarket-clown.en.srt"
@@ -713,13 +713,13 @@
       "video_id": null,
       "publish_at": null,
       "label": "El ascensor del payaso",
-      "see": "Una escena de feria y un susto de payaso",
+      "see": "Un payaso en un ascensor lleno de globos",
       "region": "Vice Beach",
       "steps": [
-        "Andá al Haymarket, Ocean Beach",
-        "Buscá el ascensor de globos al lado del roto",
-        "Subí de noche (22:00–04:00)",
-        "Recorré la terraza"
+        "Andá al edificio Haymarket, Ocean Beach",
+        "Entrá entre las 22:00 y las 02:00",
+        "Llamá al ascensor lleno de globos",
+        "Subí... y esperá que se corte la luz"
       ],
       "lang": "es",
       "twin": "reels/haymarket-clown.en.mp4",
@@ -737,13 +737,13 @@
       "video_id": null,
       "publish_at": null,
       "label": "SOS Island",
-      "see": "Debris spelling SOS and #SEND BEER",
-      "region": "Watson Bay",
+      "see": "SOS and #sendbeer in debris, and a dropped phone",
+      "region": "Leonida Bay",
       "steps": [
-        "Take a boat or helicopter",
-        "Head west from Watson Bay",
-        "Find the small islet",
-        "Look at the debris from above"
+        "Take a boat or a helicopter",
+        "Head for the military air station, far west",
+        "Find the tiny island just north of it",
+        "Look at the SOS and the dropped phone"
       ],
       "lang": "en",
       "captions": "reels/sos-island.en.srt"
@@ -760,13 +760,13 @@
       "video_id": null,
       "publish_at": null,
       "label": "La isla SOS",
-      "see": "Restos que forman SOS y #SEND BEER",
-      "region": "Watson Bay",
+      "see": "SOS y #sendbeer hechos con restos, y un teléfono tirado",
+      "region": "Leonida Bay",
       "steps": [
         "Conseguí un bote o un helicóptero",
-        "Andá hacia el oeste desde Watson Bay",
-        "Buscá el islote",
-        "Mirá los restos desde arriba"
+        "Andá hacia la base aérea militar, bien al oeste",
+        "Buscá el islote justo al norte",
+        "Mirá el SOS y el teléfono tirado"
       ],
       "lang": "es",
       "twin": "reels/sos-island.en.mp4",
@@ -787,10 +787,10 @@
       "see": "A brown cowboy hat that looks like a nod to Red Dead Redemption 2",
       "region": "Port Gellhorn",
       "steps": [
-        "Drive south of Port Gellhorn",
-        "Look for the yard sale at a blue house",
-        "Find the brown hat",
-        "Buy it for $35"
+        "From Chapter 2, go to southern Port Gellhorn",
+        "Find the yard sale at a blue house",
+        "No sale? Come back another day",
+        "Buy the hat for $35"
       ],
       "reward": "Cowboy hat",
       "lang": "en",
@@ -811,10 +811,10 @@
       "see": "Un sombrero vaquero marrón que parece un guiño a Red Dead Redemption 2",
       "region": "Port Gellhorn",
       "steps": [
-        "Manejá al sur de Port Gellhorn",
+        "Desde el capítulo 2, andá al sur de Port Gellhorn",
         "Buscá la venta de garaje en una casa azul",
-        "Encontrá el sombrero marrón",
-        "Compralo por $35"
+        "¿No hay venta? Volvé otro día",
+        "Comprá el sombrero por $35"
       ],
       "reward": "Sombrero vaquero",
       "lang": "es",
@@ -833,13 +833,13 @@
       "video_id": null,
       "publish_at": null,
       "label": "Ambrosia spaceship house",
-      "see": "After a few seconds every light goes out",
+      "see": "The lights go out and a UFO flies past",
       "region": "Ambrosia",
       "steps": [
-        "Go to Cedar Street, Ambrosia",
-        "Find the spaceship-shaped house",
-        "Climb to the roof chair",
-        "Sit there at night and wait"
+        "Go to the west side of Ambrosia",
+        "Climb the ladder behind the house",
+        "Sit in the roof chair after 2 AM",
+        "Wait a few seconds"
       ],
       "lang": "en",
       "captions": "reels/spaceship-house.en.srt"
@@ -856,13 +856,13 @@
       "video_id": null,
       "publish_at": null,
       "label": "La casa nave espacial de Ambrosia",
-      "see": "A los pocos segundos se apagan todas las luces",
+      "see": "Se apagan las luces y pasa un OVNI",
       "region": "Ambrosia",
       "steps": [
-        "Andá a Cedar Street, Ambrosia",
-        "Buscá la casa con forma de nave",
-        "Subí a la silla del techo",
-        "Sentate de noche y esperá"
+        "Andá al lado oeste de Ambrosia",
+        "Subí por la escalera de atrás de la casa",
+        "Sentate en la silla del techo después de las 2 AM",
+        "Esperá unos segundos"
       ],
       "lang": "es",
       "twin": "reels/spaceship-house.en.mp4",
@@ -888,7 +888,7 @@
         "Drive to McKittrick Farm, Frogswater",
         "Meet Kyle McKittrick"
       ],
-      "reward": "Focus boost or a $5,000 bounty",
+      "reward": "A hug, or a $5,000 bounty",
       "lang": "en",
       "captions": "reels/red-hulk.en.srt"
     },
@@ -912,7 +912,7 @@
         "Manejá a la granja McKittrick, Frogswater",
         "Conocé a Kyle McKittrick"
       ],
-      "reward": "Mejora de Concentración o $5.000 de recompensa",
+      "reward": "Un abrazo, o $5.000 de recompensa",
       "lang": "es",
       "twin": "reels/red-hulk.en.mp4",
       "captions": "reels/red-hulk.es.srt"
@@ -930,12 +930,12 @@
       "publish_at": null,
       "label": "Skunk Ape",
       "see": "The Skunk Ape, Leonida's Bigfoot",
-      "region": "Gullet Marsh",
+      "region": "Swamps near Hamlet",
       "steps": [
-        "Find the Skunk Ape flyers",
-        "Cross Gambit Bay",
-        "Go into the southern mangroves",
-        "Follow the strange noises"
+        "Find a 'Have you seen Skunk Ape?' flyer",
+        "There is one at Skeeter's bar, Hamlet",
+        "Go to the swamp south of Cottonmouth Lake",
+        "Follow the growls"
       ],
       "lang": "en",
       "captions": "reels/skunk-ape.en.srt"
@@ -953,12 +953,12 @@
       "publish_at": null,
       "label": "El Skunk Ape",
       "see": "El Skunk Ape, el Pie Grande de Leonida",
-      "region": "Gullet Marsh",
+      "region": "Pantanos cerca de Hamlet",
       "steps": [
-        "Buscá los carteles del Skunk Ape",
-        "Cruzá Gambit Bay",
-        "Entrá a los manglares del sur",
-        "Seguí los ruidos raros"
+        "Buscá un cartel 'Have you seen Skunk Ape?'",
+        "Hay uno en el bar Skeeter’s, en Hamlet",
+        "Andá al pantano al sur de Cottonmouth Lake",
+        "Seguí los gruñidos"
       ],
       "lang": "es",
       "twin": "reels/skunk-ape.en.mp4",
@@ -977,10 +977,10 @@
       "publish_at": null,
       "label": "The literal Easter egg",
       "see": "A painted egg nest and a short cutscene",
-      "region": "Vice City",
+      "region": "Vice-Dale County",
       "steps": [
-        "Find the tallest TV/radio tower in Vice City",
-        "Climb all the way to the top",
+        "Find the tallest radio tower, north of Hamlet",
+        "Climb to the top (5 to 8 minutes)",
         "Grab a painted egg from the nest",
         "Throw it off the ledge"
       ],
@@ -1000,10 +1000,10 @@
       "publish_at": null,
       "label": "El huevo de Pascua literal",
       "see": "Un nido de huevos pintados y una escena corta",
-      "region": "Vice City",
+      "region": "Condado de Vice-Dale",
       "steps": [
-        "Buscá la torre de TV/radio más alta de Vice City",
-        "Subí hasta arriba de todo",
+        "Buscá la torre de radio más alta, al norte de Hamlet",
+        "Subí hasta arriba (de 5 a 8 minutos)",
         "Agarrá un huevo pintado del nido",
         "Tiralo desde el borde"
       ],
@@ -1119,13 +1119,13 @@
       "video_id": null,
       "publish_at": null,
       "label": "Ninja Turtles sewer",
-      "see": "Four box turtles in glowing green water",
+      "see": "Four turtles in glowing green water",
       "region": "Millport",
       "steps": [
-        "Drive north of Millport to Tallaloko Dam",
-        "Find the pumping channel",
-        "Scan the green ooze with WAiNK",
-        "Come back at night"
+        "Go just north of Millport, to the Tallaloko Dam drains",
+        "Find the concrete storm drain",
+        "Go after 22:00",
+        "Scan the green ooze with WAiNK"
       ],
       "lang": "en",
       "captions": "reels/ninja-turtles.en.srt"
@@ -1142,13 +1142,13 @@
       "video_id": null,
       "publish_at": null,
       "label": "La alcantarilla de las Tortugas Ninja",
-      "see": "Cuatro tortugas de caja en agua verde brillante",
+      "see": "Cuatro tortugas en agua verde brillante",
       "region": "Millport",
       "steps": [
-        "Manejá al norte de Millport hasta la represa Tallaloko",
-        "Buscá el canal de bombeo",
-        "Escaneá el líquido verde con WAiNK",
-        "Volvé de noche"
+        "Andá al norte de Millport, a los desagües de Tallaloko",
+        "Buscá el desagüe de hormigón",
+        "Andá después de las 22:00",
+        "Escaneá el líquido verde con WAiNK"
       ],
       "lang": "es",
       "twin": "reels/ninja-turtles.en.mp4",
