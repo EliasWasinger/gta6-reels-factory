@@ -1278,6 +1278,34 @@
       "label": "POV: te atrapan despierto a medianoche 💀",
       "lang": "es",
       "twin": "reels/granny-tower-defense-en.mp4"
+    },
+    {
+      "kernel": "long",
+      "series": "long",
+      "file": "secrets-15.en.mp4",
+      "source": "data/long_eggs.json",
+      "lang": "en",
+      "format": "long",
+      "duration": 482.7,
+      "status": "scheduled",
+      "video_id": "68_pSmSOHO4",
+      "publish_at": "2026-12-25T18:31:41Z",
+      "title": "15 GTA 6 Secrets and Easter Eggs: Where They Are and How to Trigger Them",
+      "uploaded_at": "2026-12-25T18:31:41Z"
+    },
+    {
+      "kernel": "long",
+      "series": "long",
+      "file": "secrets-15.es.mp4",
+      "source": "data/long_eggs.json",
+      "lang": "es",
+      "format": "long",
+      "duration": 583.3,
+      "status": "scheduled",
+      "video_id": "X6UD4SLbVlE",
+      "publish_at": "2026-12-25T18:31:48Z",
+      "title": "15 secretos y easter eggs de GTA 6: dónde están y cómo activarlos",
+      "uploaded_at": "2026-12-25T18:31:48Z"
     }
   ]
 }
