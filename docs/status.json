@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-25T19:17:56Z",
+  "updated": "2026-12-25T23:33:46Z",
   "published_today": [
     {
-      "title": "GTA 6 crash #3 💥 worst lane change ever",
-      "url": "https://youtu.be/1P1oXu35Hb0",
+      "title": "GTA 6 vs GTA 5 #2 👀 look at the lighting",
+      "url": "https://youtu.be/pcUYDbx4E_U",
       "privacy": "public",
       "format": "Short"
     },
@@ -14,8 +14,8 @@
       "format": "Short"
     },
     {
-      "title": "POV: robaste el huevo equivocado 💀",
-      "url": "https://youtu.be/uDedueCYZj4",
+      "title": "POV: you asked your chicken for help 💀",
+      "url": "https://youtu.be/mmYT0uxlKLk",
       "privacy": "public",
       "format": "Short"
     },
@@ -33,16 +33,6 @@
     }
   ],
   "scheduled_next": [
-    {
-      "title": "POV: you asked your chicken for help 💀",
-      "url": "https://youtu.be/mmYT0uxlKLk",
-      "publish_at": "2026-12-25T20:00:00Z"
-    },
-    {
-      "title": "GTA 6 vs GTA 5 #2 👀 look at the lighting",
-      "url": "https://youtu.be/pcUYDbx4E_U",
-      "publish_at": "2026-12-25T23:00:00Z"
-    },
     {
       "title": "Cómo encontrar: El búnker del presidente Russo en GTA 6",
       "url": "https://youtu.be/KMopZrlVtzY",
@@ -62,27 +52,37 @@
       "title": "GTA 6 secret: The Final Flush 👀",
       "url": "https://youtu.be/8nhkNVb7x3w",
       "publish_at": "2026-12-27T16:00:00Z"
+    },
+    {
+      "title": "POV: going on a super dramatic errand 💀",
+      "url": "https://youtu.be/sa8N4giO9Uw",
+      "publish_at": "2026-12-27T20:00:00Z"
+    },
+    {
+      "title": "GTA 6 vs GTA 5 #3: which one wins?",
+      "url": "https://youtu.be/iEfS6mzhNRA",
+      "publish_at": "2026-12-27T23:00:00Z"
     }
   ],
   "pending": {
     "long": 0,
-    "short": 58
+    "short": 56
   },
   "pending_by_series": {
     "crash": 26,
-    "vs": 3,
+    "vs": 2,
     "eggs": 12,
     "eggs-es": 13,
-    "blocky": 2,
+    "blocky": 1,
     "blocky-es": 2
   },
-  "uploaded_total": 17,
+  "uploaded_total": 19,
   "missing": 0,
   "notes": [],
   "stats": {
     "subscriberCount": 0,
     "viewCount": 74,
-    "videoCount": 11
+    "videoCount": 13
   },
   "video_problems": []
 }

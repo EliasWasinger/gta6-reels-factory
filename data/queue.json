@@ -403,9 +403,11 @@
       "crash_at": 802.95,
       "duration": 9.8,
       "score": 9.9,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null
+      "status": "scheduled",
+      "video_id": "iEfS6mzhNRA",
+      "publish_at": "2026-12-27T23:00:00Z",
+      "title": "GTA 6 vs GTA 5 #3: which one wins?",
+      "uploaded_at": "2026-12-25T23:33:37Z"
     },
     {
       "kernel": "gta6-vs",
@@ -1229,11 +1231,13 @@
       "crash_at": 0,
       "duration": 17.4,
       "score": -2,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "sa8N4giO9Uw",
+      "publish_at": "2026-12-27T20:00:00Z",
       "label": "POV: going on a super dramatic errand 💀",
-      "lang": "en"
+      "lang": "en",
+      "title": "POV: going on a super dramatic errand 💀",
+      "uploaded_at": "2026-12-25T23:33:43Z"
     },
     {
       "kernel": "blocky",
