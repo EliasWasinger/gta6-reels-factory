@@ -1,0 +1,62 @@
+# Publishes a long video already rendered and reviewed: takes the artifacts of a render-long run and uploads them.
+name: publish-long
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "The render-long run whose videos were approved"
+        required: true
+      name:
+        description: "Base name of the video"
+        default: "secrets-15"
+      dry_run:
+        description: "Only print titles and descriptions"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: daily-shorts   # both write data/queue.json
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      RUN_ID: ${{ inputs.run_id }}
+      NAME: ${{ inputs.name }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q "google-api-python-client>=2.160.0,<3.0.0"
+      - name: Fetch the approved videos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$NAME" =~ ^[a-z0-9-]+$ ]] || { echo "bad input"; exit 1; }
+          gh run download "$RUN_ID" -D dl && mkdir long && mv dl/*/* long/ && ls -la long
+      - name: Publish
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          DRY=""; [ "$DRY_RUN" = "true" ] && DRY="--dry-run"
+          python scripts/upload_long.py long "$NAME" $DRY
+      - name: Commit the queue
+        if: always() && env.DRY_RUN != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/queue.json docs/status.json
+          git diff --cached --quiet || { git commit -m "chore: long video published [skip ci]"; git pull --rebase --autostash -q; git push; }

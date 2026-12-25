@@ -437,7 +437,7 @@ def write_status(notes):
     status = {
         "updated": stamp,
         "published_today": [{"title": i.get("title", i["file"]), "url": f"https://youtu.be/{i['video_id']}",
-                             "privacy": "public", "format": "Short"} for i in went_public],
+                             "privacy": "public", "format": i.get("format", "Short")} for i in went_public],
         "scheduled_next": [{"title": i.get("title", i["file"]), "url": f"https://youtu.be/{i['video_id']}",
                             "publish_at": i["publish_at"]} for i in upcoming],
         "pending": {"long": 0, "short": sum(1 for i in q["items"] if i["status"] == "pending")},
