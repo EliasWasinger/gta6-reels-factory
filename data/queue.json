@@ -543,9 +543,9 @@
       "crash_at": 0,
       "duration": 27,
       "score": 2,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "8nhkNVb7x3w",
+      "publish_at": "2026-12-27T16:00:00Z",
       "label": "The Final Flush",
       "see": "A strange quest with Dr. Merle",
       "region": "Corsair Key",
@@ -557,7 +557,9 @@
       ],
       "reward": "Permanent max Stamina",
       "lang": "en",
-      "captions": "reels/final-flush.en.srt"
+      "captions": "reels/final-flush.en.srt",
+      "title": "GTA 6 secret: The Final Flush 👀",
+      "uploaded_at": "2026-12-25T17:24:14Z"
     },
     {
       "kernel": "gta6-eggs",

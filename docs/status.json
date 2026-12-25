@@ -1,9 +1,15 @@
 {
-  "updated": "2026-12-25T07:39:07Z",
+  "updated": "2026-12-25T17:24:18Z",
   "published_today": [
     {
       "title": "GTA 6 crash #3 💥 worst lane change ever",
       "url": "https://youtu.be/1P1oXu35Hb0",
+      "privacy": "public",
+      "format": "Short"
+    },
+    {
+      "title": "How to find the President Russo bunker chain in GTA 6",
+      "url": "https://youtu.be/X6P-hhJ_czE",
       "privacy": "public",
       "format": "Short"
     },
@@ -15,11 +21,6 @@
     }
   ],
   "scheduled_next": [
-    {
-      "title": "How to find the President Russo bunker chain in GTA 6",
-      "url": "https://youtu.be/X6P-hhJ_czE",
-      "publish_at": "2026-12-25T16:00:00Z"
-    },
     {
       "title": "POV: you asked your chicken for help 💀",
       "url": "https://youtu.be/mmYT0uxlKLk",
@@ -44,27 +45,32 @@
       "title": "the hit at the end | GTA 6 crash #4",
       "url": "https://youtu.be/rtLNo3-xFjQ",
       "publish_at": "2026-12-26T23:00:00Z"
+    },
+    {
+      "title": "GTA 6 secret: The Final Flush 👀",
+      "url": "https://youtu.be/8nhkNVb7x3w",
+      "publish_at": "2026-12-27T16:00:00Z"
     }
   ],
   "pending": {
     "long": 0,
-    "short": 59
+    "short": 58
   },
   "pending_by_series": {
     "crash": 26,
     "vs": 3,
-    "eggs": 13,
+    "eggs": 12,
     "eggs-es": 13,
     "blocky": 2,
     "blocky-es": 2
   },
-  "uploaded_total": 14,
+  "uploaded_total": 15,
   "missing": 0,
   "notes": [],
   "stats": {
     "subscriberCount": 0,
-    "viewCount": 61,
-    "videoCount": 8
+    "viewCount": 74,
+    "videoCount": 9
   },
   "video_problems": []
 }
