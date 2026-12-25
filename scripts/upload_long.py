@@ -58,6 +58,7 @@ def main():
         item = next((i for i in q["items"] if i["kernel"] == "long" and i["file"] == file), None)
         if item and item["status"] == "scheduled":
             print(f"[skip] already public: https://youtu.be/{item['video_id']}")
+            extras(yt, item["video_id"], stem, lang, only="thumbnail")   # running again sets a thumbnail that was refused
             continue
         s = U.SERIES[TEXT[lang]["series"]]
         if not item:
@@ -80,7 +81,7 @@ def main():
             U.save_queue(q)
             print(f"[youtube] uploaded, still private: https://youtu.be/{vid}")
         vid = item["video_id"]
-        extras(yt, vid, stem, lang, s)
+        extras(yt, vid, stem, lang)
         yt.videos().update(part="status", body={"id": vid, "status": {
             "privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
             "license": "youtube", "embeddable": True, "publicStatsViewable": True}}).execute()
@@ -92,7 +93,7 @@ def main():
         U.write_status([])
 
 
-def extras(yt, vid, stem, lang, s):
+def extras(yt, vid, stem, lang, only=None):
     """Subtitles, thumbnail and playlist: a failure here is reported but does not stop the video."""
     from googleapiclient.http import MediaFileUpload
 
@@ -103,6 +104,8 @@ def extras(yt, vid, stem, lang, s):
     for name, step in (("subtitles", lambda: U.add_captions(yt, vid, stem + ".srt", lang)),
                        ("thumbnail", lambda: yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(stem + ".jpg", mimetype="image/jpeg")).execute()),
                        ("playlist", playlist)):
+        if only and name != only:
+            continue
         try:
             step()
             print(f"[youtube] {name} added")
