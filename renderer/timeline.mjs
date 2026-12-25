@@ -10,7 +10,7 @@ const UI = {
   en: { kicker: "GTA 6", head: "secrets and easter eggs", label: "What you find", reward: "Reward", maptag: "Schematic map, not to scale. Not the game's map.",
     ill: "Our own illustration, not gameplay", closeBig: "Which one will you try first?", closeSmall: "Tell us in the comments" },
   es: { kicker: "GTA 6", head: "secretos y easter eggs", label: "Qué se encuentra", reward: "Recompensa", maptag: "Mapa esquemático, sin escala. No es el mapa del juego.",
-    ill: "Ilustración propia, no es gameplay", closeBig: "¿Cuál vas a probar primero?", closeSmall: "Contanos en los comentarios" },
+    ill: "Ilustración propia, no es gameplay", closeBig: "¿Cuál será el primero en tu partida?", closeSmall: "Te leemos en los comentarios" },
 };
 const PART = 0.7;
 

@@ -50,7 +50,7 @@ for (const l of v.lines) { const s = sound(l.key), o = Math.round(l.at * SR); fo
 fs.writeFileSync(`${stem}.voice.raw`, Buffer.from(voice.buffer)); fs.writeFileSync(`${stem}.music.raw`, Buffer.from(music(n).buffer));
 const raw = (f) => ["-f", "f32le", "-ar", String(SR), "-ac", "1", "-i", f];
 await run([...raw(`${stem}.voice.raw`), ...raw(`${stem}.music.raw`), "-filter_complex",
-  "[0]loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[v];[1]loudnorm=I=-32:TP=-9,aresample=48000[m];[v][m]amix=inputs=2:normalize=0,alimiter=limit=0.85,pan=stereo|c0=c0|c1=c0", "-c:a", "aac", "-b:a", "192k", `${stem}.m4a`]);
+  "[0]loudnorm=I=-17.5:TP=-4:LRA=9,aresample=48000[v];[1]loudnorm=I=-34:TP=-9,aresample=48000[m];[v][m]amix=inputs=2:normalize=0,alimiter=limit=0.8:level=disabled,pan=stereo|c0=c0|c1=c0", "-c:a", "aac", "-b:a", "192k", `${stem}.m4a`]);
 
 // Frames in parallel: each worker draws its own stretch, then the stretches are joined without encoding again.
 const total = Math.round(v.duration * FPS), t0 = Date.now();

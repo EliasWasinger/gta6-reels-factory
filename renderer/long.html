@@ -101,7 +101,8 @@ async function setEgg(k) {
   $("#map .steps").innerHTML = e.steps.map((s, i) => `<div class="step"><b>${i + 1}</b>${highlight(s)}</div>`).join("");
   $("#find .label").textContent = C.ui.label; $("#find .what").textContent = e.see;
   $("#find .reward").innerHTML = e.reward ? `<span>${C.ui.reward}</span>${e.reward}` : ""; $("#find .reward").style.display = e.reward ? "" : "none";
-  buildMap(e); const box = $("#map svg rect"); box.setAttribute("fill-opacity", ".74"); box.setAttribute("stroke", "none"); $$("#bar i").forEach((b, i) => { b.className = i < k ? "done" : i === k ? "on" : ""; });
+  buildMap(e); const box = $("#map svg rect"); box.setAttribute("fill-opacity", ".74"); box.setAttribute("stroke", "none");
+  $$("#map svg > text").forEach((x) => { const b = x.getBBox(), dx = Math.max(0, 24 - b.x) - Math.max(0, b.x + b.width - 936); if (dx) x.setAttribute("x", +x.getAttribute("x") + dx); }); $$("#bar i").forEach((b, i) => { b.className = i < k ? "done" : i === k ? "on" : ""; });
   const im = [$("#card img"), $("#map img"), $("#find img")]; im.forEach((i) => { i.src = src(e); }); await Promise.all(im.map((i) => i.decode()));
 }
 
