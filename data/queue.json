@@ -1249,12 +1249,14 @@
       "crash_at": 0,
       "duration": 16.2,
       "score": -2,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "szZL2EBNGDg",
+      "publish_at": "2026-12-28T20:00:00Z",
       "label": "POV: haces drama para un mandado simple 💀",
       "lang": "es",
-      "twin": "reels/shinobi-errand-en.mp4"
+      "twin": "reels/shinobi-errand-en.mp4",
+      "title": "POV: haces drama para un mandado simple 💀",
+      "uploaded_at": "2026-12-26T23:00:01Z"
     },
     {
       "kernel": "blocky",

@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-26T18:01:40Z",
+  "updated": "2026-12-26T23:00:05Z",
   "published_today": [
     {
-      "title": "GTA 6 vs GTA 5 #2 👀 look at the lighting",
-      "url": "https://youtu.be/pcUYDbx4E_U",
+      "title": "the hit at the end | GTA 6 crash #4",
+      "url": "https://youtu.be/rtLNo3-xFjQ",
       "privacy": "public",
       "format": "Short"
     },
@@ -14,35 +14,13 @@
       "format": "Short"
     },
     {
-      "title": "POV: you asked your chicken for help 💀",
-      "url": "https://youtu.be/mmYT0uxlKLk",
+      "title": "POV: le pediste ayuda a tu gallina 💀",
+      "url": "https://youtu.be/tfaTT3T0ij8",
       "privacy": "public",
       "format": "Short"
-    },
-    {
-      "title": "15 GTA 6 Secrets and Easter Eggs: Where They Are and How to Trigger Them",
-      "url": "https://youtu.be/68_pSmSOHO4",
-      "privacy": "public",
-      "format": "long"
-    },
-    {
-      "title": "15 secretos y easter eggs de GTA 6: dónde están y cómo activarlos",
-      "url": "https://youtu.be/X6UD4SLbVlE",
-      "privacy": "public",
-      "format": "long"
     }
   ],
   "scheduled_next": [
-    {
-      "title": "POV: le pediste ayuda a tu gallina 💀",
-      "url": "https://youtu.be/tfaTT3T0ij8",
-      "publish_at": "2026-12-26T20:00:00Z"
-    },
-    {
-      "title": "the hit at the end | GTA 6 crash #4",
-      "url": "https://youtu.be/rtLNo3-xFjQ",
-      "publish_at": "2026-12-26T23:00:00Z"
-    },
     {
       "title": "GTA 6 secret: The Final Flush 👀",
       "url": "https://youtu.be/8nhkNVb7x3w",
@@ -62,11 +40,16 @@
       "title": "Secreto de GTA 6: La descarga final 👀",
       "url": "https://youtu.be/xtAEotDaq_k",
       "publish_at": "2026-12-28T16:00:00Z"
+    },
+    {
+      "title": "POV: haces drama para un mandado simple 💀",
+      "url": "https://youtu.be/szZL2EBNGDg",
+      "publish_at": "2026-12-28T20:00:00Z"
     }
   ],
   "pending": {
     "long": 0,
-    "short": 55
+    "short": 54
   },
   "pending_by_series": {
     "crash": 26,
@@ -74,15 +57,15 @@
     "eggs": 12,
     "eggs-es": 12,
     "blocky": 1,
-    "blocky-es": 2
+    "blocky-es": 1
   },
-  "uploaded_total": 20,
+  "uploaded_total": 21,
   "missing": 0,
   "notes": [],
   "stats": {
     "subscriberCount": 0,
     "viewCount": 134,
-    "videoCount": 14
+    "videoCount": 15
   },
   "video_problems": []
 }
