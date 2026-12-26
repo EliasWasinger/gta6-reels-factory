@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T07:13:35Z",
+  "updated": "2026-12-26T16:38:28Z",
   "published_today": [
     {
       "title": "GTA 6 vs GTA 5 #2 👀 look at the lighting",
@@ -8,8 +8,8 @@
       "format": "Short"
     },
     {
-      "title": "How to find the President Russo bunker chain in GTA 6",
-      "url": "https://youtu.be/X6P-hhJ_czE",
+      "title": "Cómo encontrar: El búnker del presidente Russo en GTA 6",
+      "url": "https://youtu.be/KMopZrlVtzY",
       "privacy": "public",
       "format": "Short"
     },
@@ -34,11 +34,6 @@
   ],
   "scheduled_next": [
     {
-      "title": "Cómo encontrar: El búnker del presidente Russo en GTA 6",
-      "url": "https://youtu.be/KMopZrlVtzY",
-      "publish_at": "2026-12-26T16:00:00Z"
-    },
-    {
       "title": "POV: le pediste ayuda a tu gallina 💀",
       "url": "https://youtu.be/tfaTT3T0ij8",
       "publish_at": "2026-12-26T20:00:00Z"
@@ -62,27 +57,32 @@
       "title": "GTA 6 vs GTA 5 #3: which one wins?",
       "url": "https://youtu.be/iEfS6mzhNRA",
       "publish_at": "2026-12-27T23:00:00Z"
+    },
+    {
+      "title": "Secreto de GTA 6: La descarga final 👀",
+      "url": "https://youtu.be/xtAEotDaq_k",
+      "publish_at": "2026-12-28T16:00:00Z"
     }
   ],
   "pending": {
     "long": 0,
-    "short": 56
+    "short": 55
   },
   "pending_by_series": {
     "crash": 26,
     "vs": 2,
     "eggs": 12,
-    "eggs-es": 13,
+    "eggs-es": 12,
     "blocky": 1,
     "blocky-es": 2
   },
-  "uploaded_total": 19,
+  "uploaded_total": 20,
   "missing": 0,
   "notes": [],
   "stats": {
     "subscriberCount": 0,
-    "viewCount": 109,
-    "videoCount": 13
+    "viewCount": 134,
+    "videoCount": 14
   },
   "video_problems": []
 }

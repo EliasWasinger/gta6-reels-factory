@@ -571,9 +571,9 @@
       "crash_at": 0,
       "duration": 27,
       "score": 2,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "xtAEotDaq_k",
+      "publish_at": "2026-12-28T16:00:00Z",
       "label": "La descarga final",
       "see": "Una misión rara con el Dr. Merle",
       "region": "Corsair Key",
@@ -586,7 +586,9 @@
       "reward": "Resistencia máxima permanente",
       "lang": "es",
       "twin": "reels/final-flush.en.mp4",
-      "captions": "reels/final-flush.es.srt"
+      "captions": "reels/final-flush.es.srt",
+      "title": "Secreto de GTA 6: La descarga final 👀",
+      "uploaded_at": "2026-12-26T16:38:23Z"
     },
     {
       "kernel": "gta6-eggs",
