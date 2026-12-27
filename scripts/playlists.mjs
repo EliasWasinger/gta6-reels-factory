@@ -27,7 +27,8 @@ const ids = await itemsOf(ch.contentDetails.relatedPlaylists.uploads), videos = 
 for (let k = 0; k < ids.length; k += 50)
   for (const v of (await call("GET", `${API}/videos?part=snippet,status,statistics,contentDetails&id=${ids.slice(k, k + 50).join(",")}`, null, "videos.list")).items) {
     const title = v.snippet.title, len = seconds(v.contentDetails.duration);
-    videos.push({ id: v.id, title, lang: (v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage || "").slice(0, 2), views: Number(v.statistics?.viewCount || 0), short: /#shorts/i.test(title) || (!!cfg.short_by_length && len <= 180),
+    videos.push({ id: v.id, title, lang: cfg.spanish_titles && new RegExp(cfg.spanish_titles, "iu").test(title) ? "es" : (v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage || "").slice(0, 2), // spanish_titles: videos uploaded with the wrong language
+      views: Number(v.statistics?.viewCount || 0), short: /#shorts/i.test(title) || (!!cfg.short_by_length && len <= 180),
       state: v.status.privacyStatus === "public" ? "public" : v.status.publishAt ? "scheduled" : "hidden" });
   }
 const mine = await all("playlists?part=snippet,status&mine=true", "playlists.list");

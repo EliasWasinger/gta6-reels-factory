@@ -1,5 +1,5 @@
 {
- "max_adds": 15,
+ "max_adds": 30,
  "short_by_length": true,
  "show": [],
  "playlists": [
@@ -41,5 +41,6 @@
    "match": "^POV",
    "only_lang": "es"
   }
- ]
+ ],
+ "spanish_titles": "^cómo "
 }
