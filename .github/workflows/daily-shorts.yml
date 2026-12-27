@@ -102,5 +102,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in data/queue.json docs/status.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || { git commit -m "chore: update Shorts queue and status [skip ci]"; git pull --rebase --autostash -q; git push; }
+      - name: Complete the playlists
+        if: env.DRY_RUN != 'true'
+        continue-on-error: true # the videos are already up; what is missing is added by the next run
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node scripts/playlists.mjs sync
       - name: Fail if Kaggle gave no crash reels
         run: test -f kout/gta6-reels/manifest.json || { echo "::error::no crash manifest in the Kaggle output"; exit 1; }

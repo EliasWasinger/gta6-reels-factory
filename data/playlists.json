@@ -1,0 +1,41 @@
+{
+ "max_adds": 15,
+ "short_by_length": true,
+ "show": [],
+ "playlists": [
+  {
+   "title": "GTA 6 Marathon · Crashes, Secrets and GTA 5 Comparisons",
+   "lang": "en",
+   "description": "All our GTA 6 videos in English in one playlist: crashes with raw game sound, easter eggs and how to find them, and side by side comparisons with GTA 5.",
+   "match": "GTA 6",
+   "not": "de GTA 6|cómo"
+  },
+  {
+   "title": "Gaming en español · Secretos de GTA 6 y comedia",
+   "lang": "es",
+   "description": "Todos nuestros videos en español en una sola lista: secretos y easter eggs de GTA 6 y comedia animada en mundos de bloques.",
+   "match": "de GTA 6|cómo.* en GTA 6|^(?!.*\\byou\\b)POV"
+  },
+  {
+   "title": "GTA 6 Easter Eggs",
+   "match": "easter egg|secret",
+   "not": "de GTA 6|cómo"
+  },
+  {
+   "title": "Easter eggs de GTA 6 (en español)",
+   "match": "de GTA 6|cómo.* en GTA 6"
+  },
+  {
+   "title": "GTA 6 vs GTA 5",
+   "match": "GTA 6 vs GTA 5"
+  },
+  {
+   "title": "Blocky Comedy",
+   "match": "^POV.*\\byou\\b"
+  },
+  {
+   "title": "Comedia en bloques (en español)",
+   "match": "^(?!.*\\byou\\b)POV"
+  }
+ ]
+}
