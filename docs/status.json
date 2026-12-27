@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T14:34:12Z",
+  "updated": "2026-12-27T17:06:05Z",
   "published_today": [
     {
       "title": "the hit at the end | GTA 6 crash #4",
@@ -8,8 +8,8 @@
       "format": "Short"
     },
     {
-      "title": "Cómo encontrar: El búnker del presidente Russo en GTA 6",
-      "url": "https://youtu.be/KMopZrlVtzY",
+      "title": "GTA 6 secret: The Final Flush 👀",
+      "url": "https://youtu.be/8nhkNVb7x3w",
       "privacy": "public",
       "format": "Short"
     },
@@ -21,11 +21,6 @@
     }
   ],
   "scheduled_next": [
-    {
-      "title": "GTA 6 secret: The Final Flush 👀",
-      "url": "https://youtu.be/8nhkNVb7x3w",
-      "publish_at": "2026-12-27T16:00:00Z"
-    },
     {
       "title": "POV: going on a super dramatic errand 💀",
       "url": "https://youtu.be/sa8N4giO9Uw",
@@ -54,10 +49,10 @@
   ],
   "pending": {
     "long": 0,
-    "short": 53
+    "short": 28
   },
   "pending_by_series": {
-    "crash": 25,
+    "crash": 0,
     "vs": 2,
     "eggs": 12,
     "eggs-es": 12,
@@ -69,8 +64,8 @@
   "notes": [],
   "stats": {
     "subscriberCount": 0,
-    "viewCount": 188,
-    "videoCount": 16
+    "viewCount": 213,
+    "videoCount": 17
   },
   "video_problems": []
 }
