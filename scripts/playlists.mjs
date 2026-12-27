@@ -27,7 +27,7 @@ const ids = await itemsOf(ch.contentDetails.relatedPlaylists.uploads), videos = 
 for (let k = 0; k < ids.length; k += 50)
   for (const v of (await call("GET", `${API}/videos?part=snippet,status,statistics,contentDetails&id=${ids.slice(k, k + 50).join(",")}`, null, "videos.list")).items) {
     const title = v.snippet.title, len = seconds(v.contentDetails.duration);
-    videos.push({ id: v.id, title, views: Number(v.statistics?.viewCount || 0), short: /#shorts/i.test(title) || (!!cfg.short_by_length && len <= 180),
+    videos.push({ id: v.id, title, lang: (v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage || "").slice(0, 2), views: Number(v.statistics?.viewCount || 0), short: /#shorts/i.test(title) || (!!cfg.short_by_length && len <= 180),
       state: v.status.privacyStatus === "public" ? "public" : v.status.publishAt ? "scheduled" : "hidden" });
   }
 const mine = await all("playlists?part=snippet,status&mine=true", "playlists.list");
@@ -52,12 +52,12 @@ if (cmd === "inspect") {
   }
   for (const r of cfg.playlists) {
     const yes = new RegExp(r.match, "iu"), no = r.not && new RegExp(r.not, "iu");
-    const want = videos.filter((v) => v.state !== "hidden" && yes.test(v.title) && !(no && no.test(v.title)) && (!r.format || (r.format === "short") === v.short))
+    const want = videos.filter((v) => v.state !== "hidden" && yes.test(v.title) && (!r.only_lang || r.only_lang === v.lang) && !(no && no.test(v.title)) && (!r.format || (r.format === "short") === v.short))
       .sort((a, b) => (r.long_first ? a.short - b.short : 0) || b.views - a.views);
     let p = mine.find((x) => x.snippet.title === r.title);
     const have = new Set(p ? await itemsOf(p.id) : []), add = want.filter((v) => !have.has(v.id));
     console.log(`- ${r.title}: ${have.size} in, ${add.length} to add${p ? "" : ", new playlist"}`);
-    if (dry) { add.forEach((v) => console.log(`    ${v.views} | ${v.state} | ${v.title}`)); continue; }
+    if (dry) { add.forEach((v) => console.log(`    ${v.views} | ${v.state} | ${v.lang || "no language"} | ${v.title}`)); continue; }
     if (!p && want.filter((v) => v.state === "public").length < 2) continue; // an almost empty playlist helps nobody
     if (!add.length) continue;
     if (!p) p = await call("POST", `${API}/playlists?part=snippet,status`, { snippet: { title: r.title, description: r.description, defaultLanguage: r.lang }, status: { privacyStatus: "public" } }, "playlists.insert");
