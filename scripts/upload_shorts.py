@@ -18,11 +18,11 @@ import time
 
 QUEUE = os.path.join(os.path.dirname(__file__), "..", "data", "queue.json")
 STATUS = os.path.join(os.path.dirname(__file__), "..", "docs", "status.json")
-# Owner, 2026-12-24: publish as many as possible a day. Two GTA 6 Shorts (13:00 and 20:00 in Argentina) keep the
-# reels for about a month; more would repeat formats too often (YouTube's inauthentic-content rule). Add slots to go faster.
+# Owner, 2026-12-27: one GTA 6 Short and one comedy a day. The crash clips (0-6 views each) are "paused" in the queue;
+# set them back to "pending" to resume. Add slots to go faster.
 # Two lanes: the GTA 6 series rotate in "gta6"; the owner-approved
 # original animations of blocky-shorts-factory have their own slot (17:00 in Argentina).
-LANES = {"gta6": ["16:00", "23:00"], "blocky": ["20:00"]}
+LANES = {"gta6": ["16:00"], "blocky": ["20:00"]}
 CHANNEL_ID = "UC9zsHza5WNtgZ1RkXn_oxSQ"   # guard: never upload with another channel's token (the name may change)
 DEFAULT_KERNEL = "gta6-reels"    # items queued before series existed
 MODE_SERIES = {"crash": "crash", "segments": "vs", "eggs": "eggs", "blocky": "blocky"}
