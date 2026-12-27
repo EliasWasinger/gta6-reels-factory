@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-27T20:37:37Z",
+  "updated": "2026-12-27T23:14:31Z",
   "published_today": [
     {
-      "title": "the hit at the end | GTA 6 crash #4",
-      "url": "https://youtu.be/rtLNo3-xFjQ",
+      "title": "GTA 6 vs GTA 5 #3: which one wins?",
+      "url": "https://youtu.be/iEfS6mzhNRA",
       "privacy": "public",
       "format": "Short"
     },
@@ -21,11 +21,6 @@
     }
   ],
   "scheduled_next": [
-    {
-      "title": "GTA 6 vs GTA 5 #3: which one wins?",
-      "url": "https://youtu.be/iEfS6mzhNRA",
-      "publish_at": "2026-12-27T23:00:00Z"
-    },
     {
       "title": "Secreto de GTA 6: La descarga final 👀",
       "url": "https://youtu.be/xtAEotDaq_k",
@@ -61,11 +56,8 @@
   },
   "uploaded_total": 23,
   "missing": 0,
-  "notes": [],
-  "stats": {
-    "subscriberCount": 0,
-    "viewCount": 213,
-    "videoCount": 18
-  },
-  "video_problems": []
+  "notes": [
+    "publish run failed: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?part=status&id=mL8wSbwsmg4%2Cb8sLowVOQfw%2C1P1oXu35Hb0%2CrtLNo3-xFjQ%2CwDFhLevq3k0%2C-DtMqSqDZt4%2CpcUYDbx4E_U%2CiEfS6mzhNRA%2C_EK0hPGNmz0%2CUXrsI6RIHkU%2CX6P-hhJ_czE%2CKMopZrlVtzY%2C8nhkNVb7x3w%2CxtAEotDaq_k%2CV3UNPDdtDoA%2CuDedueCYZj4%2CmmYT0uxlKLk%2CtfaTT3T0ij8%2Csa8N4giO9Uw%2CszZL2EBNGDg%2CByOYdjD1NjE%2C68_pSmSOHO4%2CX6UD4SLbVlE&alt=json returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">",
+    "channel statistics failed: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/channels?part=statistics&mine=true&alt=json returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">"
+  ]
 }
