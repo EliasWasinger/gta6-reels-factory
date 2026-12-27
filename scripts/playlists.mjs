@@ -1,12 +1,17 @@
 // Marathon playlists: groups the channel's videos so viewers keep watching (same file in every channel repo, rules in data/playlists.json).
 //   node scripts/playlists.mjs inspect        real state: every playlist, its privacy and the videos in no playlist
 //   node scripts/playlists.mjs sync [--dry]   creates the playlists of the config, adds what is missing, shows the ones listed in "show"
+// sync also puts a "keep watching" link to the playlist in the description of every long video. Shorts are left out: YouTube does not
+// make links in Shorts descriptions clickable (support.google.com/youtube/answer/13748639).
 // It never deletes playlists or takes videos out. Private videos without a release time are left out: somebody hid them.
 // A playlist starts with its most viewed videos; later ones go to the end. Every added video costs 50 of the 10,000 daily API units.
 import fs from "node:fs";
 import { API, call, hasCredentials } from "./lib/youtube.mjs";
 
 const cmd = process.argv[2] || "inspect", dry = process.argv.includes("--dry");
+// The budget is new at 08:00 UTC and often gone by night: scheduled runs work on playlists only until 18:00, so evening uploads keep their share.
+const hour = new Date().getUTCHours();
+if (process.env.GITHUB_EVENT_NAME === "schedule" && (hour < 8 || hour >= 18)) { console.log("Playlists wait for the morning: the API budget is kept for uploads."); process.exit(0); }
 if (!hasCredentials()) { console.error("YouTube secrets are missing."); process.exit(1); }
 const cfg = fs.existsSync("data/playlists.json") ? JSON.parse(fs.readFileSync("data/playlists.json", "utf8")) : { playlists: [] };
 let budget = Number(process.env.MAX_ADDS || cfg.max_adds || 60);
@@ -29,7 +34,7 @@ const ids = await itemsOf(ch.contentDetails.relatedPlaylists.uploads), videos = 
 for (let k = 0; k < ids.length; k += 50)
   for (const v of (await call("GET", `${API}/videos?part=snippet,status,statistics,contentDetails&id=${ids.slice(k, k + 50).join(",")}`, null, "videos.list")).items) {
     const title = v.snippet.title, len = seconds(v.contentDetails.duration);
-    videos.push({ id: v.id, title, lang: cfg.spanish_titles && new RegExp(cfg.spanish_titles, "iu").test(title) ? "es" : (v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage || "").slice(0, 2), // spanish_titles: videos uploaded with the wrong language
+    videos.push({ id: v.id, title, snippet: v.snippet, lang: cfg.spanish_titles && new RegExp(cfg.spanish_titles, "iu").test(title) ? "es" : (v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage || "").slice(0, 2), // spanish_titles: videos uploaded with the wrong language
       views: Number(v.statistics?.viewCount || 0), short: /#shorts/i.test(title) || (!!cfg.short_by_length && len <= 180),
       state: v.status.privacyStatus === "public" ? "public" : v.status.publishAt ? "scheduled" : "hidden" });
   }
@@ -71,4 +76,27 @@ if (cmd === "inspect") {
     console.log(`  https://www.youtube.com/playlist?list=${p.id}`);
     if (budget <= 0) break;
   }
+  // Links: the first public playlist of the config that holds the video and at least one more public video.
+  const byId = new Map(videos.map((v) => [v.id, v])), done = new Set(), fresh = await all("playlists?part=snippet,status&mine=true", "playlists.list");
+  let left = 0;
+  for (const title of new Set([...cfg.playlists.map((r) => r.title), ...(cfg.show || [])])) {
+    const p = fresh.find((x) => x.snippet.title === title && x.status.privacyStatus === "public");
+    if (!p) continue;
+    const inside = (await itemsOf(p.id)).map((i) => byId.get(i)).filter(Boolean);
+    if (inside.filter((v) => v.state === "public").length < 2) continue;
+    for (const v of inside.filter((x) => !x.short && x.state !== "hidden").sort((a, b) => b.views - a.views)) {
+      if (done.has(v.id)) continue;
+      done.add(v.id);
+      const s = v.snippet, old = s.description || "";
+      if (/[?&]list=PL/.test(old)) continue;
+      const [first, ...rest] = old.split("\n\n"), description = [first, `▶ ${v.lang === "es" ? "Sigue viendo" : "Keep watching"}: https://www.youtube.com/playlist?list=${p.id}`, ...rest].join("\n\n");
+      if (Buffer.byteLength(description) > 5000) { console.log(`- no room for the link: ${v.title}`); continue; }
+      if (dry || budget-- <= 0) { left++; if (dry) console.log(`- [dry] link to "${title}" in: ${v.title}`); continue; }
+      const snippet = { title: s.title, description, categoryId: s.categoryId, tags: s.tags || [] };
+      for (const k of ["defaultLanguage", "defaultAudioLanguage"]) if (s[k]) snippet[k] = s[k];
+      await call("PUT", `${API}/videos?part=snippet`, { id: v.id, snippet }, "videos.update");
+      console.log(`- link to "${title}" added: ${v.title}`);
+    }
+  }
+  console.log(`Links: ${left} left`);
 }
