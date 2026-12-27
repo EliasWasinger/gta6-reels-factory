@@ -1268,11 +1268,13 @@
       "crash_at": 0,
       "duration": 20.5,
       "score": -3,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "ByOYdjD1NjE",
+      "publish_at": "2026-12-29T20:00:00Z",
       "label": "POV: getting caught past your bedtime 💀",
-      "lang": "en"
+      "lang": "en",
+      "title": "POV: getting caught past your bedtime 💀",
+      "uploaded_at": "2026-12-27T20:37:34Z"
     },
     {
       "kernel": "blocky",
@@ -1316,6 +1318,35 @@
       "publish_at": "2026-12-25T18:31:48Z",
       "title": "15 secretos y easter eggs de GTA 6: dónde están y cómo activarlos",
       "uploaded_at": "2026-12-25T18:31:48Z"
+    },
+    {
+      "kernel": "blocky",
+      "series": "blocky",
+      "file": "reels/kebab-cookie-en.mp4",
+      "source": "blocky-shorts-factory",
+      "crash_at": 0,
+      "duration": 20.3,
+      "score": -4,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null,
+      "label": "POV: you rob the most secured mansion 💀",
+      "lang": "en"
+    },
+    {
+      "kernel": "blocky",
+      "series": "blocky-es",
+      "file": "reels/kebab-cookie-es.mp4",
+      "source": "blocky-shorts-factory",
+      "crash_at": 0,
+      "duration": 19.7,
+      "score": -4,
+      "status": "pending",
+      "video_id": null,
+      "publish_at": null,
+      "label": "POV: robas la mansión más blindada 💀",
+      "lang": "es",
+      "twin": "reels/kebab-cookie-en.mp4"
     }
   ]
 }
