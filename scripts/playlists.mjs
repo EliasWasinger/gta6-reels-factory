@@ -19,6 +19,8 @@ async function all(path, what) {
   } while (page);
   return items;
 }
+// All the channels share one daily API budget (reset 08:00 UTC): when it is used up, stop quietly; the next run goes on from here.
+process.on("uncaughtException", (e) => { const q = /quota/i.test(e.message); console.log(q ? "::warning::the daily YouTube API budget is used up; the next run adds the rest" : `::error::${e.message.slice(0, 300)}`); process.exit(q ? 0 : 1); });
 const seconds = (d) => { const m = /(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d || "") || []; return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0); };
 const itemsOf = async (id) => (await all(`playlistItems?part=contentDetails&playlistId=${id}`, "playlistItems.list")).map((x) => x.contentDetails.videoId);
 
