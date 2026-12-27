@@ -11,7 +11,7 @@ import { API, call, hasCredentials } from "./lib/youtube.mjs";
 const cmd = process.argv[2] || "inspect", dry = process.argv.includes("--dry");
 // The budget is new at 08:00 UTC and often gone by night: scheduled runs work on playlists only until 18:00, so evening uploads keep their share.
 const hour = new Date().getUTCHours();
-if (process.env.GITHUB_EVENT_NAME === "schedule" && (hour < 8 || hour >= 18)) { console.log("Playlists wait for the morning: the API budget is kept for uploads."); process.exit(0); }
+if (process.env.GITHUB_EVENT_NAME !== "workflow_dispatch" && process.env.GITHUB_ACTIONS && (hour < 8 || hour >= 18)) { console.log("Playlists wait for the morning: the API budget is kept for uploads."); process.exit(0); }
 if (!hasCredentials()) { console.error("YouTube secrets are missing."); process.exit(1); }
 const cfg = fs.existsSync("data/playlists.json") ? JSON.parse(fs.readFileSync("data/playlists.json", "utf8")) : { playlists: [] };
 let budget = Number(process.env.MAX_ADDS || cfg.max_adds || 60);
@@ -61,7 +61,7 @@ if (cmd === "inspect") {
   for (const r of cfg.playlists) {
     const yes = new RegExp(r.match, "iu"), no = r.not && new RegExp(r.not, "iu");
     const want = videos.filter((v) => v.state !== "hidden" && yes.test(v.title) && (!r.only_lang || r.only_lang === v.lang) && !(no && no.test(v.title)) && (!r.format || (r.format === "short") === v.short))
-      .sort((a, b) => (r.long_first ? a.short - b.short : 0) || b.views - a.views);
+      .sort((a, b) => r.order === "title" ? a.title.localeCompare(b.title) : b.views - a.views);
     let p = mine.find((x) => x.snippet.title === r.title);
     const have = new Set(p ? await itemsOf(p.id) : []), add = want.filter((v) => !have.has(v.id));
     console.log(`- ${r.title}: ${have.size} in, ${add.length} to add${p ? "" : ", new playlist"}`);
@@ -79,7 +79,7 @@ if (cmd === "inspect") {
   // Links: the first public playlist of the config that holds the video and at least one more public video.
   const byId = new Map(videos.map((v) => [v.id, v])), done = new Set(), fresh = await all("playlists?part=snippet,status&mine=true", "playlists.list");
   let left = 0;
-  for (const title of new Set([...cfg.playlists.map((r) => r.title), ...(cfg.show || [])])) {
+  if (!cfg.no_links) for (const title of new Set([...cfg.playlists.map((r) => r.title), ...(cfg.show || [])])) {
     const p = fresh.find((x) => x.snippet.title === title && x.status.privacyStatus === "public");
     if (!p) continue;
     const inside = (await itemsOf(p.id)).map((i) => byId.get(i)).filter(Boolean);
