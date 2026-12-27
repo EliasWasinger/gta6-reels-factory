@@ -63,11 +63,13 @@
       "crash_at": 311.77,
       "duration": 12.6,
       "score": 51.76,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "wDFhLevq3k0",
+      "publish_at": "2026-12-28T23:00:00Z",
       "kernel": "gta6-reels",
-      "series": "crash"
+      "series": "crash",
+      "title": "GTA 6 car crash #5: wait for it",
+      "uploaded_at": "2026-12-27T07:07:30Z"
     },
     {
       "file": "reels/gta-6-car-crash-compilation_11_t04m50s.mp4",
