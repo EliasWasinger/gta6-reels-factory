@@ -1,0 +1,17 @@
+name: Playlists
+# Shows the real state of the playlists, or builds the marathon playlists of data/playlists.json. Only the owner can dispatch.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "inspect = read only; dry = show what sync would do; sync = create and fill", type: choice, options: [inspect, dry, sync], default: inspect }
+permissions: { contents: read }
+jobs:
+  playlists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: case "$MODE" in inspect) node scripts/playlists.mjs inspect ;; dry) node scripts/playlists.mjs sync --dry ;; sync) node scripts/playlists.mjs sync ;; esac
+        env: { MODE: "${{ inputs.mode }}", YOUTUBE_CLIENT_ID: "${{ secrets.YOUTUBE_CLIENT_ID }}", YOUTUBE_CLIENT_SECRET: "${{ secrets.YOUTUBE_CLIENT_SECRET }}", YOUTUBE_REFRESH_TOKEN: "${{ secrets.YOUTUBE_REFRESH_TOKEN }}" }

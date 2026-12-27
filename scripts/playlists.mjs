@@ -1,0 +1,71 @@
+// Marathon playlists: groups the channel's videos so viewers keep watching (same file in every channel repo, rules in data/playlists.json).
+//   node scripts/playlists.mjs inspect        real state: every playlist, its privacy and the videos in no playlist
+//   node scripts/playlists.mjs sync [--dry]   creates the playlists of the config, adds what is missing, shows the ones listed in "show"
+// It never deletes playlists or takes videos out. Private videos without a release time are left out: somebody hid them.
+// A playlist starts with its most viewed videos; later ones go to the end. Every added video costs 50 of the 10,000 daily API units.
+import fs from "node:fs";
+import { API, call, hasCredentials } from "./lib/youtube.mjs";
+
+const cmd = process.argv[2] || "inspect", dry = process.argv.includes("--dry");
+if (!hasCredentials()) { console.error("YouTube secrets are missing."); process.exit(1); }
+const cfg = fs.existsSync("data/playlists.json") ? JSON.parse(fs.readFileSync("data/playlists.json", "utf8")) : { playlists: [] };
+let budget = Number(process.env.MAX_ADDS || cfg.max_adds || 60);
+
+async function all(path, what) {
+  let page = "", items = [];
+  do {
+    const j = await call("GET", `${API}/${path}&maxResults=50${page ? "&pageToken=" + page : ""}`, null, what);
+    items = items.concat(j.items || []); page = j.nextPageToken || "";
+  } while (page);
+  return items;
+}
+const seconds = (d) => { const m = /(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d || "") || []; return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0); };
+const itemsOf = async (id) => (await all(`playlistItems?part=contentDetails&playlistId=${id}`, "playlistItems.list")).map((x) => x.contentDetails.videoId);
+
+const ch = (await call("GET", `${API}/channels?part=snippet,contentDetails&mine=true`, null, "channels.list")).items[0];
+const ids = await itemsOf(ch.contentDetails.relatedPlaylists.uploads), videos = [];
+for (let k = 0; k < ids.length; k += 50)
+  for (const v of (await call("GET", `${API}/videos?part=snippet,status,statistics,contentDetails&id=${ids.slice(k, k + 50).join(",")}`, null, "videos.list")).items) {
+    const title = v.snippet.title, len = seconds(v.contentDetails.duration);
+    videos.push({ id: v.id, title, views: Number(v.statistics?.viewCount || 0), short: /#shorts/i.test(title) || (!!cfg.short_by_length && len <= 180),
+      state: v.status.privacyStatus === "public" ? "public" : v.status.publishAt ? "scheduled" : "hidden" });
+  }
+const mine = await all("playlists?part=snippet,status&mine=true", "playlists.list");
+console.log(`## ${ch.snippet.title}: ${videos.filter((v) => v.state === "public").length} public, ${videos.filter((v) => v.state === "scheduled").length} scheduled, ${videos.filter((v) => v.state === "hidden").length} hidden videos; ${mine.length} playlists`);
+
+if (cmd === "inspect") {
+  const inside = new Set(), by = new Map(videos.map((v) => [v.id, v]));
+  for (const p of mine) {
+    const l = await itemsOf(p.id); l.forEach((i) => inside.add(i));
+    console.log(`- [${p.status.privacyStatus}] ${p.snippet.title}: ${l.length} videos, ${l.filter((i) => by.get(i)?.state === "public").length} public`);
+  }
+  console.log("Videos in no playlist:"); videos.filter((v) => v.state !== "hidden" && !inside.has(v.id)).forEach((v) => console.log(`  ${v.views} | ${v.state} | ${v.title}`));
+} else {
+  const setPublic = (p) => call("PUT", `${API}/playlists?part=snippet,status`, { id: p.id, snippet: { title: p.snippet.title, description: p.snippet.description || "",
+    ...(p.snippet.defaultLanguage ? { defaultLanguage: p.snippet.defaultLanguage } : {}) }, status: { privacyStatus: "public" } }, "playlists.update");
+  for (const title of cfg.show || []) {
+    const p = mine.find((x) => x.snippet.title === title);
+    if (!p) { console.log(`- "${title}" does not exist yet`); continue; }
+    if (p.status.privacyStatus === "public") continue;
+    if (!dry) await setPublic(p);
+    console.log(`- ${dry ? "[dry] would show" : "now public"}: ${title}`);
+  }
+  for (const r of cfg.playlists) {
+    const yes = new RegExp(r.match, "iu"), no = r.not && new RegExp(r.not, "iu");
+    const want = videos.filter((v) => v.state !== "hidden" && yes.test(v.title) && !(no && no.test(v.title)) && (!r.format || (r.format === "short") === v.short))
+      .sort((a, b) => (r.long_first ? a.short - b.short : 0) || b.views - a.views);
+    let p = mine.find((x) => x.snippet.title === r.title);
+    const have = new Set(p ? await itemsOf(p.id) : []), add = want.filter((v) => !have.has(v.id));
+    console.log(`- ${r.title}: ${have.size} in, ${add.length} to add${p ? "" : ", new playlist"}`);
+    if (dry) { add.forEach((v) => console.log(`    ${v.views} | ${v.state} | ${v.title}`)); continue; }
+    if (!p && want.filter((v) => v.state === "public").length < 2) continue; // an almost empty playlist helps nobody
+    if (!add.length) continue;
+    if (!p) p = await call("POST", `${API}/playlists?part=snippet,status`, { snippet: { title: r.title, description: r.description, defaultLanguage: r.lang }, status: { privacyStatus: "public" } }, "playlists.insert");
+    for (const v of add) {
+      if (budget-- <= 0) { console.log("  limit of this run reached: the next run adds the rest"); break; }
+      await call("POST", `${API}/playlistItems?part=snippet`, { snippet: { playlistId: p.id, resourceId: { kind: "youtube#video", videoId: v.id } } }, "playlistItems.insert");
+    }
+    console.log(`  https://www.youtube.com/playlist?list=${p.id}`);
+    if (budget <= 0) break;
+  }
+}
