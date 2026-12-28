@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-28T21:07:15Z",
+  "updated": "2026-12-28T23:21:09Z",
   "published_today": [
     {
-      "title": "GTA 6 vs GTA 5 #3: which one wins?",
-      "url": "https://youtu.be/iEfS6mzhNRA",
+      "title": "GTA 6 car crash #5: wait for it",
+      "url": "https://youtu.be/wDFhLevq3k0",
       "privacy": "public",
       "format": "Short"
     },
@@ -21,11 +21,6 @@
     }
   ],
   "scheduled_next": [
-    {
-      "title": "GTA 6 car crash #5: wait for it",
-      "url": "https://youtu.be/wDFhLevq3k0",
-      "publish_at": "2026-12-28T23:00:00Z"
-    },
     {
       "title": "Monster crab lab | GTA 6 easter egg #4",
       "url": "https://youtu.be/48cCphjI6SM",
@@ -56,11 +51,8 @@
   },
   "uploaded_total": 25,
   "missing": 0,
-  "notes": [],
-  "stats": {
-    "subscriberCount": 0,
-    "viewCount": 279,
-    "videoCount": 21
-  },
-  "video_problems": []
+  "notes": [
+    "publish run failed: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/channels?part=snippet&mine=true&alt=json returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">",
+    "channel statistics failed: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/channels?part=statistics&mine=true&alt=json returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">"
+  ]
 }
