@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T08:00:22Z",
+  "updated": "2026-12-28T21:07:15Z",
   "published_today": [
     {
       "title": "GTA 6 vs GTA 5 #3: which one wins?",
@@ -8,59 +8,59 @@
       "format": "Short"
     },
     {
-      "title": "GTA 6 secret: The Final Flush 👀",
-      "url": "https://youtu.be/8nhkNVb7x3w",
+      "title": "Secreto de GTA 6: La descarga final 👀",
+      "url": "https://youtu.be/xtAEotDaq_k",
       "privacy": "public",
       "format": "Short"
     },
     {
-      "title": "POV: going on a super dramatic errand 💀",
-      "url": "https://youtu.be/sa8N4giO9Uw",
+      "title": "POV: haces drama para un mandado simple 💀",
+      "url": "https://youtu.be/szZL2EBNGDg",
       "privacy": "public",
       "format": "Short"
     }
   ],
   "scheduled_next": [
     {
-      "title": "Secreto de GTA 6: La descarga final 👀",
-      "url": "https://youtu.be/xtAEotDaq_k",
-      "publish_at": "2026-12-28T16:00:00Z"
-    },
-    {
-      "title": "POV: haces drama para un mandado simple 💀",
-      "url": "https://youtu.be/szZL2EBNGDg",
-      "publish_at": "2026-12-28T20:00:00Z"
-    },
-    {
       "title": "GTA 6 car crash #5: wait for it",
       "url": "https://youtu.be/wDFhLevq3k0",
       "publish_at": "2026-12-28T23:00:00Z"
     },
     {
+      "title": "Monster crab lab | GTA 6 easter egg #4",
+      "url": "https://youtu.be/48cCphjI6SM",
+      "publish_at": "2026-12-29T16:00:00Z"
+    },
+    {
       "title": "POV: getting caught past your bedtime 💀",
       "url": "https://youtu.be/ByOYdjD1NjE",
       "publish_at": "2026-12-29T20:00:00Z"
+    },
+    {
+      "title": "POV: te atrapan despierto a medianoche 💀",
+      "url": "https://youtu.be/ImNhwY0-3VY",
+      "publish_at": "2026-12-30T20:00:00Z"
     }
   ],
   "pending": {
     "long": 0,
-    "short": 29
+    "short": 27
   },
   "pending_by_series": {
     "crash": 0,
     "vs": 2,
-    "eggs": 12,
+    "eggs": 11,
     "eggs-es": 12,
     "blocky": 1,
-    "blocky-es": 2
+    "blocky-es": 1
   },
-  "uploaded_total": 23,
+  "uploaded_total": 25,
   "missing": 0,
   "notes": [],
   "stats": {
     "subscriberCount": 0,
-    "viewCount": 261,
-    "videoCount": 19
+    "viewCount": 279,
+    "videoCount": 21
   },
   "video_problems": []
 }

@@ -600,9 +600,9 @@
       "crash_at": 0,
       "duration": 27,
       "score": 2,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "48cCphjI6SM",
+      "publish_at": "2026-12-29T16:00:00Z",
       "label": "Monster crab lab",
       "see": "Mutant crab attack and the Crabshack VF5 SMG",
       "region": "Pelican Valley",
@@ -614,7 +614,9 @@
       ],
       "reward": "Crabshack VF5 SMG",
       "lang": "en",
-      "captions": "reels/monster-crab.en.srt"
+      "captions": "reels/monster-crab.en.srt",
+      "title": "Monster crab lab | GTA 6 easter egg #4",
+      "uploaded_at": "2026-12-28T21:07:04Z"
     },
     {
       "kernel": "gta6-eggs",
@@ -1284,12 +1286,14 @@
       "crash_at": 0,
       "duration": 22.1,
       "score": -3,
-      "status": "pending",
-      "video_id": null,
-      "publish_at": null,
+      "status": "scheduled",
+      "video_id": "ImNhwY0-3VY",
+      "publish_at": "2026-12-30T20:00:00Z",
       "label": "POV: te atrapan despierto a medianoche 💀",
       "lang": "es",
-      "twin": "reels/granny-tower-defense-en.mp4"
+      "twin": "reels/granny-tower-defense-en.mp4",
+      "title": "POV: te atrapan despierto a medianoche 💀",
+      "uploaded_at": "2026-12-28T21:07:11Z"
     },
     {
       "kernel": "long",
