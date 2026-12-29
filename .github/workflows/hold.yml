@@ -2,6 +2,12 @@
 name: hold
 
 on:
+  # One day only: the shared YouTube quota was used up on 2026-12-29 and resets at 08:00 UTC. Extra tries because crons run late. Remove after it worked.
+  schedule:
+    - cron: "11 8 30 12 *"
+    - cron: "23 9 30 12 *"
+    - cron: "41 10 30 12 *"
+    - cron: "7 12 30 12 *"
   workflow_dispatch:
     inputs:
       apply:
@@ -11,6 +17,8 @@ on:
 
 permissions:
   contents: write
+
+concurrency: { group: hold, cancel-in-progress: false }
 
 jobs:
   hold:
@@ -24,11 +32,11 @@ jobs:
       - run: pip install -q "google-api-python-client>=2.160.0,<3.0.0"
       - run: python scripts/hold.py $([ "$APPLY" = "true" ] && echo --apply)
         env:
-          APPLY: ${{ inputs.apply }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-      - if: ${{ inputs.apply && !cancelled() }}
+      - if: ${{ (github.event_name == 'schedule' || inputs.apply) && success() }}
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/queue.json docs/status.json
