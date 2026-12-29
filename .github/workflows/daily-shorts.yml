@@ -45,6 +45,8 @@ jobs:
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # branch tip: a retry or a run that waited must see the last queue
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
