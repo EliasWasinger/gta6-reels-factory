@@ -1,0 +1,36 @@
+# Pauses the channel: lists the uploads with a release date, or takes the date off (they stay private).
+name: hold
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Take the release dates off (off = only list them)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  hold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q "google-api-python-client>=2.160.0,<3.0.0"
+      - run: python scripts/hold.py $([ "$APPLY" = "true" ] && echo --apply)
+        env:
+          APPLY: ${{ inputs.apply }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      - if: ${{ inputs.apply && !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/queue.json docs/status.json
+          git diff --cached --quiet || git commit -m "chore: hold the scheduled Shorts, channel paused"
+          git pull --rebase --autostash && git push
