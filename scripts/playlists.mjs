@@ -15,6 +15,7 @@ if (process.env.GITHUB_EVENT_NAME !== "workflow_dispatch" && process.env.GITHUB_
 if (!hasCredentials()) { console.error("YouTube secrets are missing."); process.exit(1); }
 const cfg = fs.existsSync("data/playlists.json") ? JSON.parse(fs.readFileSync("data/playlists.json", "utf8")) : { playlists: [] };
 let budget = Number(process.env.MAX_ADDS || cfg.max_adds || 60);
+if (process.env.GITHUB_ACTIONS && process.env.GITHUB_EVENT_NAME !== "workflow_dispatch") budget = Math.min(budget, 6); // automatic runs: playlists must never use up the units that publishing needs
 
 async function all(path, what) {
   let page = "", items = [];
