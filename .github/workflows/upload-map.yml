@@ -1,0 +1,36 @@
+# Uploads one episode of The Shared Map. The files come from a draft release, which only the owner can see.
+name: upload-map
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: 'Episode id', default: cuba-001 }
+      apply:
+        description: "Upload and publish (off = only list them)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write  # needed to read a draft release
+
+concurrency: { group: hold, cancel-in-progress: false }
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q "google-api-python-client>=2.160.0,<3.0.0"
+      - run: gh release download "map-$EPISODE" -D media
+        env: { GH_TOKEN: "${{ github.token }}", EPISODE: "${{ inputs.episode }}" }
+      - run: python scripts/upload_map.py "data/shared-map/$EPISODE.json" media $([ "$APPLY" = "true" ] && echo --apply)
+        env:
+          EPISODE: ${{ inputs.episode }}
+          APPLY: ${{ inputs.apply }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
