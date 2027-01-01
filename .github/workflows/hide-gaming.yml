@@ -1,0 +1,32 @@
+# Sets the old gaming videos and playlists to private (the channel is now The Shared Map). Deletes nothing.
+name: hide-gaming
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Set them to private (off = only list them)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: { group: hold, cancel-in-progress: false }
+
+jobs:
+  hide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q "google-api-python-client>=2.160.0,<3.0.0"
+      - run: python scripts/hide_gaming.py $([ "$APPLY" = "true" ] && echo --apply)
+        env:
+          APPLY: ${{ inputs.apply }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
